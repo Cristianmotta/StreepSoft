@@ -1,148 +1,37 @@
 <?php
 declare(strict_types=1);
-
-// SessionTimeout - Gestiona timeout de sesión
-
-class SessionTimeout 
+class SessionTimeout
 {
-    // 10 minutos en segundos
     const TIMEOUT = 600;
-
-    // 2 minutos para quick login
-    const QUICK_LOGIN_TIMEOUT = 120;
-
-    // VERIFICAR EL TIMEOUT
-    public static function check(): void
+    public static function check(?PDO $pdo = null): void
     {
-        // ✅ Limpiar cookie de logout manual si usuario está logueado nuevamente
-        if (Auth::check() && isset($_COOKIE['logout_manual'])){
-            setcookie('logout_manual', '', time() - 3600, '/streepsoft/');
-            error_log("Cookie logout_manual limpiada (usuario logueado nuevamente)");
+        foreach (['quick_login_data', 'logout_manual'] as $name) {
+            if (isset($_COOKIE[$name])) Auth::expireCookie($name);
         }
-    
-        if(!Auth::check()){
-            return;
-        }
-
-        // Obtener timestamp de última actividad
-        $lastActivity = $_SESSION['last_activity'] ?? time();
-        $currentTime = time();
-        $difference = $currentTime - $lastActivity;
-
-        // si pasaron más de 10 minutos → TIMEOUT AUTOMÁTICO
-        if ($difference > self::TIMEOUT) {
-            $nombreUsuario = Auth::nombre();
-            
-            // ✅ GUARDAR quick_login COMO COOKIE (antes de destruir sesión)
-            self::saveQuitckLoginDataAsCookie();
-
-            // Cerrar sesión
+        if (!Auth::check()) return;
+        $now = time();
+        $last = (int)($_SESSION['last_activity'] ?? $now);
+        if ($now - $last >= self::TIMEOUT) {
+            $id = Auth::id();
+            $enabled = false; $minutes = 0;
+            if ($pdo && $id) {
+                try {
+                    $q = $pdo->prepare('SELECT quick_login_enabled, quick_login_minutes FROM usuarios WHERE id = ?');
+                    $q->execute([$id]); $prefs = $q->fetch(PDO::FETCH_ASSOC);
+                    $minutes = (int)($prefs['quick_login_minutes'] ?? 0);
+                    $enabled = (int)($prefs['quick_login_enabled'] ?? 0) === 1 && $minutes >= 1 && $minutes <= 60;
+                } catch (PDOException $e) { error_log('Quick login preferences unavailable'); }
+            }
+            $password = (string)($_SESSION['quick_password'] ?? '');
+            $route = trim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? ''), '/');
+            if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && (str_ends_with($route, '/logout') || ($_GET['url'] ?? '') === 'logout')) $enabled = false;
+            if ($pdo) QuickLogin::revoke($pdo);
             $_SESSION = [];
-            session_destroy();
-
-            error_log("Session expirada por timeout: $nombreUsuario");
-
-            // Redirigir a home (NO con parámetro, la cookie contiene todo)
-            header('Location: /streepsoft/');
-            exit;
-        }
-
-        $_SESSION['last_activity'] = $currentTime;
-    }
-
-    // ✅ GUARDAR QUICK LOGIN COMO COOKIE (no como sesión)
-    public static function saveQuitckLoginDataAsCookie(): void
-    {
-        // NO guardar si fue logout manual (verificar cookie)
-        if (isset($_COOKIE['logout_manual']) && $_COOKIE['logout_manual'] === '1') {
-            error_log("Logout manual detectado: no guardar quick_login");
-            return;
-        }
-
-        $usuario = Auth::user();
-
-        if ($usuario) {
-            // ✅ Crear un array con datos de quick login
-            $quickLoginData = [
-                'usuario_id' => $usuario['id'],
-                'usuario_nombre' => $usuario['usuario'],
-                'usuario_email' => $usuario['email'] ?? null,
-                'timestamp' => time(),
-                'expires_at' => time() + self::QUICK_LOGIN_TIMEOUT
-            ];
-
-            // ✅ Guardar como JSON en cookie
-            setcookie(
-                'quick_login_data',
-                json_encode($quickLoginData),
-                time() + self::QUICK_LOGIN_TIMEOUT,
-                '/streepsoft/',
-                '',
-                false,
-                true  // httponly
-            );
-
-            error_log("Quick login cookie establecida para: " . $usuario['usuario']);
-        }
-    }
-
-    // Verificar si quick login está disponible (desde COOKIE)
-    public static function isQuickLoginAvailable(): bool
-    {
-        // ✅ Verificar cookie de quick_login (no sesión)
-        if (!isset($_COOKIE['quick_login_data'])) {
-            return false;
-        }
-
-        // ✅ Verificar que NO fue logout manual
-        if (isset($_COOKIE['logout_manual']) && $_COOKIE['logout_manual'] === '1') {
-            return false;
-        }
-
-        try {
-            $quickLoginData = json_decode($_COOKIE['quick_login_data'], true);
-            if (!is_array($quickLoginData)) {
-                return false;
+            if (session_regenerate_id(true) && $pdo && $enabled && $id) {
+                QuickLogin::issue($pdo, $id, $last + self::TIMEOUT + $minutes * 60, $password);
             }
-
-            $currentTime = time();
-            $expiresAt = $quickLoginData['expires_at'] ?? 0;
-
-            // Si expiró (pasaron más de 2 minutos)
-            if ($currentTime > $expiresAt) {
-                // Limpiar cookie expirada
-                setcookie('quick_login_data', '', time() - 3600, '/streepsoft/');
-                return false;
-            }
-
-            return true;
-        } catch (Exception $e) {
-            error_log("Error verificando quick_login cookie: " . $e->getMessage());
-            return false;
+            header('Location: /streepsoft/?timeout=1'); exit;
         }
-    }
-
-    // Obtener datos de quick login desde cookie
-    public static function getQuickLoginData(): ?array
-    {
-        if (!self::isQuickLoginAvailable()) {
-            return null;
-        }
-
-        try {
-            return json_decode($_COOKIE['quick_login_data'], true);
-        } catch (Exception $e) {
-            error_log("Error decodificando quick_login: " . $e->getMessage());
-            return null;
-        }
-    }
-
-
-    // Limpiar la cookie de quick login
-    public static function clearQuickLogin(): void
-    {
-        setcookie('quick_login_data', '', time() - 3600, '/streepsoft/', '', false, true);
-        error_log("Quick login cookie limpiada tras uso exitoso");
+        $_SESSION['last_activity'] = $now;
     }
 }
-?>

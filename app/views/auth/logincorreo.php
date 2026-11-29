@@ -22,7 +22,8 @@
             </div>
 
             <div class="login-card">
-                <form action="/streepsoft/app/controllers/RecuperacionController.php" method="POST">
+                <form action="/streepsoft/recuperacion" method="POST">
+                    <input type="hidden" name="_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
     
                     <h1 class="h1-recover">Recuperar <span>Contraseña</span></h1>
                     
@@ -43,7 +44,7 @@
                     <button class="buttonRecover" type="submit" name="enviar_correo">Enviar</button>
                     
                     <div class="link">
-                        <a  href="/streepsoft/app/views/auth/login.php">cancelar</a>
+                        <a  href="/streepsoft/login">cancelar</a>
                     </div>
                 </form>
             </div>

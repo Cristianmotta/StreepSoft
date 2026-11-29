@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'foto_invalida'
     ];
 
-    if (erroresEdicionPerfil.includes(parametrosURL.get('error'))) {
+    if (erroresEdicionPerfil.includes(parametrosURL.get('error')) || parametrosURL.has('quick')) {
         abrirModalEditarInfo();
     }
 

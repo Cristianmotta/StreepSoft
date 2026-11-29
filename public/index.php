@@ -1,22 +1,30 @@
 <?php
-
 declare(strict_types=1);
 
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
+ini_set('log_errors', '1');
+ini_set('session.use_strict_mode', '1');
+ini_set('session.use_only_cookies', '1');
+$isHttps = !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off';
 ini_set('session.cookie_lifetime', '0');
-ini_set('session.gc_maxlifetime', '600');
+ini_set('session.gc_maxlifetime', '4500');
 
 session_set_cookie_params([
     'lifetime' => 0,
     'path' => '/streepsoft/',
-    'secure' => false,
+    'secure' => $isHttps,
     'httponly' => true,
     'samesite' => 'Strict'
 ]);
 
 session_start();
 
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
+header("Content-Security-Policy: frame-ancestors 'self'");
+header('Referrer-Policy: same-origin');
+header('Cache-Control: no-store');
 error_reporting(E_ALL);
 
 $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
@@ -52,14 +60,31 @@ ini_set('error_log', __DIR__ . '/../logs/error.log');
 // 2. CARGAR ARCHIVOS NECESARIOS
 // ============================================================================
 
-// Cargar configuración de base de datos
+require_once APP_PATH . '/core/Auth.php';
+require_once APP_PATH . '/core/SessionTimeout.php';
+require_once APP_PATH . '/core/QuickLogin.php';
 require_once CONFIG_PATH . '/database.php';
+SessionTimeout::check($pdo);
+
+// Fotografias privadas: conservar las URLs existentes, pero exigir sesion.
+$photoRoute = $_GET['url'] ?? '';
+if (is_string($photoRoute) && preg_match('~^/?foto-privada/(jugadores|instructores|admins)/([A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp))$~iD', $photoRoute, $m)) {
+    if (!Auth::check()) { http_response_code(403); exit; }
+    $dir = __DIR__ . '/Image/' . strtolower($m[1]);
+    $file = $dir . '/' . $m[2];
+    if (!is_file($file) || is_link($file)) { http_response_code(404); exit; }
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file);
+    if (!in_array($mime, ['image/jpeg','image/png','image/webp'], true)) { http_response_code(404); exit; }
+    header('Content-Type: ' . $mime);
+    readfile($file);
+    exit;
+}
+
+
 
 // Cargar clases base (Core)
 require_once APP_PATH . '/core/Model.php';
 require_once APP_PATH . '/core/Controller.php';
-require_once APP_PATH . '/core/Auth.php';
-require_once APP_PATH . '/core/SessionTimeout.php';
 require_once APP_PATH . '/helpers/url.php';
 
 // ========================================================================
@@ -69,7 +94,7 @@ require_once APP_PATH . '/helpers/url.php';
 require_once APP_PATH . '/models/Usuario.php';
 require_once APP_PATH . '/models/Jugador.php';
 require_once APP_PATH . '/models/Estadistica.php';
-require_once APP_PATH . '/models/Recuperacion.php';
+
 require_once APP_PATH . '/models/Categoria.php';
 require_once APP_PATH . '/models/Instructor.php';
 require_once APP_PATH . '/models/Eps.php';
@@ -85,20 +110,6 @@ require_once APP_PATH . '/models/Configuracion.php';
 require_once APP_PATH . '/models/CambioEstadoJugador.php';
 require_once APP_PATH . '/models/Notificacion.php';
 
-// Verificar si la sesion expiro por timeout
-SessionTimeout::check();
-
-// ANTES DE RENDERIZAR VISTAS PROTEGIDAS
-if (Auth::check()) {
-    // Verificar que la sesión no expiró
-    if (time() - ($_SESSION['last_activity'] ?? time()) > 600) {
-        // 10 minutos de inactividad
-        session_destroy();
-        header('Location: /streepsoft/?timeout=1');
-        exit;
-    }
-    $_SESSION['last_activity'] = time();
-}
 
 // Hacer disponible la conexión PDO globalmente
 $GLOBALS['pdo'] = $pdo ??  null;
@@ -118,20 +129,23 @@ $rutas = [
         // Login
         '/login' => ['controller' => 'AuthController', 'method' => 'showLogin'],
 
-        // Recuperar contraseña
-        '/recuperar-contrasena' => ['controller' => 'RecuperacionController', 'method' => 'showRecover'],
+        '/recuperacion' => ['controller'=>'RecuperacionController','method'=>'inicio'],
+        '/recuperacion/codigo' => ['controller'=>'RecuperacionController','method'=>'codigo'],
+        '/recuperacion/nueva' => ['controller'=>'RecuperacionController','method'=>'nueva'],
+
     ],
 
     'POST' => [
         // Login (procesar)
         '/login' => ['controller' => 'AuthController', 'method' => 'login'],
+        '/quick-login' => ['controller' => 'QuickLoginController', 'method' => 'quickLogin'],
 
         // Logout
         '/logout' => ['controller' => 'AuthController', 'method' => 'logout'],
-        '/quick-login' => ['controller' => 'QuickLoginController', 'method' => 'quickLogin'],
 
-        // Recuperacion de contraseña
-        '/recuperacion-enviar-pin' => ['action' => 'recuperation'],
+
+        '/recuperacion' => ['controller'=>'RecuperacionController','method'=>'procesar'],
+
     ]
 ];
 
@@ -139,9 +153,6 @@ $rutas = [
 if (Auth::check()) {
     $rutasProtegidas = [
         'GET' => [
-            '/test-503' => ['controller' => 'Test503Controller', 'method' => 'error'],
-            '/test-400' => ['controller' => 'Test400Controller', 'method' => 'error'],
-            '/test-error' => ['controller' => 'TestController', 'method' => 'error'],
             '/dashboard' => ['controller' => 'DashboardController', 'method' => 'index'],
             '/notificaciones/panel' => ['controller' => 'NotificacionController', 'method' => 'panel'],
             '/nav-menu' => ['controller' => 'NavController', 'method' => 'render'],
@@ -184,6 +195,7 @@ if (Auth::check()) {
             '/deudas/actualizar-moras' => ['controller' => 'GeneradorDeudasController', 'method' => 'actualizarMoras'],
             '/perfil/actualizar' => ['controller' => 'PerfilAdminController', 'method' => 'actualizarPerfil'],
             '/perfil/cambiar-foto' => ['controller' => 'PerfilAdminController', 'method' => 'cambiarFoto'],
+            '/perfil/inicio-rapido' => ['controller'=>'PerfilAdminController','method'=>'guardarInicioRapido'],
             '/perfil/configuracion-pagos' => ['controller' => 'PerfilAdminController', 'method' => 'guardarConfiguracionPagos'],
             '/instructores/guardar' => ['controller' => 'InstructorController', 'method' => 'guardar'],
             '/instructores/actualizar/:id' => ['controller' => 'InstructorController', 'method' => 'actualizar'],
@@ -261,16 +273,6 @@ try {
         }
     }
 
-    if (!empty($rutas[$_SERVER['REQUEST_METHOD']][$uri])) {
-        $ruta = $rutas[$_SERVER['REQUEST_METHOD']][$uri];
-
-        if (isset($ruta['action']) && $ruta['action'] === 'recuperation') {
-            // Ejecutar RecuperacionController.php directamente (mantiene PHPMailer intacto)
-            require_once APP_PATH . '/controllers/RecuperacionController.php';
-            exit;
-        }
-    }
-
     // Si no encontramos la ruta, mostrar 404
     if (!$rutaEncontrada) {
         http_response_code(404);
@@ -319,7 +321,7 @@ if (count($parametros) > 0) {
 }
 
   // Error en el controlador o método, mostrar 500
-   } catch (Exception $e) {
+   } catch (Throwable $e) {
     error_log("Error: " . $e->getMessage());
     http_response_code(500);
     require_once APP_PATH . '/views/errores/500.php';
