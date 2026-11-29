@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
     <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/perfilAdmin.css">
         <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/password-toggle.css">
 </head>
 
 <body>
@@ -271,9 +272,9 @@
 
             <!-- Configuracion de pagos--->
             <section class="configuracion">
-                <div class="card-configuracion">
+                <div class="card-configuracion-1">
                     <span class="icon-park-outline--setting-config"></span>
-                    <div class="configuracion-texto">
+                    <div class="configuracion-texto-1">
                         <h2>Configuración de pagos</h2>
                         <p>Configure las fechas limites para los pagos de los alumnos</p>
                     </div>
@@ -394,6 +395,7 @@
                 </form>
             </section>
 
+  
             <!-- Modal: Editar información -->
             <div class="modal-overlay" id="modalEditarInfo">
                 <div class="modal-caja">
@@ -452,6 +454,26 @@
                             <button type="submit" class="boton-guardar">Guardar cambios</button>
                         </div>
                     </form>
+
+                    <details class="quick-config" <?= isset($_GET['quick']) ? 'open' : '' ?>>
+                        <summary>
+                            <span><strong>Configuración de inicio rápido</strong><small><?= !empty($admin['quick_login_enabled']) ? 'Activado' : 'Desactivado' ?></small></span>
+                            <span class="quick-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="quick-content">
+                            <p class="quick-help">Disponible después de 10 minutos de inactividad. Solo en equipos de confianza.</p>
+                            <?php if (isset($_GET['quick'])): ?><p role="status"><?= $_GET['quick'] === 'ok' ? 'Configuración guardada.' : 'No se pudo guardar. Verifica la contraseña y el tiempo.' ?></p><?php endif; ?>
+                            <form action="/streepsoft/perfil/inicio-rapido" method="POST">
+                                <input type="hidden" name="_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                <label class="quick-toggle">Habilitar inicio rápido <input type="checkbox" name="quick_enabled" value="1" <?= !empty($admin['quick_login_enabled']) ? 'checked' : '' ?>></label>
+                                <label for="quick-minutes">Duración (1 a 60 minutos)</label>
+                                <input id="quick-minutes" type="number" name="quick_minutes" min="1" max="60" required value="<?= (int)($admin['quick_login_minutes'] ?? 2) ?>">
+                                <label for="quick-password">Contraseña actual</label>
+                                <input id="quick-password" type="password" name="current_password" autocomplete="current-password" required data-password-toggle>
+                                <div class="modal-acciones"><button class="boton-guardar" type="submit">Guardar configuración</button></div>
+                            </form>
+                        </div>
+                    </details>
                 </div>
             </div>
         </div>
@@ -467,5 +489,6 @@
 
     <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
     <script src="https://files.bpcontent.cloud/2026/05/14/19/20260514195634-UH0HGKBC.js" defer></script>
+    <script src="/streepsoft/public/js/perfilAdmin/password-toggle.js" defer></script>
 </body>
 </html>
