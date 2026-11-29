@@ -191,7 +191,7 @@ class DeudaController extends Controller
         $mensualidadRaw = trim((string) ($_POST['mensualidad'] ?? ''));
         $metodoRaw = trim((string) ($_POST['id_metodo_pago'] ?? ''));
         $concepto = trim((string) ($_POST['concepto'] ?? ''));
-        $descuento = filter_var($_POST['descuento_porcentaje'] ?? 0, FILTER_VALIDATE_INT);
+        $descuento = $this->leerDescuento($_POST['descuento_valor'] ?? null);
 
         $fechaValida = static function (string $fecha): bool {
             if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)) {
@@ -211,9 +211,7 @@ class DeudaController extends Controller
             || !is_numeric($mensualidadRaw)
             || (float) $matriculaRaw < 0
             || (float) $mensualidadRaw < 0
-            || $descuento === false
-            || $descuento < 0
-            || $descuento > 100
+            || $descuento === null
             || mb_strlen($concepto) > 255
         ) {
             $this->redirect('/streepsoft/jugadores/deudas/historial/editar/' . $id . '?error=datos');
@@ -236,7 +234,16 @@ class DeudaController extends Controller
             $mensualidad = round((float) $mensualidadRaw, 2);
             $totalidad = round($matricula + $mensualidad, 2);
             // El importe efectivamente guardado se calcula en servidor: suma menos descuento.
-            $valorPagado = round($totalidad * (1 - ((int) $descuento / 100)), 2);
+            if ($totalidad > 99999999.99 || $descuento > $totalidad) {
+                $this->redirect($rutaEdicion . '?error=datos');
+            }
+            $sinCambioFinanciero = $matricula === (float) $pagoActual['matricula']
+                && $mensualidad === (float) $pagoActual['mensualidad']
+                && $descuento === (float) $pagoActual['descuento_valor'];
+            if ($sinCambioFinanciero) {
+                $totalidad = (float) $pagoActual['totalidad'];
+            }
+            $valorPagado = $sinCambioFinanciero ? $pagoActual['valor_pagado'] : round($totalidad - $descuento, 2);
 
             $actualizado = $this->historialModel->actualizar($id, [
                 'matricula' => $matricula,
@@ -246,7 +253,7 @@ class DeudaController extends Controller
                 'fecha_pago' => $fechaPago,
                 'id_metodo_pago' => $idMetodoPago,
                 'concepto' => $concepto !== '' ? $concepto : null,
-                'descuento_porcentaje' => $descuento,
+                'descuento_valor' => $descuento,
                 'valor_pagado' => $valorPagado,
             ]);
 
@@ -307,35 +314,44 @@ class DeudaController extends Controller
             $this->redirect('/streepsoft/jugadores/deudas?error=deuda_invalida');
         }
 
-        $valor = (float) ($_POST['valor'] ?? 0);
         $fechaPago = trim($_POST['fecha_pago'] ?? '') ?: date('Y-m-d');
         $idMetodoPago = (int) ($_POST['id_metodo_pago'] ?? 0);
         $concepto = trim($_POST['concepto'] ?? '');
-        $descuento = (int) ($_POST['descuento_porcentaje'] ?? 0);
+        $descuento = $this->leerDescuento($_POST['descuento_valor'] ?? null);
 
-        if ($valor <= 0 || $idMetodoPago <= 0) {
+        if ($idMetodoPago <= 0) {
             $this->redirect('/streepsoft/deudas/' . $idDeuda . '/pago?error=campos_vacios');
         }
 
-        $valorPagado = round($valor * (1 - ($descuento / 100)), 2);
+        if ($descuento === null) {
+            $this->redirect('/streepsoft/deudas/' . $idDeuda . '/pago?error=descuento');
+        }
 
         try {
             $ok = $this->deudaModel->registrarPago($idDeuda, [
                 'fecha_pago' => $fechaPago,
                 'id_metodo_pago' => $idMetodoPago,
                 'concepto' => $concepto !== '' ? $concepto : null,
-                'descuento_porcentaje' => $descuento,
-                'valor_pagado' => $valorPagado,
+                'descuento_valor' => $descuento,
             ]);
 
             if (!$ok) {
                 $this->redirect('/streepsoft/deudas/' . $idDeuda . '/pago?error=no_guardado');
             }
+        } catch (InvalidArgumentException $e) {
+            $this->redirect('/streepsoft/deudas/' . $idDeuda . '/pago?error=descuento');
         } catch (Throwable $e) {
             error_log('Deudas (registrarPago): ' . $e->getMessage());
             $this->redirect('/streepsoft/deudas/' . $idDeuda . '/pago?error=no_guardado');
         }
 
         $this->redirect('/streepsoft/jugadores/deudas?ok=pago_registrado');
+    }
+    private function leerDescuento($valor): ?float
+    {
+        if (!is_string($valor) || !preg_match('/^\d{1,8}(?:\.\d{1,2})?$/D', $valor)) {
+            return null;
+        }
+        return round((float) $valor, 2);
     }
 }

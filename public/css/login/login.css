@@ -59,7 +59,7 @@
     position: absolute;
     inset: 0;
     
-    background-image: url('/streepsoft/public/Image/imagen-log.png');
+    background-image: url('/streepsoft/public/Image/imagen-log.webp');
     background-size: cover;
     background-position: center;
 
@@ -74,7 +74,7 @@
 
 .background-login {
     min-height: 100vh;
-    background-image: url('/streepsoft/public/Image/Fondo.png');
+    background-image: url('/streepsoft/public/Image/Fondo.webp');
     background-size: cover;
     background-position: center;
     display: flex;

@@ -21,7 +21,7 @@ class Deuda extends Model
                 d.fecha_pago,
                 d.pago,
                 d.concepto,
-                d.descuento_porcentaje,
+                d.descuento_valor,
                 d.valor_pagado,
                 d.id_tipo_becas,
                 mp.tipo_metodo_pago AS metodo_pago,
@@ -301,8 +301,13 @@ class Deuda extends Model
             $deuda['fecha_pago'] = $datos['fecha_pago'];
             $deuda['id_metodo_pago'] = $datos['id_metodo_pago'];
             $deuda['concepto'] = $datos['concepto'] ?? ($deuda['concepto'] ?? null);
-            $deuda['descuento_porcentaje'] = $datos['descuento_porcentaje'] ?? 0;
-            $deuda['valor_pagado'] = $datos['valor_pagado'];
+            $total = (float) $deuda['totalidad'];
+            $descuento = (float) $datos['descuento_valor'];
+            if (!is_finite($descuento) || $total <= 0 || $descuento < 0 || $descuento > $total) {
+                throw new InvalidArgumentException('Descuento fuera del valor de la deuda');
+            }
+            $deuda['descuento_valor'] = $descuento;
+            $deuda['valor_pagado'] = round($total - $descuento, 2);
 
             $historialModel = new HistorialDeuda($this->pdo);
 

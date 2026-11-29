@@ -16289,3 +16289,21 @@ Stack trace:
 [28-Nov-2026 22:51:19 America/Bogota] Intento de login fallido: contraseña incorrecta: cdavidg4396@gmail.com
 [28-Nov-2026 22:54:06 America/Bogota] Login exitoso: cdavidg4396@gmail.com
 [28-Nov-2026 22:54:06 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[28-Nov-2026 23:36:16 America/Bogota] Logout manual: cdavidg4396@gmail.com - Cookies limpiadas
+[28-Nov-2026 23:36:16 America/Bogota] Logout: cdavidg4396@gmail.com
+[28-Nov-2026 23:37:08 America/Bogota] PHP Warning:  require_once(C:\xampp\htdocs\streepsoft\app\controllers/../../vendor/autoload.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\streepsoft\app\controllers\RecuperacionController.php on line 92
+[28-Nov-2026 23:37:08 America/Bogota] Recovery mail delivery failed
+[28-Nov-2026 23:44:22 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[28-Nov-2026 23:44:22 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 15:43:42 America/Bogota] Intento de login fallido: contraseña incorrecta: cdavidg4396@gmail.com
+[29-Nov-2026 15:43:53 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 15:43:53 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 15:54:12 America/Bogota] Logout manual: cdavidg4396@gmail.com - Cookies limpiadas
+[29-Nov-2026 15:54:12 America/Bogota] Logout: cdavidg4396@gmail.com
+[29-Nov-2026 15:55:38 America/Bogota] Intento de login fallido: contraseña incorrecta: cdavidg4396@gmail.com
+[29-Nov-2026 15:55:45 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 15:55:45 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 16:09:15 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 16:09:15 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 16:46:29 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 16:46:29 America/Bogota] Login exitoso: cdavidg4396@gmail.com

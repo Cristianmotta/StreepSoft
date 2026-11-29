@@ -396,6 +396,7 @@ class CambioEstadoJugador extends Model
         'id_metodo_pago',
         'concepto',
         'descuento_porcentaje',
+        'descuento_valor',
         'valor_pagado',
         'pago',
         'id_tipo_becas',

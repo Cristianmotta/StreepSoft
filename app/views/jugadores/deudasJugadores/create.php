@@ -23,6 +23,7 @@ $fechaLimiteTexto = $fechaLimiteObj ? $fechaLimiteObj->format('d/m/Y') : '-';
                 $errores = [
                     'csrf' => 'Token de seguridad inválido, vuelve a intentar.',
                     'campos_vacios' => 'Completa el valor y el método de pago.',
+                    'descuento' => 'El descuento debe estar entre 0 y el valor de la deuda.',
                     'no_guardado' => 'No se pudo registrar el pago.',
                 ];
                 echo htmlspecialchars($errores[$_GET['error']] ?? 'Ocurrió un error.');
@@ -69,7 +70,7 @@ $fechaLimiteTexto = $fechaLimiteObj ? $fechaLimiteObj->format('d/m/Y') : '-';
 
                     <div class="info-pagos">
                         <h3>Descuento</h3>
-                        <p>Ninguno 0%</p>
+                        <p>0 COP</p>
                     </div>
 
                     <div class="text-total">
@@ -84,7 +85,7 @@ $fechaLimiteTexto = $fechaLimiteObj ? $fechaLimiteObj->format('d/m/Y') : '-';
                     <div class="registro">
                         <p>Valor</p>
                         <div class="card-info">
-                            <input type="number" class="input-pago" name="valor" value="<?= (int) $valor ?>" required>
+                            <input type="number" class="input-pago" name="valor" value="<?= number_format($valor, 2, '.', '') ?>" readonly>
                         </div>
                     </div>
 
@@ -122,18 +123,9 @@ $fechaLimiteTexto = $fechaLimiteObj ? $fechaLimiteObj->format('d/m/Y') : '-';
                     </div>
 
                     <div class="registro">
-                        <p>Descuento</p>
+                        <p>Descuento (COP)</p>
                         <div class="card-info">
-                            <div class="select-tipo">
-                                <select class="custom-select" name="descuento_porcentaje">
-                                    <button>
-                                        <selectedcontent></selectedcontent>
-                                    </button>
-                                    <option value="0">Ninguno 0%</option>
-                                    <option value="20">Media Beca 20%</option>
-                                    <option value="100">Beca 100%</option>
-                                </select>
-                            </div>
+                            <input type="number" class="input-pago" name="descuento_valor" min="0" max="<?= number_format($valor, 2, '.', '') ?>" step="0.01" value="0" required>
                         </div>
                     </div>
                 </div>
