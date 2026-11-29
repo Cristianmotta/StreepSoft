@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 25-11-2026 a las 22:01:07
+-- Tiempo de generación: 29-11-2026 a las 05:07:49
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.35
 
@@ -71,9 +71,8 @@ INSERT INTO `cambios_masivos_estado` (`id_cambio`, `id_usuario`, `estado_aplicad
 (15, 5, 'inactivo', 'Mora de mensualidad', NULL, 1, '2026-11-06 01:38:01'),
 (19, 5, 'inactivo', 'Ajuste administrativo', NULL, 2, '2026-11-10 20:26:16'),
 (22, 5, 'inactivo', 'Mora de mensualidad', NULL, 1, '2026-11-14 15:48:20'),
-(23, 5, 'activo', 'Reactivación de jugador', 'Reactivación individual desde el detalle del historial.', 1, '2026-11-14 15:52:32'),
 (24, 5, 'inactivo', 'Mora de mensualidad', NULL, 1, '2026-11-14 16:14:17'),
-(25, 5, 'activo', 'Reactivación de jugador', 'Reactivación individual desde el detalle del historial.', 1, '2026-11-14 16:15:18');
+(26, 5, 'inactivo', 'Ajuste administrativo', NULL, 1, '2026-11-29 02:59:38');
 
 -- --------------------------------------------------------
 
@@ -102,9 +101,8 @@ INSERT INTO `cambios_masivos_jugadores` (`id`, `id_cambio`, `id_jugadores`, `est
 (21, 19, 34, 'activo'),
 (22, 19, 35, 'activo'),
 (25, 22, 35, 'activo'),
-(26, 23, 35, 'inactivo'),
 (27, 24, 34, 'activo'),
-(28, 25, 34, 'inactivo');
+(29, 26, 34, 'activo');
 
 -- --------------------------------------------------------
 
@@ -123,7 +121,7 @@ CREATE TABLE `categorias` (
 --
 
 INSERT INTO `categorias` (`id_categorias`, `nombre`, `id_instructor`) VALUES
-(1, 'Sub-6', 6),
+(1, 'Sub-6', 4),
 (2, 'Sub-10', 2),
 (3, 'Sub-13', 1),
 (4, 'Sub-15', 3),
@@ -218,7 +216,7 @@ INSERT INTO `deudas` (`id_deudas`, `id_jugadores`, `matricula`, `mensualidad`, `
 (45, 33, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1),
 (47, 37, 0.00, 85000.00, 'Diciembre', '2026', 85000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1),
 (48, 35, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 2),
-(49, 34, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-01', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1);
+(51, 38, 0.00, 90000.00, 'Diciembre', '2026', 90000.00, '2026-12-01', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1);
 
 -- --------------------------------------------------------
 
@@ -244,6 +242,13 @@ CREATE TABLE `deuda_inactivos` (
   `id_tipo_becas` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `deuda_inactivos`
+--
+
+INSERT INTO `deuda_inactivos` (`id_deudas`, `id_jugadores`, `matricula`, `mensualidad`, `mes`, `anio`, `totalidad`, `fecha_limite_pago`, `fecha_pago`, `id_metodo_pago`, `concepto`, `descuento_porcentaje`, `valor_pagado`, `pago`, `id_tipo_becas`) VALUES
+(49, 34, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-01', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1);
+
 -- --------------------------------------------------------
 
 --
@@ -267,7 +272,8 @@ INSERT INTO `documentos` (`id_documento`, `id_jugadores`, `documento`, `id_tipo_
 (31, 34, '20873774', 3),
 (32, 35, '1098366445', 2),
 (33, 36, '1069257598', 2),
-(34, 37, '1016734927', 2);
+(34, 37, '1016734927', 2),
+(35, 38, '3300393333', 3);
 
 -- --------------------------------------------------------
 
@@ -396,7 +402,8 @@ INSERT INTO `historial_deuda` (`id_historial`, `id_jugadores`, `id_deuda_origina
 (19, 33, 37, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-11-10', 2, 1, 'Mensualidad Noviembre 2026', 0, 80000.00),
 (20, 37, 46, 'Noviembre', '2026', 90000.00, 85000.00, 175000.00, '2026-11-02', '2026-11-14', 1, 1, 'Matrícula y mensualidad de inscripción', 0, 175000.00),
 (21, 35, 41, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-11-14', 3, 2, 'Mensualidad Noviembre 2026', 20, 64000.00),
-(22, 34, 39, 'Noviembre', '2026', 0.00, 80000.00, 800000.00, '2026-11-02', '2026-11-14', 3, 1, 'Mensualidad Noviembre 2026', 0, 800000.00);
+(22, 34, 39, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-11-14', 3, 1, 'Mensualidad Noviembre 2026', 0, 80000.00),
+(23, 38, 50, 'Noviembre', '2026', 85000.00, 90000.00, 175000.00, '2026-11-01', '2026-11-25', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 175000.00);
 
 -- --------------------------------------------------------
 
@@ -456,10 +463,11 @@ CREATE TABLE `jugadores` (
 INSERT INTO `jugadores` (`id_jugadores`, `foto`, `nombres`, `apellidos`, `fecha_nacimiento`, `iniciales`, `id_responsable`, `id_categorias`, `created_at`, `id_eps`, `id_instructor`, `id_uniforme`, `estado`) VALUES
 (32, '39058e57d119768de3a5c6e60d27fae0.jpg', 'Cristian', 'Motta', '2000-02-01', 'CMT', 18, 6, '2026-10-20 21:10:57', 6, 6, 3, 'activo'),
 (33, '2be90d1c7973712705645fd38662af21.jpg', 'Santiago', 'Rua', '2013-10-31', 'RSA', 20, 4, '2026-10-31 22:54:19', 9, 3, NULL, 'activo'),
-(34, 'a2ceb372676e791a951da58334116ee3.jpg', 'Mariana', 'Gil', '2011-10-31', 'GMA', 21, 5, '2026-10-31 23:03:38', 2, 6, NULL, 'activo'),
+(34, 'a2ceb372676e791a951da58334116ee3.jpg', 'Mariana', 'Gil', '2011-10-31', 'GMA', 21, 5, '2026-10-31 23:03:38', 2, 4, NULL, 'inactivo'),
 (35, '5684ba5dae6bf96dbb2d8c64b4fabcae.jpg', 'Ana', 'Franco', '2011-07-06', 'FAn', 22, 3, '2026-10-31 23:18:10', 10, 1, 4, 'activo'),
-(36, '6cc1677bd166b8a36dc3de959575e023.jpg', 'Andres', 'Castaño', '2010-09-08', 'CAD', 23, 5, '2026-10-31 23:21:32', 2, 2, 1, 'activo'),
-(37, NULL, 'Tiago', 'Rodriguez Aguirre', '2014-11-06', 'TRA', 24, 2, '2026-11-14 15:41:53', 4, 2, 2, 'activo');
+(36, '6cc1677bd166b8a36dc3de959575e023.jpg', 'Andres', 'Castaño', '2010-09-08', 'CAD', 23, 5, '2026-10-31 23:21:32', 2, 4, 1, 'activo'),
+(37, NULL, 'Tiago', 'Rodriguez Aguirre', '2014-11-06', 'TRA', 24, 2, '2026-11-14 15:41:53', 4, 2, 2, 'activo'),
+(38, '0db1bbe33e7eb9b19482968171c4ca42.jpg', 'Andres', 'Franco', '2004-02-01', 'FAS', 25, 6, '2026-11-25 21:23:32', 1, 6, 5, 'activo');
 
 -- --------------------------------------------------------
 
@@ -484,6 +492,13 @@ CREATE TABLE `jugadores_inactivos` (
   `descripcion_inactivacion` text DEFAULT NULL,
   `id_usuario_inactivacion` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `jugadores_inactivos`
+--
+
+INSERT INTO `jugadores_inactivos` (`id_jugadores`, `foto`, `nombres`, `apellidos`, `fecha_nacimiento`, `iniciales`, `id_responsable`, `id_categorias`, `created_at`, `id_eps`, `id_instructor`, `fecha_inactivacion`, `motivo_inactivacion`, `descripcion_inactivacion`, `id_usuario_inactivacion`) VALUES
+(34, 'a2ceb372676e791a951da58334116ee3.jpg', 'Mariana', 'Gil', '2011-10-31', 'GMA', 21, 5, '2026-10-31 23:03:38', 2, 4, '2026-11-28 21:59:38', 'Ajuste administrativo', NULL, 5);
 
 -- --------------------------------------------------------
 
@@ -532,11 +547,13 @@ CREATE TABLE `notificaciones` (
 --
 
 INSERT INTO `notificaciones` (`id`, `clave_unica`, `tipo`, `prioridad`, `id_jugadores`, `titulo`, `mensaje`, `url`, `fecha_evento`, `estado`, `resolucion`, `creada_en`, `actualizada_en`) VALUES
-(4, 'docs_pendientes:32', 'documento_pendiente', 'media', 32, 'Documentos pendientes', 'Cristian Motta · Falta: Certificado EPS, Consentimiento informado, Ficha IDRD', 'documentos/gestionar/32', '2026-11-11 16:17:00', 'revisada', NULL, '2026-11-10 14:41:10', '2026-11-24 16:01:49'),
-(5, 'docs_pendientes:33', 'documento_pendiente', 'media', 33, 'Documentos pendientes', 'Santiago Rua · Falta: Certificado EPS, Consentimiento informado, Ficha IDRD', 'documentos/gestionar/33', '2026-11-10 14:41:10', 'revisada', NULL, '2026-11-10 14:41:10', '2026-11-24 16:01:50'),
-(14, 'docs_pendientes:37', 'documento_pendiente', 'media', 37, 'Documentos pendientes', 'Tiago Rodriguez Aguirre · Falta: Certificado EPS, Consentimiento informado, Ficha IDRD', 'documentos/gestionar/37', '2026-11-14 10:41:54', 'revisada', NULL, '2026-11-14 10:41:54', '2026-11-24 16:01:48'),
-(17, 'docs_pendientes:35', 'documento_pendiente', 'media', 35, 'Documentos pendientes', 'Ana Franco · Falta: Consentimiento informado, Ficha IDRD', 'documentos/gestionar/35', '2026-11-14 10:52:36', 'revisada', NULL, '2026-11-14 10:52:36', '2026-11-24 16:01:51'),
-(20, 'docs_pendientes:34', 'documento_pendiente', 'media', 34, 'Documentos pendientes', 'Mariana Gil · Falta: Certificado EPS, Consentimiento informado, Ficha IDRD', 'documentos/gestionar/34', '2026-11-21 15:47:26', 'revisada', NULL, '2026-11-14 11:15:30', '2026-11-24 16:01:46');
+(23, 'pago:23', 'pago_registrado', 'baja', 38, 'Pago registrado', 'Andres Franco · Noviembre 2026 · $175.000 · 25/11/2026', 'jugadores/deudas', '2026-11-25 00:00:00', 'nueva', NULL, '2026-11-25 16:23:33', '2026-11-25 16:23:33'),
+(24, 'docs_pendientes:32', 'documento_pendiente', 'media', 32, 'Documentos pendientes', 'Cristian Motta · Falta: Certificado EPS, Consentimiento informado, Ficha IDRD', 'documentos/gestionar/32', '2026-11-25 16:26:48', 'nueva', NULL, '2026-11-25 16:26:48', '2026-11-25 16:26:48'),
+(25, 'docs_pendientes:33', 'documento_pendiente', 'media', 33, 'Documentos pendientes', 'Santiago Rua · Falta: Certificado EPS, Consentimiento informado, Ficha IDRD', 'documentos/gestionar/33', '2026-11-25 16:26:48', 'nueva', NULL, '2026-11-25 16:26:48', '2026-11-25 16:26:48'),
+(27, 'docs_pendientes:35', 'documento_pendiente', 'media', 35, 'Documentos pendientes', 'Ana Franco · Falta: Consentimiento informado, Ficha IDRD', 'documentos/gestionar/35', '2026-11-25 16:26:48', 'nueva', NULL, '2026-11-25 16:26:48', '2026-11-25 16:26:48'),
+(28, 'docs_pendientes:37', 'documento_pendiente', 'media', 37, 'Documentos pendientes', 'Tiago Rodriguez Aguirre · Falta: Certificado EPS, Consentimiento informado, Ficha IDRD', 'documentos/gestionar/37', '2026-11-25 16:26:48', 'nueva', NULL, '2026-11-25 16:26:48', '2026-11-25 16:26:48'),
+(29, 'docs_pendientes:38', 'documento_pendiente', 'baja', 38, 'Documentos pendientes', 'Andres Franco · Falta: Certificado EPS, Consentimiento informado, Ficha IDRD', 'documentos/gestionar/38', '2026-11-25 16:26:48', 'nueva', NULL, '2026-11-25 16:26:48', '2026-11-25 16:26:48'),
+(30, 'inactivo:34:1795921178', 'inactivo', 'baja', 34, 'Jugador inactivo', 'Mariana Gil · Desactivado el 28/11/2026 · Ajuste administrativo', 'jugadores/desactivacion', '2026-11-28 21:59:40', 'nueva', NULL, '2026-11-28 21:59:40', '2026-11-28 21:59:40');
 
 -- --------------------------------------------------------
 
@@ -561,11 +578,25 @@ INSERT INTO `notificaciones_configuracion` (`clave`, `valor`) VALUES
 ('activar_pagos', '1'),
 ('activar_vencimientos', '1'),
 ('dias_anticipacion', '1'),
-('frecuencia_documentos', '1'),
+('frecuencia_documentos', '15'),
 ('frecuencia_inactivos', '1'),
 ('frecuencia_mora', '1'),
 ('monto_pago_importante', '0'),
-('ultima_generacion', '2026-11-25 16:00:14');
+('ultima_generacion', '2026-11-28 23:06:55');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `quick_login_tokens`
+--
+
+CREATE TABLE `quick_login_tokens` (
+  `token_hash` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `binding_hash` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `password_hash` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `expires_at` bigint(20) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -593,7 +624,8 @@ INSERT INTO `responsables` (`id_responsable`, `nombres`, `apellidos`, `id_tipo_d
 (21, 'Hector', 'Gil', 1, '334565768', '3215577444'),
 (22, 'Mario', 'Franco', 3, '40995555', '3158886696'),
 (23, 'Julian', 'Castaño', 3, '346675758', '3127788484'),
-(24, 'hUGO', 'FLOREZ CLABIJO', 3, '19437461', '3134731884');
+(24, 'hUGO', 'FLOREZ CLABIJO', 3, '19437461', '3134731884'),
+(25, 'Gabriel', 'Franco', 3, '1122099388', '3211100029');
 
 -- --------------------------------------------------------
 
@@ -660,7 +692,8 @@ INSERT INTO `uniformes_tallas` (`id_uniforme`, `numero_camisa`, `talla_camisa`, 
 (1, '10', '36', '36', '32', '2026-11-13 02:01:22'),
 (2, '6', '16', NULL, NULL, '2026-11-14 15:41:53'),
 (3, '10', 'XL', NULL, 'Adolescente', '2026-11-17 17:17:31'),
-(4, '25', 'L', NULL, 'Adolescente', '2026-11-20 03:58:55');
+(4, '25', 'L', NULL, 'Adolescente', '2026-11-20 03:58:55'),
+(5, '19', 'X', NULL, 'Adulto', '2026-11-25 21:23:32');
 
 -- --------------------------------------------------------
 
@@ -680,20 +713,23 @@ CREATE TABLE `usuarios` (
   `pin_recuperacion` varchar(255) DEFAULT NULL,
   `token_password` varchar(255) DEFAULT NULL,
   `expired_session` datetime DEFAULT NULL,
-  `request_password` tinyint(1) DEFAULT 0
+  `request_password` tinyint(1) DEFAULT 0,
+  `quick_login_enabled` tinyint(1) NOT NULL DEFAULT 0,
+  `quick_login_minutes` smallint(5) UNSIGNED NOT NULL DEFAULT 2,
+  `recovery_attempts` tinyint(3) UNSIGNED NOT NULL DEFAULT 0,
+  `recovery_blocked_until` datetime DEFAULT NULL,
+  `recovery_send_failures` tinyint(3) UNSIGNED NOT NULL DEFAULT 0,
+  `recovery_last_request` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `usuarios` (`id`, `nombre_completo`, `usuario`, `documento_identidad`, `telefono`, `foto`, `contrasena`, `creado_en`, `pin_recuperacion`, `token_password`, `expired_session`, `request_password`) VALUES
-(1, 'David mora', 'davi1@gmail.com', NULL, NULL, NULL, '$2y$10$aFuRwi7s9XI9m0nDGWM92OEqSXninYWWIg5RexHdyVtd4EpFbX5DW', '0000-00-00 00:00:00', '$2y$10$uVpBPJnHhM96bhIH2fzFS.Cy3OTnWOlvJPpTaoM3CX1W0TURplSfW', '4f5a39adaecee0ee98e902f88bdb268e7a2675607282b61211893a968bc564aa', '2026-08-04 05:40:14', 0),
-(2, 'Noni', 'Noni@gmail.com', NULL, NULL, NULL, '$2y$10$aFuRwi7s9XI9m0nDGWM92OEqSXninYWWIg5RexHdyVtd4EpFbX5DW', '2026-05-17 23:20:48', NULL, NULL, NULL, 0),
-(5, 'Cristian David', 'cdavidg4396@gmail.com', '1099922278', '3146649076', '340cfd556ea011ee667590bb710acd60.jpg', '$2y$10$r1/x7fnmYAPmyZDJiEDysO1BobAk3y5kNsmvyN7aF4mjFjxmNpXvu', '2026-05-26 15:54:10', NULL, NULL, NULL, 1),
-(6, 'JuanS', 'jsebastian1315@gmail.com', NULL, NULL, NULL, '$2y$10$StsqBLHimiWOmybVBZxeHuw647eiOScW4jTFzNclez3hKUbOkR.0W', '2026-05-26 23:19:13', '$2y$10$aTDDQCYkr.HaM/jb/0VdOe6F9NgZfaoB4MY28rLKkJ9ZwRFULX63K', '9bba13f36a47a4570ea8ef80d5919ecbf8862a215f9dc4448ddd541c067fd4af', '2026-07-20 07:58:29', 0),
-(7, 'David Angel', 'davidangel11222@gmail.com', NULL, NULL, NULL, '$2y$10$rIIaAD07wWtThQHaLq6M3uaZaC4W1fKCrjGaNuw/1Pbn9VdVjItcm', '2026-07-23 03:58:21', NULL, NULL, NULL, 0),
-(12, 'Eliana', 'karitolcortes2008@gmail.com', '1021790153', '3222876543', NULL, '$2y$10$QiyoMhcq.djPoDzGDwIJguATOo7B0TUV/unwCS1cn3KCrFt7kc3Xe', '2026-10-21 00:47:49', NULL, NULL, NULL, 1);
+INSERT INTO `usuarios` (`id`, `nombre_completo`, `usuario`, `documento_identidad`, `telefono`, `foto`, `contrasena`, `creado_en`, `pin_recuperacion`, `token_password`, `expired_session`, `request_password`, `quick_login_enabled`, `quick_login_minutes`, `recovery_attempts`, `recovery_blocked_until`, `recovery_send_failures`, `recovery_last_request`) VALUES
+(5, 'Cristian David', 'cdavidg4396@gmail.com', '1099922278', '3146649076', '340cfd556ea011ee667590bb710acd60.jpg', '$2y$10$DwbmBOXa9da6ZrFPtjFXwuIsMmPNq.xV2oZREEIMfixjpQDmHfjPq', '2026-05-26 15:54:10', NULL, NULL, NULL, 1, 1, 1, 0, NULL, 0, '2026-11-28 22:51:27'),
+(7, 'David Angel', 'davidangel11222@gmail.com', NULL, NULL, NULL, '$2y$10$rIIaAD07wWtThQHaLq6M3uaZaC4W1fKCrjGaNuw/1Pbn9VdVjItcm', '2026-07-23 03:58:21', NULL, NULL, NULL, 0, 0, 2, 0, NULL, 0, NULL),
+(12, 'Eliana', 'karitolcortes2008@gmail.com', '1021790153', '3222876543', NULL, '$2y$10$QiyoMhcq.djPoDzGDwIJguATOo7B0TUV/unwCS1cn3KCrFt7kc3Xe', '2026-10-21 00:47:49', NULL, NULL, NULL, 1, 0, 2, 0, NULL, 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -894,6 +930,14 @@ ALTER TABLE `notificaciones_configuracion`
   ADD PRIMARY KEY (`clave`);
 
 --
+-- Indices de la tabla `quick_login_tokens`
+--
+ALTER TABLE `quick_login_tokens`
+  ADD PRIMARY KEY (`token_hash`),
+  ADD KEY `expires_at` (`expires_at`),
+  ADD KEY `fk_quick_login_user` (`user_id`);
+
+--
 -- Indices de la tabla `responsables`
 --
 ALTER TABLE `responsables`
@@ -939,13 +983,13 @@ ALTER TABLE `actividad`
 -- AUTO_INCREMENT de la tabla `cambios_masivos_estado`
 --
 ALTER TABLE `cambios_masivos_estado`
-  MODIFY `id_cambio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id_cambio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT de la tabla `cambios_masivos_jugadores`
 --
 ALTER TABLE `cambios_masivos_jugadores`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT de la tabla `categorias`
@@ -969,13 +1013,13 @@ ALTER TABLE `configuracion_ciclos`
 -- AUTO_INCREMENT de la tabla `deudas`
 --
 ALTER TABLE `deudas`
-  MODIFY `id_deudas` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
+  MODIFY `id_deudas` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
 
 --
 -- AUTO_INCREMENT de la tabla `documentos`
 --
 ALTER TABLE `documentos`
-  MODIFY `id_documento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `id_documento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT de la tabla `documentos_gestion`
@@ -999,7 +1043,7 @@ ALTER TABLE `historial_ciclo_jugadores`
 -- AUTO_INCREMENT de la tabla `historial_deuda`
 --
 ALTER TABLE `historial_deuda`
-  MODIFY `id_historial` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id_historial` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de la tabla `instructor`
@@ -1011,7 +1055,7 @@ ALTER TABLE `instructor`
 -- AUTO_INCREMENT de la tabla `jugadores`
 --
 ALTER TABLE `jugadores`
-  MODIFY `id_jugadores` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
+  MODIFY `id_jugadores` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
 
 --
 -- AUTO_INCREMENT de la tabla `metodo_pago`
@@ -1023,13 +1067,13 @@ ALTER TABLE `metodo_pago`
 -- AUTO_INCREMENT de la tabla `notificaciones`
 --
 ALTER TABLE `notificaciones`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT de la tabla `responsables`
 --
 ALTER TABLE `responsables`
-  MODIFY `id_responsable` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id_responsable` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT de la tabla `tipos_beca`
@@ -1047,7 +1091,7 @@ ALTER TABLE `tipo_documento`
 -- AUTO_INCREMENT de la tabla `uniformes_tallas`
 --
 ALTER TABLE `uniformes_tallas`
-  MODIFY `id_uniforme` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_uniforme` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
@@ -1156,6 +1200,12 @@ ALTER TABLE `jugadores_inactivos`
 --
 ALTER TABLE `notificaciones`
   ADD CONSTRAINT `fk_notificaciones_jugador` FOREIGN KEY (`id_jugadores`) REFERENCES `jugadores` (`id_jugadores`) ON DELETE SET NULL;
+
+--
+-- Filtros para la tabla `quick_login_tokens`
+--
+ALTER TABLE `quick_login_tokens`
+  ADD CONSTRAINT `fk_quick_login_user` FOREIGN KEY (`user_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE;
 
 --
 -- Filtros para la tabla `responsables`
