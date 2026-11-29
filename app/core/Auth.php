@@ -14,6 +14,11 @@ class Auth {
     // Registar un usuario
     public static function login(array $datos): void
     {
+        if (!session_regenerate_id(true)) {
+            throw new RuntimeException('No se pudo renovar la sesion');
+        }
+        unset($_SESSION['csrf_token'], $_SESSION['recovery_user'], $_SESSION['recovery_grant'], $_SESSION['recovery_challenge'], $_SESSION['recovery_until']);
+        $_SESSION['quick_password'] = isset($datos['contrasena']) ? hash('sha256', $datos['contrasena']) : '';
         $_SESSION['usuario'] = [
             'id' => $datos['id'] ?? null,
             'nombre_completo' => $datos['nombre_completo'] ?? null,
@@ -53,6 +58,17 @@ class Auth {
     }
 
 
+    public static function expireCookie(string $name): void
+    {
+        $params = session_get_cookie_params();
+        setcookie($name, '', [
+            'expires' => time() - 3600, 'path' => $params['path'],
+            'domain' => $params['domain'], 'secure' => $params['secure'],
+            'httponly' => true, 'samesite' => 'Strict'
+        ]);
+        unset($_COOKIE[$name]);
+    }
+
     // cerrar la session completamente
     public static function logout(): void
     {
@@ -64,10 +80,11 @@ class Auth {
         }
 
         // Establecer cookie de logout manual (5 minutos)
-        setcookie('logout_manual', '1', time() + 300, '/streepsoft/', '', false, true);
+        self::expireCookie('logout_manual');
 
         // Limpiar cookie de quick_login_data (si existe)
-        setcookie('quick_login_data', '', time() - 3600, '/streepsoft/', '', false, true);
+        self::expireCookie('quick_login_data');
+        self::expireCookie('streepsoft_quick_token');
 
         // Destruir sesión
         $_SESSION = [];
@@ -75,16 +92,7 @@ class Auth {
 
         // Limpiar PHPSESSID
         if (ini_get("session.use_cookies")) {
-            $params = session_get_cookie_params();
-            setcookie(
-                session_name(),
-                '',
-                time() - 42000,
-                $params["path"],
-                $params["domain"],
-                $params["secure"],
-                $params["httponly"]
-            );
+            self::expireCookie(session_name());
         }
 
         error_log("Logout manual: $nombre - Cookies limpiadas");

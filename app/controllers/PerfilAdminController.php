@@ -1,6 +1,24 @@
 <?php
 class PerfilAdminController extends Controller
 {
+    public function guardarInicioRapido(): void
+    {
+        if (!Auth::check() || $_SERVER['REQUEST_METHOD'] !== 'POST' || !is_string($_POST['_token'] ?? null) || !$this->validateCSRFToken($_POST['_token'])) { http_response_code(403); exit; }
+        $enabled = isset($_POST['quick_enabled']) ? 1 : 0;
+        $minutes = filter_var($_POST['quick_minutes'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1,'max_range'=>60]]);
+        $password = $_POST['current_password'] ?? null;
+        $user = (new Usuario($this->pdo))->obtenerPorId(Auth::id());
+        if (!$user || !is_string($password) || !password_verify($password, $user['contrasena']) || $minutes === false) $this->redirect('/streepsoft/perfil/administrador?quick=error');
+        try {
+            $this->pdo->beginTransaction();
+            $q = $this->pdo->prepare('UPDATE usuarios SET quick_login_enabled=?, quick_login_minutes=? WHERE id=?');
+            $q->execute([$enabled,$minutes,Auth::id()]);
+            $q = $this->pdo->prepare('DELETE FROM quick_login_tokens WHERE user_id=?'); $q->execute([Auth::id()]);
+            $this->pdo->commit();
+        } catch (Throwable $e) { if ($this->pdo->inTransaction()) $this->pdo->rollBack(); $this->redirect('/streepsoft/perfil/administrador?quick=error'); }
+        $this->redirect('/streepsoft/perfil/administrador?quick=ok');
+    }
+
     public function perfil(): void
     {
         $usuarioModel = new Usuario($this->pdo);

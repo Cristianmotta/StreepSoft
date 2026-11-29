@@ -21,7 +21,7 @@ function mostrarOcultarColumna(numeroColumna, mostrar) {
     const columna = Number(numeroColumna) + 1;
 
     const celdas = document.querySelectorAll(
-        `#tablaJugadores tr > *:nth-child(${columna})`
+        `#tablaInstrutores tr > *:nth-child(${columna})`
     );
 
     celdas.forEach(celda => {
@@ -36,7 +36,7 @@ checkboxesColumnas.forEach(checkbox => {
     const numeroColumna = checkbox.dataset.columna;
 
     const estadoGuardado = localStorage.getItem(
-        `columna_${numeroColumna}`
+        `instructor_columna_${numeroColumna}`
     );
 
     // Si existe una configuración guardada,
@@ -56,7 +56,7 @@ checkboxesColumnas.forEach(checkbox => {
     checkbox.addEventListener("change", function () {
 
         localStorage.setItem(
-            `columna_${numeroColumna}`,
+            `instructor_columna_${numeroColumna}`,
             this.checked
         );
 
@@ -149,10 +149,10 @@ function actualizarTabla() {
     });
 
     if (totalRegistros === 0) {
-        infoRegistros.textContent = "Mostrando 0 - 0 de 0 jugadores";
+        infoRegistros.textContent = "Mostrando 0 - 0 de 0 instructores";
     } else {
         infoRegistros.textContent =
-            `Mostrando ${inicio + 1} - ${fin} de ${totalRegistros} jugadores`;
+            `Mostrando ${inicio + 1} - ${fin} de ${totalRegistros} instructores`;
         infoRegistros.style.marginTop = "12px";
         infoRegistros.style.marginLeft = "5px";
         infoRegistros.style.fontFamily = '"Poppins", sans-serif';

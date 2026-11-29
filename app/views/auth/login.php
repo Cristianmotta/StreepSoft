@@ -56,6 +56,7 @@ if (isset($_GET['success'])) {
     <link rel="stylesheet" href="/streepsoft/public/css/login/login-alert.css">
     <link rel="stylesheet" href="/streepsoft/public/css/ayuda/ayuda.css">
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/password-toggle.css">
 </head>
 <body class="background-login">
     <div class="page-wrapper">
@@ -73,6 +74,7 @@ if (isset($_GET['success'])) {
             <p class="p1-login">Porfavor Ingresa tus credenciales para ingresar</p>
 
             <form action="/streepsoft/login" method="POST">
+                <input type="hidden" name="_token" value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
 
                 <div class="input-group">
                     <label for="email">Correo</label>
@@ -86,7 +88,7 @@ if (isset($_GET['success'])) {
                     <label for="password">Contraseña</label>
                     <div class="input-wrapper">
                         <i class="fa-solid fa-lock"></i>
-                        <input type="password" id="password" name="contrasena" placeholder="Contraseña" required>
+                        <input type="password" id="password" name="contrasena" placeholder="Contraseña" required data-password-toggle>
                     </div>
                 </div>
 
@@ -129,14 +131,12 @@ if (isset($_GET['success'])) {
                         })
                     </script>
 
-                <?php endif; ?> 
-
-
+                <?php endif; ?>
                 <button class="buttonLogin" type="submit">Ingresar</button>
 
                 <div class="link">
                     <div class="link-password">
-                        <a class="alogin" href="/streepsoft/app/views/auth/logincorreo.php">¿Olvidaste tu <span>contraseña?</span> </a>
+                        <a href="/streepsoft/recuperacion">¿Olvidaste tu contraseña?</a>
                     </div>
 
                 </div>
@@ -187,5 +187,6 @@ if (isset($_GET['success'])) {
             }).catch(e => {}); // Ignorar errores
         });
     </script> 
+    <script src="/streepsoft/public/js/perfilAdmin/password-toggle.js" defer></script>
 </body>
 </html>
