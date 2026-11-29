@@ -17540,3 +17540,44 @@ Stack trace:
 [25-Nov-2026 15:54:14 America/Bogota] Home - COOKIE logout_manual: false
 [25-Nov-2026 15:54:44 America/Bogota] Login exitoso: cdavidg4396@gmail.com
 [25-Nov-2026 15:54:44 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[25-Nov-2026 16:10:41 America/Bogota] Quick login cookie establecida para: davidangel11222@gmail.com
+[25-Nov-2026 16:10:41 America/Bogota] Session expirada por timeout: davidangel11222@gmail.com
+[25-Nov-2026 16:10:41 America/Bogota] Home - quickLoginDisponible: true
+[25-Nov-2026 16:10:41 America/Bogota] Home - COOKIE quick_login_data: true
+[25-Nov-2026 16:10:41 America/Bogota] Home - COOKIE logout_manual: false
+[25-Nov-2026 16:10:44 America/Bogota] Login exitoso: davidangel11222@gmail.com
+[25-Nov-2026 16:10:44 America/Bogota] Quick login cookie limpiada tras uso exitoso
+[25-Nov-2026 16:10:44 America/Bogota] Quick login exitoso: davidangel11222@gmail.com
+[25-Nov-2026 16:10:45 America/Bogota] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\StreepSoft\app\views\navegacion\navegacion.php on line 26
+[25-Nov-2026 16:31:48 America/Bogota] Quick login cookie establecida para: davidangel11222@gmail.com
+[25-Nov-2026 16:31:48 America/Bogota] Session expirada por timeout: davidangel11222@gmail.com
+[25-Nov-2026 16:31:48 America/Bogota] Home - quickLoginDisponible: true
+[25-Nov-2026 16:31:48 America/Bogota] Home - COOKIE quick_login_data: true
+[25-Nov-2026 16:31:48 America/Bogota] Home - COOKIE logout_manual: false
+[25-Nov-2026 16:33:49 America/Bogota] Home - quickLoginDisponible: false
+[25-Nov-2026 16:33:49 America/Bogota] Home - COOKIE quick_login_data: false
+[25-Nov-2026 16:33:49 America/Bogota] Home - COOKIE logout_manual: false
+[28-Nov-2026 18:35:39 America/Bogota] Home - quickLoginDisponible: false
+[28-Nov-2026 18:35:39 America/Bogota] Home - COOKIE quick_login_data: false
+[28-Nov-2026 18:35:39 America/Bogota] Home - COOKIE logout_manual: false
+[28-Nov-2026 18:50:47 America/Bogota] Login exitoso: davidangel11222@gmail.com
+[28-Nov-2026 18:50:47 America/Bogota] Login exitoso: davidangel11222@gmail.com
+[28-Nov-2026 18:50:48 America/Bogota] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\StreepSoft\app\views\navegacion\navegacion.php on line 26
+[28-Nov-2026 18:50:54 America/Bogota] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\StreepSoft\app\views\navegacion\navegacion.php on line 26
+[28-Nov-2026 18:50:58 America/Bogota] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\StreepSoft\app\views\navegacion\navegacion.php on line 26
+[28-Nov-2026 18:51:00 America/Bogota] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\StreepSoft\app\views\navegacion\navegacion.php on line 26
+[28-Nov-2026 18:51:39 America/Bogota] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\StreepSoft\app\views\navegacion\navegacion.php on line 26
+[29-Nov-2026 13:15:09 America/Bogota] Home - quickLoginDisponible: false
+[29-Nov-2026 13:15:09 America/Bogota] Home - COOKIE quick_login_data: false
+[29-Nov-2026 13:15:09 America/Bogota] Home - COOKIE logout_manual: false
+[29-Nov-2026 13:15:15 America/Bogota] Login exitoso: davidangel11222@gmail.com
+[29-Nov-2026 13:15:15 America/Bogota] Login exitoso: davidangel11222@gmail.com
+[29-Nov-2026 13:48:51 America/Bogota] Quick login cookie establecida para: davidangel11222@gmail.com
+[29-Nov-2026 13:48:51 America/Bogota] Session expirada por timeout: davidangel11222@gmail.com
+[29-Nov-2026 13:48:51 America/Bogota] Home - quickLoginDisponible: true
+[29-Nov-2026 13:48:51 America/Bogota] Home - COOKIE quick_login_data: true
+[29-Nov-2026 13:48:51 America/Bogota] Home - COOKIE logout_manual: false
+[29-Nov-2026 13:53:27 America/Bogota] Login exitoso: davidangel11222@gmail.com
+[29-Nov-2026 13:53:27 America/Bogota] Login exitoso: davidangel11222@gmail.com
+[29-Nov-2026 14:31:49 America/Bogota] PHP Warning:  Undefined array key "acudiente" in C:\xampp\htdocs\StreepSoft\app\controllers\JugadorController.php on line 506
+[29-Nov-2026 14:31:49 America/Bogota] PHP Warning:  Undefined array key "numero_acudiente" in C:\xampp\htdocs\StreepSoft\app\controllers\JugadorController.php on line 506

@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alumno</title>
     <link rel="stylesheet" href="/streepsoft/public/css/nuevo/formularioJugador.css">
 </head>
+
 <body>
     <div class="contenedor">
         <div class="contenedor-pagina-1">
@@ -15,8 +18,8 @@
                     <h1>Nuevo Jugador</h1>
                     <i class="mingcute--user-add-fill"></i>
                 </div>
-                
-                <p>Complete los campos para agregar un nuevo alumno</p>      
+
+                <p>Complete los campos para agregar un nuevo alumno</p>
             </div>
 
             <div class="contenedor-pasos">
@@ -38,7 +41,7 @@
                         <span>uniforme</span>
                     </div>
 
-                    
+
                     <div class="paso">
                         <div class="circulo"></div>
                         <span>Acudiente</span>
@@ -58,27 +61,27 @@
         <?php if (isset($_GET['error'])): ?>
             <p style="color:#e74c3c; font-weight:bold;">
                 <?php
-                    $errores = [
-                        'csrf' => 'Token de seguridad inválido, intenta de nuevo.',
-                        'campos_vacios' => 'Faltan campos obligatorios por completar.',
-                        'fecha_invalida' => 'La fecha de nacimiento no es válida.',
-                        'creacion_fallida' => 'No se pudo guardar el alumno, intenta de nuevo.',
-                    ];
-                    echo htmlspecialchars($errores[$_GET['error']] ?? 'Ocurrió un error.');
+                $errores = [
+                    'csrf' => 'Token de seguridad inválido, intenta de nuevo.',
+                    'campos_vacios' => 'Faltan campos obligatorios por completar.',
+                    'fecha_invalida' => 'La fecha de nacimiento no es válida.',
+                    'creacion_fallida' => 'No se pudo guardar el alumno, intenta de nuevo.',
+                ];
+                echo htmlspecialchars($errores[$_GET['error']] ?? 'Ocurrió un error.');
                 ?>
             </p>
         <?php endif; ?>
 
         <form action="/streepsoft/jugadores/guardar" method="POST" enctype="multipart/form-data" id="formjugador" target="_top">
-            
+
             <input type="hidden" name="_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
-            
+
             <section class="paso-formulario activo">
                 <div class="contenido-datos">
 
                     <div class="contenedor-foto">
                         <label class="zona-foto" id="zonaFoto">
-                            
+
                             <i class="fluent--camera-add-48-filled"></i>
 
                             <span class="texto-foto">
@@ -87,12 +90,12 @@
                             </span>
                             <img class="foto-miniatura" id="fotoMiniatura" src="#" alt="Foto del alumno" />
                         </label>
-                        
+
                         <input type="file"
-                               id="inputFoto"
-                               name="foto"
-                               accept="image/png, image/jpeg"
-                               hidden>
+                            id="inputFoto"
+                            name="foto"
+                            accept="image/png, image/jpeg"
+                            hidden>
 
                         <p class="foto-info">
                             JPG · PNG · MAX: 2 MB
@@ -108,30 +111,40 @@
 
                         <div class="grid-2">
                             <div class="grupo">
-                                <label for="">segundo apellido</label>
+                                <label for="">Segundo Apellido</label>
                                 <input type="text"
+                                    inputmode="text"
+                                    pattern="[A-Za-z]+"
                                     name="apellido2"
-                                    placeholder="Opcional">
-                            </div>
-
-                            <div class="grupo">
-                                <label for="">segundo nombre</label>
-                                <input type="text"
-                                    name="nombre2"
-                                    placeholder="Opcional">
-                            </div>
-
-                            <div class="grupo">
-                                <label for="">primer apellido</label>
-                                <input type="text"
-                                    name="apellido1"
+                                    oninput="this.value = this.value.replace(/[^A-Za-z]/g, '')"
+                                    onkeypress="return /[A-Za-z]/.test(event.key)"
                                     placeholder="Obligatorio" required>
                             </div>
 
                             <div class="grupo">
-                                <label for="">primer Nombre</label>
+                                <label for="">Segundo Nombre</label>
+                                <input type="text"
+                                    name="nombre2"
+                                    oninput="this.value = this.value.replace(/[^A-Za-z]/g, '')"
+                                    onkeypress="return /[A-Za-z]/.test(event.key)"
+                                    placeholder="Opcional">
+                            </div>
+
+                            <div class="grupo">
+                                <label for="">Primer Apellido</label>
+                                <input type="text"
+                                    name="apellido1"
+                                    oninput="this.value = this.value.replace(/[^A-Za-z]/g, '')"
+                                    onkeypress="return /[A-Za-z]/.test(event.key)"
+                                    placeholder="Obligatorio" required>
+                            </div>
+
+                            <div class="grupo">
+                                <label for="">Primer Nombre</label>
                                 <input type="text"
                                     name="nombre1"
+                                    oninput="this.value = this.value.replace(/[^A-Za-z]/g, '')"
+                                    onkeypress="return /[A-Za-z]/.test(event.key)"
                                     placeholder="Obligatorio" required>
                             </div>
 
@@ -150,19 +163,26 @@
 
                             <div class="grupo">
                                 <label for="">Identificacion</label>
-                                <input type="text"
+                                <input type="numeric"
                                     inputmode="numeric"
-                                    name="documento"
                                     pattern="[0-9]*"
+                                    name="documento"
                                     maxlength="10"
-                                    placeholder="Escribe tu Documento" required>
+                                    placeholder="Escribe tu Documento" required
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                    onkeypress="return /[0-9]/.test(event.key)">
                             </div>
 
                             <div class="grupo">
                                 <label for="">Iniciales</label>
                                 <input type="text"
+                                    inputmode="text"
+                                    pattern="[A-Za-z]{3}"
                                     name="iniciales"
-                                    placeholder="Opcinal">
+                                    maxlength="3"
+                                    placeholder="(Solo 3 letras)"
+                                    oninput="this.value = this.value.replace(/[^A-Za-z]/g, '').toUpperCase()"
+                                    onkeypress="return /[A-Za-z]/.test(event.key)">
                             </div>
                         </div>
                     </div>
@@ -232,7 +252,7 @@
                         </select>
                     </div>
 
-                    
+
                     <div class="grupo">
                         <label>Categoria</label>
 
@@ -267,11 +287,10 @@
                             pattern="[0-9]*"
                             maxlength="3"
                             placeholder="Ej: 10"
-                            value=""
-                        >
+                            value="">
                     </div>
 
-                  <div class="grupo">
+                    <div class="grupo">
                         <label for="talla_camisa">Talla de uniforme</label>
                         <input
                             type="text"
@@ -279,8 +298,7 @@
                             name="talla_camisa"
                             maxlength="10"
                             placeholder="Ej: XL"
-                            value="<?= htmlspecialchars($jugador['talla_camisa'] ?? '') ?>"
-                        >
+                            value="<?= htmlspecialchars($jugador['talla_camisa'] ?? '') ?>">
                     </div>
 
 
@@ -294,7 +312,7 @@
                         </select>
                     </div>
                 </div>
-            </section> 
+            </section>
 
             <section class="paso-formulario">
                 <div class="titulo-seccion">
@@ -338,7 +356,10 @@
                             name="responsable_identificacion"
                             placeholder="Escribe tu Documento"
                             pattern="[0-9]*"
-                            maxlength="10">
+                            maxlength="10"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                            onkeypress="return /[0-9]/.test(event.key)">
+
                     </div>
 
                     <div class="grupo">
@@ -348,12 +369,14 @@
                             name="responsable_numero_celular"
                             placeholder="Telefono de contacto"
                             pattern="[0-9]*"
-                            maxlength="10">
+                            maxlength="10"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                            onkeypress="return /[0-9]/.test(event.key)">
                     </div>
                 </div>
             </section>
 
-                       
+
             <section class="paso-formulario">
                 <div class="titulo-seccion">
                     <div class="fluent--money-24-filled"></div>
@@ -370,7 +393,7 @@
                             autocomplete="off"
                             name="Matricula"
                             maxlength="15"
-                            placeholder="$80.000" required>
+                            placeholder="Valor de la matrícula" required>
                     </div>
 
                     <div class="grupo">
@@ -381,7 +404,7 @@
                             autocomplete="off"
                             name="Mensualidad"
                             maxlength="15"
-                            placeholder="$90.000" required>
+                            placeholder="Valor de la mensualidad" required>
                     </div>
 
                     <div class="grupo">
@@ -409,7 +432,7 @@
                     <div class="grupo">
                         <label>Tipo de beca</label>
 
-                           <select name="id_tipo_becas" required>
+                        <select name="id_tipo_becas" required>
                             <option value="">Seleccione</option>
                             <?php foreach (($tiposBeca ?? []) as $beca): ?>
                                 <option value="<?= (int) $beca['id_tipo_beca'] ?>">
@@ -421,8 +444,8 @@
 
                     <div class="grupo" id="grupoComprobante" style="display: none; margin-bottom: 16px;">
                         <label for="comprobante">Número de comprobante</label>
-                        <input type="text" id="comprobante" name="comprobante" maxlength="10" 
-                                placeholder="Ingrese el número de comprobante" required>
+                        <input type="text" id="comprobante" name="comprobante" maxlength="10"
+                            placeholder="Ingrese el número de comprobante" required>
                     </div>
 
                     <div class="grupo resumen-pago-inicial" style="grid-column: 1 / -1; padding: 14px 16px; border: 1px solid #d6a000; border-radius: 10px; background: rgba(214,160,0,.07); margin-top: 12px;">
@@ -442,28 +465,28 @@
 
             <footer class="acciones" style="margin-top: 12px;">
                 <button type="button"
-                        class="btn btn-cancelar"
-                        id="cerrarRegistro">   
+                    class="btn btn-cancelar"
+                    id="cerrarRegistro">
                     cancelar
                 </button>
 
                 <button type="button"
-                        class="btn btn-anterior"
-                        id="btnAnterior">
+                    class="btn btn-anterior"
+                    id="btnAnterior">
 
                     Anterior
                 </button>
 
                 <button type="button"
-                        class="btn btn-siguiente"
-                        id="btnSiguiente">
+                    class="btn btn-siguiente"
+                    id="btnSiguiente">
 
                     Siguiente
                 </button>
 
                 <button type="submit"
-                        class="btn btn-guardar"
-                        id="btnGuardar">
+                    class="btn btn-guardar"
+                    id="btnGuardar">
                     Guardar
                 </button>
             </footer>
@@ -496,4 +519,5 @@
     <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
 
 </body>
+
 </html>
