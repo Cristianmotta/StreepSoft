@@ -64,7 +64,53 @@ require_once APP_PATH . '/core/Auth.php';
 require_once APP_PATH . '/core/SessionTimeout.php';
 require_once APP_PATH . '/core/QuickLogin.php';
 require_once CONFIG_PATH . '/database.php';
-SessionTimeout::check($pdo);
+    // Obtener el método HTTP (GET, POST, etc)
+    $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+
+    $uri = $_GET['url'] ?? '/';
+    if (!is_string($uri)) { http_response_code(400); exit; }
+
+    // Si viene en REQUEST_URI (cuando .htaccess funciona o entras directo a /public/)
+    if (empty($_GET['url'])) {
+        $uri = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+
+        // Extraer la carpeta del proyecto de BASE_URL
+        $projectFolder = parse_url(BASE_URL, PHP_URL_PATH);
+        $projectFolder = rtrim($projectFolder, '/');
+
+        if (
+            !empty($projectFolder) &&
+            $projectFolder !== '/'
+            && ($uri === $projectFolder || strpos($uri, $projectFolder . '/') === 0)
+        ) {
+            $uri = substr($uri, strlen($projectFolder));
+        }
+
+        if ($uri === '/public' || strpos($uri, '/public/') === 0) {
+            $uri = substr($uri, strlen('/public'));
+        }
+
+        $uri = trim($uri, '/');
+
+        if ($uri === '') {
+            $uri = '/';
+        } else {
+            $uri = '/' . $uri;
+        }
+    }
+
+    $uri = '/' . trim($uri, '/');
+
+// Las consultas automáticas no cuentan como actividad del administrador.
+$statusRequest = $metodo === 'GET' && $uri === '/sesion/estado';
+$background = $statusRequest || ($metodo === 'GET' && $uri === '/notificaciones/panel');
+SessionTimeout::check($pdo, $background, $statusRequest);
+if ($statusRequest) {
+    header('Content-Type: application/json; charset=UTF-8');
+    http_response_code(Auth::check() ? 200 : 401);
+    echo json_encode(['authenticated' => Auth::check()]);
+    exit;
+}
 
 // Fotografias privadas: conservar las URLs existentes, pero exigir sesion.
 $photoRoute = $_GET['url'] ?? '';
@@ -150,8 +196,7 @@ $rutas = [
 ];
 
 // RUTAS PROTEGIDAS (requieren autenticación)
-if (Auth::check()) {
-    $rutasProtegidas = [
+$rutasProtegidas = [
         'GET' => [
             '/dashboard' => ['controller' => 'DashboardController', 'method' => 'index'],
             '/notificaciones/panel' => ['controller' => 'NotificacionController', 'method' => 'panel'],
@@ -208,53 +253,18 @@ if (Auth::check()) {
         ]
     ];
 
+if (Auth::check()) {
     // Combinar rutas
-    foreach ($rutasProtegidas as $metodo => $rutasMetodo) {
-        if (!isset($rutas[$metodo])) {
-            $rutas[$metodo] = [];
+    foreach ($rutasProtegidas as $metodoProtegido => $rutasMetodo) {
+        if (!isset($rutas[$metodoProtegido])) {
+            $rutas[$metodoProtegido] = [];
         }
-        $rutas[$metodo] = array_merge($rutas[$metodo], $rutasMetodo);
+        $rutas[$metodoProtegido] = array_merge($rutas[$metodoProtegido], $rutasMetodo);
     }
 }
 
 
 try {
-    // Obtener el método HTTP (GET, POST, etc)
-    $metodo = $_SERVER['REQUEST_METHOD'];
-
-    $uri = $_GET['url'] ?? '/';
-
-    // Si viene en REQUEST_URI (cuando .htaccess funciona o entras directo a /public/)
-    if (empty($_GET['url'])) {
-        $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-
-        // Extraer la carpeta del proyecto de BASE_URL
-        $projectFolder = parse_url(BASE_URL, PHP_URL_PATH);
-        $projectFolder = rtrim($projectFolder, '/');
-
-        if (
-            !empty($projectFolder) &&
-            $projectFolder !== '/'
-            && strpos($uri, $projectFolder) === 0
-        ) {
-            $uri = substr($uri, strlen($projectFolder));
-        }
-
-        if (strpos($uri, '/public') === 0) {
-            $uri = substr($uri, strlen('/public'));
-        }
-
-        $uri = trim($uri, '/');
-
-        if ($uri === '') {
-            $uri = '/';
-        } else {
-            $uri = '/' . $uri;
-        }
-    }
-
-    $uri = '/' . trim($uri, '/');
-
     // Buscar la ruta en nuestras rutas definidas
     $rutaEncontrada = null;
     $parametros = [];
@@ -275,6 +285,17 @@ try {
 
     // Si no encontramos la ruta, mostrar 404
     if (!$rutaEncontrada) {
+        // Una ruta protegida conocida sin sesión no es una página inexistente.
+        // Nunca se ejecuta su controlador ni se reenvía el POST.
+        if (!Auth::check()) {
+            foreach ($rutasProtegidas[$metodo] ?? [] as $ruta => $detalles) {
+                $patron = '#^' . str_replace(':id', '(\d+)', $ruta) . '$#';
+                if (preg_match($patron, $uri)) {
+                    header('Location: /streepsoft/?timeout=1', true, 303);
+                    exit;
+                }
+            }
+        }
         http_response_code(404);
         require_once APP_PATH . '/views/errores/404.php';
         exit;

@@ -10,6 +10,8 @@ if (PHP_SAPI !== 'cli') {
 }
 
 date_default_timezone_set('America/Bogota');
+ini_set('log_errors', '1');
+ini_set('error_log', __DIR__ . '/../logs/error.log');
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../app/core/Model.php';
@@ -17,11 +19,13 @@ require_once __DIR__ . '/../app/models/CambioEstadoJugador.php';
 
 try {
     $eliminados = (new CambioEstadoJugador($pdo))->limpiarReactivacionesVencidas();
-    echo sprintf(
+    $mensaje = sprintf(
         "[%s] Limpieza completada: %d movimiento(s) de reactivación eliminado(s).\n",
         date('Y-m-d H:i:s'),
         $eliminados
     );
+    echo $mensaje;
+    if ($eliminados > 0) error_log(rtrim($mensaje));
 } catch (Throwable $e) {
     error_log('Limpieza del historial de reactivaciones: ' . $e->getMessage());
     fwrite(STDERR, 'Error al limpiar el historial de reactivaciones: ' . $e->getMessage() . PHP_EOL);

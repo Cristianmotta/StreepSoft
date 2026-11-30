@@ -17581,3 +17581,19 @@ Stack trace:
 [29-Nov-2026 13:53:27 America/Bogota] Login exitoso: davidangel11222@gmail.com
 [29-Nov-2026 14:31:49 America/Bogota] PHP Warning:  Undefined array key "acudiente" in C:\xampp\htdocs\StreepSoft\app\controllers\JugadorController.php on line 506
 [29-Nov-2026 14:31:49 America/Bogota] PHP Warning:  Undefined array key "numero_acudiente" in C:\xampp\htdocs\StreepSoft\app\controllers\JugadorController.php on line 506
+[29-Nov-2026 21:13:28 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 21:13:28 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 21:13:32 America/Bogota] Error: Clase controlador no encontrada: DocumentoController
+[29-Nov-2026 21:13:36 America/Bogota] Error: Clase controlador no encontrada: DocumentoController
+[29-Nov-2026 21:57:07 America/Bogota] Intento de login fallido: contraseña incorrecta: cdavidg4396@gmail.com
+[29-Nov-2026 21:57:14 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 21:57:14 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 21:57:53 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 21:57:53 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 22:31:34 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 22:31:34 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 22:58:27 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 22:58:27 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 23:43:05 America/Bogota] Login exitoso: cdavidg4396@gmail.com
+[29-Nov-2026 23:43:20 America/Bogota] Logout manual: cdavidg4396@gmail.com - Cookies limpiadas
+[29-Nov-2026 23:43:20 America/Bogota] Logout: cdavidg4396@gmail.com

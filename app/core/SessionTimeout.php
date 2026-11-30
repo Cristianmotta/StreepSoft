@@ -3,7 +3,7 @@ declare(strict_types=1);
 class SessionTimeout
 {
     const TIMEOUT = 600;
-    public static function check(?PDO $pdo = null): void
+    public static function check(?PDO $pdo = null, bool $background = false, bool $statusRequest = false): void
     {
         foreach (['quick_login_data', 'logout_manual'] as $name) {
             if (isset($_COOKIE[$name])) Auth::expireCookie($name);
@@ -30,8 +30,14 @@ class SessionTimeout
             if (session_regenerate_id(true) && $pdo && $enabled && $id) {
                 QuickLogin::issue($pdo, $id, $last + self::TIMEOUT + $minutes * 60, $password);
             }
-            header('Location: /streepsoft/?timeout=1'); exit;
+            if ($statusRequest) {
+                http_response_code(401);
+                header('Content-Type: application/json; charset=UTF-8');
+                echo '{"authenticated":false}';
+                exit;
+            }
+            header('Location: /streepsoft/?timeout=1', true, 303); exit;
         }
-        $_SESSION['last_activity'] = $now;
+        if (!$background) $_SESSION['last_activity'] = $now;
     }
 }

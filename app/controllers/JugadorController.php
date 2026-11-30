@@ -95,7 +95,11 @@ class JugadorController extends Controller
         try {
             // Limpieza de reactivaciones cumplidas (24 h). No afecta jugadores ni
             // los registros de desactivación; solo elimina el movimiento de reactivación.
-            $this->cambioEstadoModel->limpiarReactivacionesVencidas();
+            try {
+                $this->cambioEstadoModel->limpiarReactivacionesVencidas();
+            } catch (Throwable $e) {
+                error_log('Limpieza de reactivaciones: ' . $e->getMessage());
+            }
 
             $jugadores = $this->cambioEstadoModel->obtenerTodosLosJugadores();
             $historialCambios = $this->cambioEstadoModel->obtenerHistorialCambios();
