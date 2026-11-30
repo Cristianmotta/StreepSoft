@@ -87,51 +87,14 @@ conceptoInput.addEventListener('input', () => {
 // DESCUENTO
 // =============================
 
-selects[1].addEventListener('change', () => {
-
-    const opcion = selects[1].options[
-        selects[1].selectedIndex
-    ];
-
-    descuentoDetalle.textContent = opcion.textContent;
-
-    calcularTotal();
-});
-
-// =============================
-// CALCULAR TOTAL
-// =============================
-
+const descuentoInput = document.querySelector('input[name="descuento_valor"]');
+descuentoInput.addEventListener('input', calcularTotal);
 function calcularTotal() {
-
     const valor = Number(valorInput.value);
-
-    if (!valor) {
-        totalDetalle.textContent = '';
-        return;
-    }
-
-    const descuento =
-        selects[1].options[
-            selects[1].selectedIndex
-        ].textContent;
-
-    let porcentaje = 0;
-
-    if (descuento.includes('20%')) {
-        porcentaje = 20;
-    }
-
-    if (descuento.includes('100%')) {
-        porcentaje = 100;
-    }
-
-    const descuentoValor =
-        valor * (porcentaje / 100);
-
-    const total =
-        valor - descuentoValor;
-
-    totalDetalle.textContent =
-        '$' + total.toLocaleString('es-CO') + ' cop';
+    const descuento = Number(descuentoInput.value);
+    descuentoDetalle.textContent = '$' + descuento.toLocaleString('es-CO') + ' cop';
+    totalDetalle.textContent = descuentoInput.validity.valid && descuento <= valor
+        ? '$' + (Math.round((valor - descuento) * 100) / 100).toLocaleString('es-CO') + ' cop'
+        : 'Descuento inválido';
 }
+calcularTotal();

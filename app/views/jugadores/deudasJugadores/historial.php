@@ -136,6 +136,7 @@ if (!empty($proximaDeuda['fecha_limite_pago'])) {
                                     <th>Mensualidad</th>
                                     <th>Metodo</th>
                                     <th>Concepto</th>
+                                    <th>Descuento (COP)</th>
                                     <th>Total pagado</th>
                                     <th>Acciones</th>
                                 </tr>
@@ -143,7 +144,7 @@ if (!empty($proximaDeuda['fecha_limite_pago'])) {
                             <tbody>
                                 <?php if (empty($historial)): ?>
                                     <tr class="fila-vacia">
-                                        <td colspan="8">Este jugador todavía no tiene pagos registrados.</td>
+                                        <td colspan="9">Este jugador todavía no tiene pagos registrados.</td>
                                     </tr>
                                 <?php else: ?>
                                     <?php foreach ($historial as $pago): ?>
@@ -197,6 +198,7 @@ if (!empty($proximaDeuda['fecha_limite_pago'])) {
                                                     <p><?= htmlspecialchars($concepto, ENT_QUOTES, 'UTF-8') ?></p>      
                                                 </div>
                                             </td>
+                                            <td><div class="table-text"><h2>$<?= number_format((float) ($pago['descuento_valor'] ?? 0), 2, ',', '.') ?> cop</h2></div></td>
                                             <td>
                                                 <div class="table-text">
                                                     <h2>$<?= number_format($totalPagado, 0, ',', '.') ?> cop</h2>

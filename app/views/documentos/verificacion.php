@@ -164,14 +164,15 @@ $esc = static fn($valor) => htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8'
                             </td>
                         </tr>
                     <?php endforeach; ?>
+                    <tr id="doc-sin-resultados" hidden><td colspan="4">No hay alumnos que coincidan con los filtros.</td></tr>
                 </tbody>
             </table>
 
             <div class="doc-paginacion" id="doc-paginacion">
-                <span id="doc-info-registros">Mostrando 0 de 0 alumnos</span>
-                <nav class="doc-paginas" id="doc-paginas"></nav>
+                <span id="doc-info-registros" aria-live="polite">Mostrando 0 de 0 alumnos</span>
+                <nav class="doc-paginas" id="doc-paginas" aria-label="Páginas de alumnos"></nav>
                 <label class="doc-registros">Mostrar
-                    <select id="doc-cantidad"><option>5</option><option>10</option><option>20</option></select>
+                    <select id="doc-cantidad"><option>5</option><option>10</option><option>15</option><option>20</option></select>
                     registros
                 </label>
             </div>

@@ -55,9 +55,17 @@ body {
     justify-content: center;
 }
 
-.icono-dorado { color: var(--doc-dorado); }
-.icono-verde  { color: var(--doc-verde); }
-.icono-rojo   { color: var(--doc-rojo); }
+.icono-dorado {
+    color: var(--doc-dorado);
+}
+
+.icono-verde {
+    color: var(--doc-verde);
+}
+
+.icono-rojo {
+    color: var(--doc-rojo);
+}
 
 .doc-card-texto {
     display: flex;
@@ -157,7 +165,7 @@ body {
 }
 
 /* ICONO */
-.doc-filtros .doc-select > span {
+.doc-filtros .doc-select>span {
     width: 22px;
     height: 100%;
 
@@ -280,7 +288,7 @@ body {
 
 /* Controla el ancho de la primera columna (Alumno) */
 .doc-tabla th:first-child {
-    width: 370px; 
+    width: 370px;
 }
 
 .doc-tabla td {
@@ -391,9 +399,17 @@ body {
     font-weight: 600;
 }
 
-.doc-estado.estado-incompleto { color: var(--doc-rojo); }
-.doc-estado.estado-verificar  { color: var(--doc-dorado); }
-.doc-estado.estado-completo   { color: var(--doc-verde); }
+.doc-estado.estado-incompleto {
+    color: var(--doc-rojo);
+}
+
+.doc-estado.estado-verificar {
+    color: var(--doc-dorado);
+}
+
+.doc-estado.estado-completo {
+    color: var(--doc-verde);
+}
 
 /* Boton Gestionar */
 .doc-btn-gestionar {
@@ -470,4 +486,42 @@ body {
     .doc-titulo {
         font-size: 1.8rem;
     }
+}
+
+/* Controles de paginacion del listado de documentos */
+.doc-tabla tr[hidden] {
+    display: none !important;
+}
+
+.doc-paginas {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.doc-paginas button {
+    background: transparent;
+    color: #fff;
+    border: 1px;
+    border-radius: 4px;
+    padding: 5px 9px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.doc-paginas button:not(:disabled):hover,
+.doc-paginas button[aria-current="page"] {
+    color: var(--doc-dorado);
+    border-color: var(--doc-dorado);
+}
+
+.doc-paginas button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.doc-paginas button:focus-visible,
+.doc-registros select:focus-visible {
+    outline: 2px solid var(--doc-dorado);
+    outline-offset: 2px;
 }

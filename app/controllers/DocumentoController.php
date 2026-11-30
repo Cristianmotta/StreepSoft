@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/../core/DocumentoStorage.php';
+
 class DocumentoController extends Controller
 {
     private Documento $documentoModel;
@@ -94,19 +96,14 @@ class DocumentoController extends Controller
                 if ($finfo->file($file['tmp_name']) !== 'application/pdf' || strtolower(pathinfo($file['name'], PATHINFO_EXTENSION)) !== 'pdf') {
                     $this->json(['ok'=>false,'mensaje'=>'Solo se permiten archivos PDF.'],422);
                 }
-                $storage = dirname(APP_PATH).DIRECTORY_SEPARATOR.'storage'.DIRECTORY_SEPARATOR.'documentos_jugadores'.DIRECTORY_SEPARATOR.$jugadorId;
-                if (!is_dir($storage) && !mkdir($storage, 0750, true) && !is_dir($storage)) throw new RuntimeException('No se pudo crear el directorio privado.');
-                $nombreSeguro = bin2hex(random_bytes(18)).'.pdf';
-                $destino = $storage.DIRECTORY_SEPARATOR.$nombreSeguro;
-                if (!move_uploaded_file($file['tmp_name'], $destino)) throw new RuntimeException('No se pudo guardar el archivo.');
-                $rutaRelativa = $jugadorId.'/'.$nombreSeguro;
+                $storage = new DocumentoStorage();
                 $anterior = $this->documentoModel->obtenerPorJugadorYClave($jugadorId, $clave);
+                $rutaRelativa = $storage->guardar($file['tmp_name'], $jugadorId);
                 try {
                     if (!$this->documentoModel->guardarArchivo($jugadorId,$clave,basename($file['name']),$rutaRelativa,(int)$file['size'],$uid,$usuario)) throw new RuntimeException('No se pudo registrar el documento.');
-                } catch (Throwable $e) { @unlink($destino); throw $e; }
+                } catch (Throwable $e) { $storage->limpiar($rutaRelativa); throw $e; }
                 if ($anterior) {
-                    $rutaAnterior = $this->rutaFisica((string)$anterior['ruta_archivo']);
-                    if ($rutaAnterior && is_file($rutaAnterior)) @unlink($rutaAnterior);
+                    $storage->limpiar((string)$anterior['ruta_archivo']);
                 }
                 $this->json(['ok'=>true,'mensaje'=>'Documento guardado. Queda pendiente de verificación.']);
             }
@@ -119,9 +116,9 @@ class DocumentoController extends Controller
                 $motivo = trim((string)($_POST['motivo'] ?? 'Documento rechazado'));
                 $ok = $this->documentoModel->cambiarEstado((int)$registro['id'],'rechazado',$motivo,null,null);
             } elseif ($accion === 'eliminar') {
-                $ruta = $this->rutaFisica((string)$registro['ruta_archivo']);
+                $storage = new DocumentoStorage();
                 $ok = $this->documentoModel->eliminarRegistro((int)$registro['id']);
-                if ($ok && is_file($ruta)) @unlink($ruta);
+                if ($ok) $storage->limpiar((string)$registro['ruta_archivo']);
             } else {
                 $this->json(['ok'=>false,'mensaje'=>'Acción no reconocida.'],422);
             }
@@ -137,23 +134,20 @@ class DocumentoController extends Controller
     {
         $registro = $this->documentoModel->obtenerRegistro($id);
         if (!$registro) { http_response_code(404); exit('Documento no encontrado.'); }
-        $ruta = $this->rutaFisica((string)$registro['ruta_archivo']);
-        if (!is_file($ruta)) { http_response_code(404); exit('El archivo no está disponible.'); }
+        try {
+            $contenido = (new DocumentoStorage())->leer((string)$registro['ruta_archivo']);
+        } catch (Throwable $e) {
+            error_log('DocumentoController::archivo: '.$e->getMessage());
+            http_response_code(503); exit('El archivo no esta disponible temporalmente.');
+        }
+        header('Cache-Control: private, no-store');
         $descargar = ($_GET['modo'] ?? 'preview') === 'descargar';
         header('Content-Type: application/pdf');
         header('X-Content-Type-Options: nosniff');
-        header('Content-Length: '.filesize($ruta));
+        header('Content-Length: '.strlen($contenido));
         header('Content-Disposition: '.($descargar ? 'attachment' : 'inline').'; filename="'.rawurlencode(basename($registro['nombre_original'])).'"');
-        readfile($ruta);
+        echo $contenido;
         exit;
     }
 
-    private function rutaFisica(string $relativa): string
-    {
-        $base = realpath(dirname(APP_PATH).DIRECTORY_SEPARATOR.'storage'.DIRECTORY_SEPARATOR.'documentos_jugadores');
-        if ($base === false) return '';
-        $ruta = realpath($base.DIRECTORY_SEPARATOR.$relativa);
-        if ($ruta === false || !str_starts_with($ruta, $base.DIRECTORY_SEPARATOR)) return '';
-        return $ruta;
-    }
 }

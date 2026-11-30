@@ -33,7 +33,7 @@ class HistorialDeuda extends Model
                 h.valor_pagado,
                 h.fecha_limite_pago,
                 h.fecha_pago,
-                h.descuento_porcentaje,
+                h.descuento_valor,
                 mp.tipo_metodo_pago AS metodo_pago
             FROM historial_deuda h
             INNER JOIN jugadores j
@@ -54,7 +54,7 @@ class HistorialDeuda extends Model
             INSERT INTO historial_deuda (
                 id_jugadores, id_deuda_original, mes, anio, matricula, mensualidad,
                 totalidad, fecha_limite_pago, fecha_pago, id_metodo_pago,
-                id_tipo_becas, concepto, descuento_porcentaje, valor_pagado
+                id_tipo_becas, concepto, descuento_valor, valor_pagado
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ";
 
@@ -71,7 +71,7 @@ class HistorialDeuda extends Model
             $deuda['id_metodo_pago'] ?? null,
             $deuda['id_tipo_becas'],
             $deuda['concepto'] ?? null,
-            $deuda['descuento_porcentaje'] ?? 0,
+            $deuda['descuento_valor'] ?? 0,
             $deuda['valor_pagado'] ?? $deuda['totalidad'],
         ]);
     }
@@ -91,7 +91,7 @@ class HistorialDeuda extends Model
                 h.fecha_limite_pago,
                 h.fecha_pago,
                 h.concepto,
-                h.descuento_porcentaje,
+                h.descuento_valor,
                 h.valor_pagado,
                 mp.tipo_metodo_pago AS metodo_pago
             FROM historial_deuda h
@@ -143,7 +143,7 @@ class HistorialDeuda extends Model
                 fecha_pago = ?,
                 id_metodo_pago = ?,
                 concepto = ?,
-                descuento_porcentaje = ?,
+                descuento_valor = ?,
                 valor_pagado = ?
             WHERE id_historial = ?
             LIMIT 1
@@ -157,7 +157,7 @@ class HistorialDeuda extends Model
             $datos['fecha_pago'],
             $datos['id_metodo_pago'],
             $datos['concepto'],
-            $datos['descuento_porcentaje'],
+            $datos['descuento_valor'],
             $datos['valor_pagado'],
             $idHistorial,
         ]);

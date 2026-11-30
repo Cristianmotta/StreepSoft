@@ -3,3 +3,7 @@
 public/Image/admins/*
 logs/
 !public/Image/admins/.gitkeep
+/config/storage.local.php
+/config/database.local.php
+/config/mail.local.php
+/storage/documentos_jugadores/*

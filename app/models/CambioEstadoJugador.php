@@ -91,6 +91,7 @@ class CambioEstadoJugador extends Model
         $this->pdo->beginTransaction();
 
         try {
+            $limite = $this->pdo->query("SELECT DATE_SUB(NOW(), INTERVAL 24 HOUR)")->fetchColumn();
             // Primero se eliminan los detalles para respetar instalaciones donde
             // la relación no tenga ON DELETE CASCADE.
             $sqlDetalles = "
@@ -98,17 +99,19 @@ class CambioEstadoJugador extends Model
                 FROM cambios_masivos_jugadores cj
                 INNER JOIN cambios_masivos_estado c ON c.id_cambio = cj.id_cambio
                 WHERE c.estado_aplicado = 'activo'
-                  AND c.creado_en <= DATE_SUB(NOW(), INTERVAL 24 HOUR)
+                  AND c.creado_en <= ?
             ";
-            $this->pdo->exec($sqlDetalles);
+            $stmt = $this->pdo->prepare($sqlDetalles);
+            $stmt->execute([$limite]);
 
             $sqlCambios = "
                 DELETE FROM cambios_masivos_estado
                 WHERE estado_aplicado = 'activo'
-                  AND creado_en <= DATE_SUB(NOW(), INTERVAL 24 HOUR)
+                  AND creado_en <= ?
             ";
-            $this->pdo->exec($sqlCambios);
-            $eliminados = $this->pdo->query('SELECT ROW_COUNT()')->fetchColumn();
+            $stmt = $this->pdo->prepare($sqlCambios);
+            $stmt->execute([$limite]);
+            $eliminados = $stmt->rowCount();
 
             $this->pdo->commit();
             return (int) $eliminados;
@@ -396,6 +399,7 @@ class CambioEstadoJugador extends Model
         'id_metodo_pago',
         'concepto',
         'descuento_porcentaje',
+        'descuento_valor',
         'valor_pagado',
         'pago',
         'id_tipo_becas',
