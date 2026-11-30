@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 29-11-2026 a las 05:07:49
+-- Tiempo de generación: 30-11-2026 a las 05:51:15
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.35
 
@@ -203,20 +203,21 @@ CREATE TABLE `deudas` (
   `descuento_porcentaje` tinyint(3) UNSIGNED NOT NULL DEFAULT 0,
   `valor_pagado` decimal(10,2) DEFAULT NULL,
   `pago` enum('pagado','pendiente','mora') DEFAULT 'pendiente',
-  `id_tipo_becas` int(11) NOT NULL
+  `id_tipo_becas` int(11) NOT NULL,
+  `descuento_valor` decimal(12,2) NOT NULL DEFAULT 0.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `deudas`
 --
 
-INSERT INTO `deudas` (`id_deudas`, `id_jugadores`, `matricula`, `mensualidad`, `mes`, `anio`, `totalidad`, `fecha_limite_pago`, `fecha_pago`, `id_metodo_pago`, `concepto`, `descuento_porcentaje`, `valor_pagado`, `pago`, `id_tipo_becas`) VALUES
-(35, 32, 0.00, 80000.00, 'Abril', '2027', 80000.00, '2027-04-02', NULL, NULL, 'Mensualidad Abril 2027', 0, NULL, 'pendiente', 1),
-(44, 36, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1),
-(45, 33, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1),
-(47, 37, 0.00, 85000.00, 'Diciembre', '2026', 85000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1),
-(48, 35, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 2),
-(51, 38, 0.00, 90000.00, 'Diciembre', '2026', 90000.00, '2026-12-01', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1);
+INSERT INTO `deudas` (`id_deudas`, `id_jugadores`, `matricula`, `mensualidad`, `mes`, `anio`, `totalidad`, `fecha_limite_pago`, `fecha_pago`, `id_metodo_pago`, `concepto`, `descuento_porcentaje`, `valor_pagado`, `pago`, `id_tipo_becas`, `descuento_valor`) VALUES
+(35, 32, 0.00, 80000.00, 'Abril', '2027', 80000.00, '2027-04-02', NULL, NULL, 'Mensualidad Abril 2027', 0, NULL, 'pendiente', 1, 0.00),
+(44, 36, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1, 0.00),
+(45, 33, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1, 0.00),
+(47, 37, 0.00, 85000.00, 'Diciembre', '2026', 85000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1, 0.00),
+(48, 35, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-02', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 2, 0.00),
+(51, 38, 0.00, 90000.00, 'Diciembre', '2026', 90000.00, '2026-12-01', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1, 0.00);
 
 -- --------------------------------------------------------
 
@@ -239,15 +240,16 @@ CREATE TABLE `deuda_inactivos` (
   `descuento_porcentaje` tinyint(3) UNSIGNED NOT NULL DEFAULT 0,
   `valor_pagado` decimal(10,2) DEFAULT NULL,
   `pago` enum('pagado','pendiente','mora') DEFAULT 'pendiente',
-  `id_tipo_becas` int(11) NOT NULL
+  `id_tipo_becas` int(11) NOT NULL,
+  `descuento_valor` decimal(12,2) NOT NULL DEFAULT 0.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `deuda_inactivos`
 --
 
-INSERT INTO `deuda_inactivos` (`id_deudas`, `id_jugadores`, `matricula`, `mensualidad`, `mes`, `anio`, `totalidad`, `fecha_limite_pago`, `fecha_pago`, `id_metodo_pago`, `concepto`, `descuento_porcentaje`, `valor_pagado`, `pago`, `id_tipo_becas`) VALUES
-(49, 34, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-01', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1);
+INSERT INTO `deuda_inactivos` (`id_deudas`, `id_jugadores`, `matricula`, `mensualidad`, `mes`, `anio`, `totalidad`, `fecha_limite_pago`, `fecha_pago`, `id_metodo_pago`, `concepto`, `descuento_porcentaje`, `valor_pagado`, `pago`, `id_tipo_becas`, `descuento_valor`) VALUES
+(49, 34, 0.00, 80000.00, 'Diciembre', '2026', 80000.00, '2026-12-01', NULL, NULL, 'Mensualidad Diciembre 2026', 0, NULL, 'pendiente', 1, 0.00);
 
 -- --------------------------------------------------------
 
@@ -380,30 +382,31 @@ CREATE TABLE `historial_deuda` (
   `id_tipo_becas` int(11) NOT NULL,
   `concepto` varchar(255) DEFAULT NULL,
   `descuento_porcentaje` int(11) DEFAULT 0,
-  `valor_pagado` decimal(10,2) DEFAULT 0.00
+  `valor_pagado` decimal(10,2) DEFAULT 0.00,
+  `descuento_valor` decimal(12,2) NOT NULL DEFAULT 0.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `historial_deuda`
 --
 
-INSERT INTO `historial_deuda` (`id_historial`, `id_jugadores`, `id_deuda_original`, `mes`, `anio`, `matricula`, `mensualidad`, `totalidad`, `fecha_limite_pago`, `fecha_pago`, `id_metodo_pago`, `id_tipo_becas`, `concepto`, `descuento_porcentaje`, `valor_pagado`) VALUES
-(8, 32, 29, 'Octubre', '2026', 90000.00, 80000.00, 170000.00, '2026-10-02', '2026-10-20', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 170000.00),
-(9, 32, 30, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-10-22', 3, 1, 'Mensualidad Noviembre 2026', 0, 80000.00),
-(10, 32, 31, 'Diciembre', '2026', 0.00, 80000.00, 80000.00, '2026-12-02', '2026-10-28', 3, 1, 'Mensualidad Diciembre 2026', 0, 80000.00),
-(11, 32, 32, 'Enero', '2027', 0.00, 80000.00, 80000.00, '2027-01-02', '2026-10-28', 3, 1, 'Mensualidad Enero 2027', 0, 800000.00),
-(12, 32, 33, 'Febrero', '2027', 0.00, 80000.00, 80000.00, '2027-02-02', '2026-10-28', 3, 1, 'Mensualidad Febrero 2027', 0, 80000.00),
-(13, 32, 34, 'Marzo', '2027', 0.00, 80000.00, 80000.00, '2027-03-02', '2026-10-28', 3, 1, 'Mensualidad Marzo 2027', 0, 80000.00),
-(14, 33, 36, 'Octubre', '2026', 90000.00, 80000.00, 170000.00, '2026-10-02', '2026-10-31', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 170000.00),
-(15, 34, 38, 'Octubre', '2026', 90000.00, 80000.00, 170000.00, '2026-10-02', '2026-10-31', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 170000.00),
-(16, 35, 40, 'Octubre', '2026', 90000.00, 80000.00, 80000.00, '2026-10-02', '2026-10-31', 3, 2, 'Matrícula y mensualidad de inscripción', 0, 170000.00),
-(17, 36, 42, 'Octubre', '2026', 90000.00, 80000.00, 170000.00, '2026-10-02', '2026-10-31', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 170000.00),
-(18, 36, 43, 'Noviembre', '2026', 0.00, 800000.00, 800000.00, '2026-11-02', '2026-11-02', 3, 1, 'Mensualidad Noviembre 2026', 0, 80000.00),
-(19, 33, 37, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-11-10', 2, 1, 'Mensualidad Noviembre 2026', 0, 80000.00),
-(20, 37, 46, 'Noviembre', '2026', 90000.00, 85000.00, 175000.00, '2026-11-02', '2026-11-14', 1, 1, 'Matrícula y mensualidad de inscripción', 0, 175000.00),
-(21, 35, 41, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-11-14', 3, 2, 'Mensualidad Noviembre 2026', 20, 64000.00),
-(22, 34, 39, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-11-14', 3, 1, 'Mensualidad Noviembre 2026', 0, 80000.00),
-(23, 38, 50, 'Noviembre', '2026', 85000.00, 90000.00, 175000.00, '2026-11-01', '2026-11-25', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 175000.00);
+INSERT INTO `historial_deuda` (`id_historial`, `id_jugadores`, `id_deuda_original`, `mes`, `anio`, `matricula`, `mensualidad`, `totalidad`, `fecha_limite_pago`, `fecha_pago`, `id_metodo_pago`, `id_tipo_becas`, `concepto`, `descuento_porcentaje`, `valor_pagado`, `descuento_valor`) VALUES
+(8, 32, 29, 'Octubre', '2026', 90000.00, 80000.00, 170000.00, '2026-10-02', '2026-10-20', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 170000.00, 0.00),
+(9, 32, 30, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-10-22', 3, 1, 'Mensualidad Noviembre 2026', 0, 80000.00, 0.00),
+(10, 32, 31, 'Diciembre', '2026', 0.00, 80000.00, 80000.00, '2026-12-02', '2026-10-28', 3, 1, 'Mensualidad Diciembre 2026', 0, 80000.00, 0.00),
+(11, 32, 32, 'Enero', '2027', 0.00, 80000.00, 80000.00, '2027-01-02', '2026-10-28', 3, 1, 'Mensualidad Enero 2027', 0, 800000.00, 0.00),
+(12, 32, 33, 'Febrero', '2027', 0.00, 80000.00, 80000.00, '2027-02-02', '2026-10-28', 3, 1, 'Mensualidad Febrero 2027', 0, 80000.00, 0.00),
+(13, 32, 34, 'Marzo', '2027', 0.00, 80000.00, 80000.00, '2027-03-02', '2026-10-28', 3, 1, 'Mensualidad Marzo 2027', 0, 80000.00, 0.00),
+(14, 33, 36, 'Octubre', '2026', 90000.00, 80000.00, 170000.00, '2026-10-02', '2026-10-31', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 170000.00, 0.00),
+(15, 34, 38, 'Octubre', '2026', 90000.00, 80000.00, 170000.00, '2026-10-02', '2026-10-31', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 170000.00, 0.00),
+(16, 35, 40, 'Octubre', '2026', 90000.00, 80000.00, 80000.00, '2026-10-02', '2026-10-31', 3, 2, 'Matrícula y mensualidad de inscripción', 0, 170000.00, 0.00),
+(17, 36, 42, 'Octubre', '2026', 90000.00, 80000.00, 170000.00, '2026-10-02', '2026-10-31', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 170000.00, 0.00),
+(18, 36, 43, 'Noviembre', '2026', 0.00, 800000.00, 800000.00, '2026-11-02', '2026-11-02', 3, 1, 'Mensualidad Noviembre 2026', 0, 80000.00, 0.00),
+(19, 33, 37, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-11-10', 2, 1, 'Mensualidad Noviembre 2026', 0, 80000.00, 0.00),
+(20, 37, 46, 'Noviembre', '2026', 90000.00, 85000.00, 175000.00, '2026-11-02', '2026-11-14', 1, 1, 'Matrícula y mensualidad de inscripción', 0, 175000.00, 0.00),
+(21, 35, 41, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-11-14', 3, 2, 'Mensualidad Noviembre 2026', 20, 64000.00, 16000.00),
+(22, 34, 39, 'Noviembre', '2026', 0.00, 80000.00, 80000.00, '2026-11-02', '2026-11-14', 3, 1, 'Mensualidad Noviembre 2026', 0, 80000.00, 0.00),
+(23, 38, 50, 'Noviembre', '2026', 85000.00, 90000.00, 175000.00, '2026-11-01', '2026-11-25', 3, 1, 'Matrícula y mensualidad de inscripción', 0, 175000.00, 0.00);
 
 -- --------------------------------------------------------
 
@@ -582,7 +585,7 @@ INSERT INTO `notificaciones_configuracion` (`clave`, `valor`) VALUES
 ('frecuencia_inactivos', '1'),
 ('frecuencia_mora', '1'),
 ('monto_pago_importante', '0'),
-('ultima_generacion', '2026-11-28 23:06:55');
+('ultima_generacion', '2026-11-29 23:43:10');
 
 -- --------------------------------------------------------
 
@@ -635,18 +638,17 @@ INSERT INTO `responsables` (`id_responsable`, `nombres`, `apellidos`, `id_tipo_d
 
 CREATE TABLE `tipos_beca` (
   `id_tipo_beca` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
-  `descuento` decimal(5,2) DEFAULT 0.00
+  `nombre` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `tipos_beca`
 --
 
-INSERT INTO `tipos_beca` (`id_tipo_beca`, `nombre`, `descuento`) VALUES
-(1, 'Sin beca', 0.00),
-(2, 'Media beca', 50.00),
-(3, 'Beca completa', 100.00);
+INSERT INTO `tipos_beca` (`id_tipo_beca`, `nombre`) VALUES
+(1, 'Sin beca'),
+(2, 'Media beca'),
+(3, 'Beca completa');
 
 -- --------------------------------------------------------
 
@@ -727,7 +729,7 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `nombre_completo`, `usuario`, `documento_identidad`, `telefono`, `foto`, `contrasena`, `creado_en`, `pin_recuperacion`, `token_password`, `expired_session`, `request_password`, `quick_login_enabled`, `quick_login_minutes`, `recovery_attempts`, `recovery_blocked_until`, `recovery_send_failures`, `recovery_last_request`) VALUES
-(5, 'Cristian David', 'cdavidg4396@gmail.com', '1099922278', '3146649076', '340cfd556ea011ee667590bb710acd60.jpg', '$2y$10$DwbmBOXa9da6ZrFPtjFXwuIsMmPNq.xV2oZREEIMfixjpQDmHfjPq', '2026-05-26 15:54:10', NULL, NULL, NULL, 1, 1, 1, 0, NULL, 0, '2026-11-28 22:51:27'),
+(5, 'Cristian David', 'cdavidg4396@gmail.com', '1099922278', '3146649076', '340cfd556ea011ee667590bb710acd60.jpg', '$2y$10$DwbmBOXa9da6ZrFPtjFXwuIsMmPNq.xV2oZREEIMfixjpQDmHfjPq', '2026-05-26 15:54:10', NULL, NULL, NULL, 1, 1, 30, 0, NULL, 1, '2026-11-28 23:37:08'),
 (7, 'David Angel', 'davidangel11222@gmail.com', NULL, NULL, NULL, '$2y$10$rIIaAD07wWtThQHaLq6M3uaZaC4W1fKCrjGaNuw/1Pbn9VdVjItcm', '2026-07-23 03:58:21', NULL, NULL, NULL, 0, 0, 2, 0, NULL, 0, NULL),
 (12, 'Eliana', 'karitolcortes2008@gmail.com', '1021790153', '3222876543', NULL, '$2y$10$QiyoMhcq.djPoDzGDwIJguATOo7B0TUV/unwCS1cn3KCrFt7kc3Xe', '2026-10-21 00:47:49', NULL, NULL, NULL, 1, 0, 2, 0, NULL, 0, NULL);
 
@@ -1025,7 +1027,7 @@ ALTER TABLE `documentos`
 -- AUTO_INCREMENT de la tabla `documentos_gestion`
 --
 ALTER TABLE `documentos_gestion`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `eps`
