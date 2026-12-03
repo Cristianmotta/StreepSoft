@@ -9,7 +9,7 @@ $estado = strtolower((string) ($cambio['estado_aplicado'] ?? 'inactivo'));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/streepsoft/public/css/jugadores/modaldesactivacion.css">
-    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/desactivacion.css">
+    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/desactivacion.css?v=20261203-2">
     <title>Detalle del historial</title>
 </head>
 <body class="iframe-child vista-detalle-jugadores">

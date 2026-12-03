@@ -1215,3 +1215,39 @@ option {
     accent-color: #D09E10;
     flex-shrink: 0;
 }
+/* Celular: "Configuración de pagos" cabe en 375 px sin desbordar la página */
+@media (max-width: 480px) {
+    /* La columna no puede ser más ancha que el espacio disponible */
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Resumen: el aviso de mora va debajo de los datos y no apretado al lado */
+    .card-resumen {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .fecha {
+        height: auto;
+    }
+
+    .advertencia {
+        height: auto;
+        border-left: none;
+        padding-bottom: 10px;
+    }
+
+    /* Datos personales: etiqueta y valor alineados a la izquierda (el número del documento no se corre) */
+    .dato-linea {
+        text-align: left;
+    }
+
+    /* Título "Configuración de pagos": sin desplazamiento, para que no quede encima de la primera tarjeta */
+    .card-configuracion-1 {
+        top: 0;
+        left: 0;
+        padding: 0 10px;
+        margin-bottom: 10px;
+    }
+}

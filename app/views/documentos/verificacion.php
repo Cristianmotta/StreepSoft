@@ -10,7 +10,7 @@ $esc = static fn($valor) => htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
-    <link rel="stylesheet" href="/streepsoft/public/css/documentos/documentos.css">
+    <link rel="stylesheet" href="/streepsoft/public/css/documentos/documentos.css?v=20261203-3">
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
     <title>Documentos | Alumnos</title>
 </head>

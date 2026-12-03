@@ -1005,3 +1005,36 @@ color: #999;
         justify-content: center;
     }
 }
+/* Iniciales de los jugadores (en todos los tamaños): el mismo diseño de Cierre y Apertura
+   de Año: círculo de 40 px, fondo oscuro semitransparente y letras doradas en mayúscula.
+   Antes eran de 32 px con letra de 12 px y se veían de tamaños distintos. */
+.avatar-iniciales {
+    width: 40px;
+    height: 40px;
+    background: #4e4e4e69;
+    color: #D09E10;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+/* Celular: los filtros rápidos ("Todos los jugadores", "1+ meses sin pago"…) iban en una
+   columna angosta al lado del buscador. Pasan debajo, a lo ancho y centrados. */
+@media (max-width: 480px) {
+    .panel-filtros {
+        flex-direction: column;
+    }
+
+    /* A la izquierda y a lo ancho del panel: los botones se ponen uno al lado del otro
+       cuando caben y bajan a la siguiente línea cuando no. */
+    .filtros-rapidos {
+        width: 100%;
+        margin-top: 12px;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .btn-filtro-rapido {
+        white-space: nowrap;
+    }
+}

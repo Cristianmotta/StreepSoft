@@ -613,3 +613,33 @@ tbody td{
     background: rgba(22, 196, 69, 0.08);
     font-size: 13px;
 }
+
+/* Celular: la cabecera del jugador no desborda la página
+   (el nombre baja debajo de la foto si no cabe y los nombres largos pasan a otra línea) */
+@media (max-width: 480px) {
+    .informacion-jugador {
+        flex-wrap: wrap;
+    }
+
+    .informacion {
+        min-width: 0;
+    }
+
+    .informacion h3,
+    .informacion p {
+        overflow-wrap: anywhere;
+    }
+
+    /* Botón "Descargar PDF" centrado y separado del buscador */
+    .boton-pdf {
+        width: 100%;
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .card-two {
+        justify-content: center;
+        margin-top: 18px;
+    }
+}

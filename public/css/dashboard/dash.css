@@ -892,3 +892,50 @@ select option::checkmark {
     font-size: clamp(11px, 2vw, 13px);
     white-space: nowrap;
 }
+
+/* Celular: en "Pagos recientes" cada pago ocupa dos renglones para que el nombre
+   no se monte sobre el valor y la fecha (arriba: foto y nombre; abajo: valor y fecha). */
+@media screen and (max-width: 480px) {
+    .card-pagos {
+        height: auto;
+        padding-bottom: 10px;
+    }
+
+    .tabla-pagos tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding-bottom: 10px;
+    }
+
+    .tabla-pagos .jugador {
+        flex: 1 1 100%;
+        width: auto;
+        min-width: 0;
+    }
+
+    .datos-jugador {
+        min-width: 0;
+    }
+
+    .datos-jugador .nombre {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .tabla-pagos .pago {
+        flex: 1 1 auto;
+        width: auto;
+        text-align: left;
+        padding-left: 48px;
+    }
+
+    .tabla-pagos .fecha {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    .tabla-pagos td[colspan] {
+        flex: 1 1 100%;
+    }
+}

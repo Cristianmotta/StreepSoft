@@ -518,3 +518,34 @@ a {
         padding: 20px;
     }
 }
+/* Pie de página (hasta 1024 px): los íconos de redes estaban en position: absolute en el
+   centro y quedaban encima del texto "© 2026 Streepsoft…". Pasan debajo del texto, centrados. */
+@media (max-width: 1024px) {
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .footer-redes {
+        position: static;
+        transform: none;
+    }
+}
+
+/* Celular: el botón flotante del chat (esquina inferior derecha) tapaba el final del pie.
+   Se deja espacio abajo para que el texto y los íconos queden por encima del botón. */
+@media (max-width: 480px) {
+    .footer {
+        padding-bottom: 84px;
+    }
+}
+
+/* Carrusel (hasta 768 px): el bloque de 768 px deja el texto a 20 px del borde y las líneas
+   indicadoras también están a 20 px, así que se montaban sobre "para demostrar quién eres".
+   Se deja más espacio abajo del texto para que las líneas queden debajo. */
+@media (max-width: 768px) {
+    .overlay {
+        padding-bottom: 50px;
+    }
+}

@@ -1226,3 +1226,15 @@ tbody td{
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+/* En todos los tamaños: el botón "Registrar pago" */
+.Registro-pago,
+.Registro-pago-pagado {
+    width: auto;
+}
+
+.btn-pago,
+.btn-pago-pagado {
+    white-space: nowrap;
+    padding: 0 10px;
+}

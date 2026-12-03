@@ -350,3 +350,33 @@ body {
     font-weight: 500;
     margin: 20px 0 16px;
 }
+
+/* Celular: la tarjeta y los datos del jugador caben en 375 px sin desbordar la página */
+@media screen and (max-width: 480px) {
+    /* Cabecera: el documento y el botón Editar bajan debajo de la foto y el nombre */
+    .tarjeta-estudiante {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .tarjeta-izquierda {
+        min-width: 0;
+    }
+
+    .tarjeta-derecha {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    /* Datos en 2 columnas en lugar de 5 */
+    .campos-grid-5,
+    .campos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Correos o textos largos bajan de línea en lugar de salirse */
+    .campo-valor,
+    .nombre-completo {
+        overflow-wrap: anywhere;
+    }
+}

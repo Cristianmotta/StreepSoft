@@ -585,4 +585,52 @@ body.sidebar-open .main-content {
         padding-left: 15px;
         padding-right: 15px;
     }
+
+    /* Barra en celular: todo cabe en una fila y el botón del menú queda visible */
+    .main-navbar {
+        padding: 0 8px;
+    }
+
+    .navbar-group {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    /* El grupo del botón del menú y el logo no se encoge */
+    .navbar-group:last-child {
+        flex-shrink: 0;
+    }
+
+    .navbar-logo {
+        width: auto;
+    }
+
+    .navbar-logo img {
+        left: 0;
+        width: 70px;
+        height: auto;
+    }
+
+    /* El bloque del usuario se encoge y corta el texto largo con "…" */
+    .navbar-items {
+        width: auto;
+        min-width: 0;
+    }
+
+    .navbar-icon {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+
+    .navbar-user-info {
+        overflow: hidden;
+    }
+
+    .navbar-user-info h1,
+    .navbar-user-info p {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }

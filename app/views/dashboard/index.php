@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estadistica | Streepsoft</title>
-    <link rel="stylesheet" href="/streepsoft/public/css/dashboard/dash.css?v=20261123-1">
+    <link rel="stylesheet" href="/streepsoft/public/css/dashboard/dash.css?v=20261203-1">
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
 </head>
 

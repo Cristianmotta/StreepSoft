@@ -7,7 +7,7 @@ $valor = (float) $deuda['totalidad'];
 $fechaLimiteObj = date_create($deuda['fecha_limite_pago'] ?? '');
 $fechaLimiteTexto = $fechaLimiteObj ? $fechaLimiteObj->format('d/m/Y') : '-';
 ?>
-<link rel="stylesheet" href="/streepsoft/public/css/nuevo/nuevoPago.css">
+<link rel="stylesheet" href="/streepsoft/public/css/nuevo/nuevoPago.css?v=20261203-1">
 <body>
     <div class="card-pagos">
     <div class=" card-text">

@@ -36,7 +36,7 @@ if (!empty($proximaDeuda['fecha_limite_pago'])) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars($titulo ?? 'Historial de pagos', ENT_QUOTES, 'UTF-8') ?></title>
-    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/historial.css" />
+    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/historial.css?v=20261203-2" />
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
 </head>

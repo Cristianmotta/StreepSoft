@@ -525,3 +525,18 @@ body {
     outline: 2px solid var(--doc-dorado);
     outline-offset: 2px;
 }
+
+/* En todos los tamaños: la barra "Mostrando… / páginas / Mostrar registros" está dentro
+   del contenedor de la tabla, que se desliza a los lados cuando la tabla no cabe. Se fija
+   a la izquierda para que no se corte al deslizar la tabla. */
+.doc-paginacion {
+    position: sticky;
+    left: 0;
+}
+
+/* Celular y tableta: el contenido de la barra va centrado. */
+@media (max-width: 768px) {
+    .doc-paginacion {
+        justify-content: center;
+    }
+}

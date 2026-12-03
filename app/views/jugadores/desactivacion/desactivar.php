@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/desactivacion.css">
+    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/desactivacion.css?v=20261203-2">
     <link rel="stylesheet" href="/streepsoft/public/css/jugadores/modaldesactivacion.css">
     <title>Cambiar estado a jugadores</title>
 </head>

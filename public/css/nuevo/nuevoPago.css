@@ -267,3 +267,27 @@ select option:hover, select option:checked{
     font-size: 15px;
     color: #FFFFFF;
 }
+
+/* Celular (el formulario se abre en un iframe de ~320 px): el detalle va arriba
+   y los campos debajo, cada uno a lo ancho, para que nada se monte ni se corte */
+@media (max-width: 480px) {
+    .card-detalle-pago {
+        flex-direction: column;
+        padding: 2px 12px;
+    }
+
+    .card-registro-pago,
+    .card-seleccion {
+        width: 100%;
+    }
+
+    .card-seleccion {
+        height: auto;
+    }
+
+    /* Separación entre la etiqueta y su valor ("Valor  $90.000 cop") */
+    .info-pagos,
+    .text-total {
+        gap: 10px;
+    }
+}
