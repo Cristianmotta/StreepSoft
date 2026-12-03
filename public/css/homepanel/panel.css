@@ -231,7 +231,7 @@ a {
 
 .stat p {
     color: #999;
-    font-size: 11px;
+    font-size: 12px; /* antes 11px */
     letter-spacing: 0.5px;
     text-transform: uppercase;
     margin-top: 6px;

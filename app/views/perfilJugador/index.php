@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil de Alumno | StreepSoft</title>
     <link rel="stylesheet" href="/streepsoft/public/css/dashboard/dashboard.css">
-    <link rel="stylesheet" href="/streepsoft/public/css/perfil/perfil.css?v=20261203-1">
+    <link rel="stylesheet" href="/streepsoft/public/css/perfil/perfil.css?v=20261203-2">
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
         <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -168,7 +168,7 @@
 
 
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
 </body>
 
 </html>

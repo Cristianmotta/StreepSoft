@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/streepsoft/public/css/cierreAnio/cierreAnio.css">
+    <link rel="stylesheet" href="/streepsoft/public/css/cierreAnio/cierreAnio.css?v=20261203-1">
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
     <title>Cierre y Apertura de Año | Streepsoft</title>
@@ -166,7 +166,7 @@
                 <div class="toggle-wrapper">
                     <span class="toggle-estado" id="toggle-estado-texto">Activado</span>
                     <label class="toggle-switch">
-                        <input type="checkbox" id="toggle-generacion-auto" checked>
+                        <input type="checkbox" id="toggle-generacion-auto" aria-label="Generación automática al iniciar el año" checked>
                         <span class="toggle-slider"></span>
                     </label>
                 </div>
@@ -180,7 +180,7 @@
                 </div>
 
                 <div class="panel-historial-controles">
-                    <select class="select-anio" id="select-anio-historial">
+                    <select class="select-anio" id="select-anio-historial" aria-label="Año a consultar">
                         <option value="">Selecciona el año</option>
                         <option value="2025" selected>2025</option>
                     </select>
@@ -330,17 +330,17 @@
                 <div class="historial-filtros">
                     <div class="campo-busqueda">
                         <i class="fi fi-rr-search"></i>
-                        <input type="text" id="buscarAlumnoHistorial" placeholder="Buscar alumno">
+                        <input type="text" id="buscarAlumnoHistorial" aria-label="Buscar alumno" placeholder="Buscar alumno">
                     </div>
 
-                    <select id="filtroCategoriaHistorial">
+                    <select id="filtroCategoriaHistorial" aria-label="Filtrar por categoría">
                         <option value="todo">Todas las categorías</option>
                         <option value="Sub-12">Sub-12</option>
                         <option value="Sub-14">Sub-14</option>
                         <option value="Sub-16">Sub-16</option>
                     </select>
 
-                    <select id="filtroEstadoHistorial">
+                    <select id="filtroEstadoHistorial" aria-label="Filtrar por estado">
                         <option value="todo">Todos los estados</option>
                         <option value="al_dia">Al día</option>
                         <option value="en_mora">En mora</option>
@@ -423,7 +423,7 @@
     </div>
 
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
     <script src="/streepsoft/public/js/cierreAnio/cierreAnio.js"></script>
 </body>
 

@@ -77,14 +77,14 @@ $esc = static fn($valor) => htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8'
 
             <label class="doc-buscador">
                 <i class="fi fi-rr-search"></i>
-                <input type="text" id="doc-buscar" placeholder="Buscar por nombre o identificación">
+                <input type="text" id="doc-buscar" aria-label="Buscar por nombre o identificación" placeholder="Buscar por nombre o identificación">
             </label>
 
             <!-- FILTRO DE CATEGORÍA -->
             <div class="select-tipo doc-select">
                 <span class="fi fi-rr-user"></span>
 
-                <select class="custom-select" id="filtro-categoria">
+                <select class="custom-select" id="filtro-categoria" aria-label="Filtrar por categoría">
                     <option value="">Todas las categorías</option>
                     <?php foreach (array_unique(array_filter(array_column($alumnos, 'categoria'))) as $categoria): ?>
                         <option value="<?= $esc($categoria) ?>"><?= $esc($categoria) ?></option>
@@ -96,7 +96,7 @@ $esc = static fn($valor) => htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8'
             <div class="select-tipo doc-select">
                 <span class="fi fi-rr-document"></span>
 
-                <select class="custom-select" id="filtro-documentacion">
+                <select class="custom-select" id="filtro-documentacion" aria-label="Filtrar por documentación">
                     <option value="">Toda la documentación</option>
                     <option value="completo">Completo</option>
                     <option value="incompleto">Incompleto</option>
@@ -182,7 +182,7 @@ $esc = static fn($valor) => htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8'
     </div>
     
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
     <script src="/streepsoft/public/js/documentos/documentos.js"></script>
 </body>
 

@@ -34,16 +34,17 @@
 
 .ntf-bell-count {
     position: absolute;
-    top: 7px;
-    right: 3px;
-    min-width: 17px;
-    height: 17px;
+    top: 6px;
+    right: 2px;
+    /* Letra de 12 px (mínimo legible); el círculo crece 2 px para que el número quepa */
+    min-width: 19px;
+    height: 19px;
     padding: 0 4px;
     border: 1px solid #212020;
     border-radius: 10px;
     background: var(--ntf-gold);
     color: #141414;
-    font: 700 10px/15px var(--ntf-font);
+    font: 700 12px/17px var(--ntf-font);
     text-align: center;
 }
 

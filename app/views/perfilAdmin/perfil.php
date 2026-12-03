@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil de Administrador | Streepsoft</title>
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
-    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/perfilAdmin.css?v=20261203-2">
+    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/perfilAdmin.css?v=20261203-3">
         <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
     <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/password-toggle.css">
 </head>
@@ -42,7 +42,7 @@
                             <?php endif; ?>
 
                             <form action="/streepsoft/perfil/cambiar-foto" method="POST" enctype="multipart/form-data" id="formCambiarFoto">
-                                <input type="file" name="foto" id="inputFoto" accept="image/png, image/jpeg" hidden>
+                                <input type="file" name="foto" id="inputFoto" aria-label="Foto de perfil" accept="image/png, image/jpeg" hidden>
                                 <button type="button" class="boton-cambiar-foto" id="botonCambiarFoto">Cambiar foto</button>
                             </form>
                         </div>
@@ -187,7 +187,7 @@
                                 </td>
                                 <td>Lista completa de todos los jugadores registrados</td>
                                 <td>
-                                    <select class="select-formato">
+                                    <select class="select-formato" aria-label="Formato del Reporte General de Jugadores">
                                         <option value="pdf" selected>PDF</option>
                                         <option value="word">WORD</option>
                                         <option value="excel">EXCEL</option>
@@ -207,7 +207,7 @@
                                 </td>
                                 <td>Historial de todos los pagos realizados</td>
                                 <td>
-                                    <select class="select-formato">
+                                    <select class="select-formato" aria-label="Formato del Reporte de Pagos">
                                         <option value="pdf" selected>PDF</option>
                                         <option value="word">WORD</option>
                                         <option value="excel">EXCEL</option>
@@ -227,7 +227,7 @@
                                 </td>
                                 <td>Estado actual de deudas de los jugadores</td>
                                 <td>
-                                    <select class="select-formato">
+                                    <select class="select-formato" aria-label="Formato del Reporte de Deudas">
                                         <option value="pdf" selected>PDF</option>
                                         <option value="word">WORD</option>
                                         <option value="excel">EXCEL</option>
@@ -247,7 +247,7 @@
                                 </td>
                                 <td>Historial y resultados de torneos</td>
                                 <td>
-                                    <select class="select-formato">
+                                    <select class="select-formato" aria-label="Formato del Reporte de Torneos">
                                         <option value="pdf" selected>PDF</option>
                                         <option value="word">WORD</option>
                                         <option value="excel">EXCEL</option>
@@ -310,7 +310,7 @@
                             </div>
 
                             <div class="input-limite">
-                                <label>Dia de Pago</label>
+                                <label for="selectDiaCobro">Dia de Pago</label>
                                 <select name="dia_cobro" id="selectDiaCobro">
                                     <?php for ($dia = 1; $dia <= 31; $dia++): ?>
                                         <option value="<?= $dia ?>" <?= $dia === $diaCobro  ? 'selected'  : '' ?>>
@@ -331,7 +331,7 @@
                             </div>
 
                             <div class="input-periodo">
-                                <label>Dias de Gracia</label>
+                                <label for="selectDiasGracia">Dias de Gracia</label>
                                 <select name="dias_gracia" id="selectDiasGracia">
                                     <?php for ($gracia = 0; $gracia <= 30; $gracia++): ?>
                                         <option value="<?= $gracia ?>" <?= $gracia === $diasGracia ? 'selected' : '' ?>>
@@ -482,7 +482,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
     <script src="/streepsoft/public/js/navbar/script.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
     <script src="/streepsoft/public/js/perfilAdmin/perfilAdmin.js"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
     

@@ -91,7 +91,7 @@ body {
     background: #1e1e1e;
     border: 1px solid #2b2b2b;
     color: #ccc;
-    font-size: 11px;
+    font-size: 12px;
     padding: 5px 10px;
     border-radius: 6px;
     cursor: pointer;
@@ -124,7 +124,7 @@ body {
 .dato-label {
     display: block;
     color: #888;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .dato-linea strong {
@@ -206,7 +206,7 @@ body {
 
 .fecha-actividad {
     color: #888;
-    font-size: 11px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -365,7 +365,7 @@ body {
     width: 52px;
     height: 24px;
     box-sizing: border-box;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     border-radius: 4px;
     letter-spacing: 0.3px;
@@ -425,7 +425,7 @@ body {
     background: none;
     border: 1px solid #D09E10;
     color: #D09E10;
-    font-size: 11px;
+    font-size: 12px;
     padding: 6px 12px;
     border-radius: 6px;
     cursor: pointer;
@@ -635,7 +635,7 @@ body {
 
 .configuracion-texto p {
     font-family: "Poppins", sans-serif;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 300;
     color: #888888;
 }
@@ -677,7 +677,7 @@ body {
 
 .text-limite p {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(5px, 2vw, 11px);
+    font-size: 12px;
     font-weight: 200;
     color: white;
 }
@@ -699,13 +699,13 @@ input {
 
     color: white;
     font-family: "Poppins", sans-serif;
-    font-size: clamp(10px, 2vw, 12px);
+    font-size: 12px;
     font-weight: 500;
 }
 
 label {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(10px, 2vw, 15px);
+    font-size: clamp(12px, 2vw, 15px);
     font-weight: 200;
     color: white;
 }
@@ -727,7 +727,7 @@ label {
 
 .text-periodo p {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(5px, 2vw, 12px);
+    font-size: 12px;
     font-weight: 200;
     color: white;
 }
@@ -747,7 +747,7 @@ select {
     color: white;
 
     font-family: "Poppins", sans-serif;
-    font-size: clamp(10px, 2vw, 12px);
+    font-size: 12px;
     font-weight: 500;
 }
 
@@ -773,14 +773,14 @@ option {
 
 .texto-resumen h2 {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(10px, 2vw, 20px);
+    font-size: clamp(12px, 2vw, 20px);
     font-weight: 500;
     color: white;
 }
 
 .texto-resumen p {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(9px, 2vw, 12px);
+    font-size: 12px;
     font-weight: 200;
     color: white;
 }
@@ -805,7 +805,7 @@ option {
 .fecha-pago-texto h3,
 .fecha-gracia-texto h3 {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(10px, 2vw, 13px);
+    font-size: clamp(12px, 2vw, 13px);
     font-weight: 200;
     color: white;
 }
@@ -813,7 +813,7 @@ option {
 .fecha-pago-texto p,
 .fecha-gracia-texto p {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(10px, 2vw, 12px);
+    font-size: 12px;
     font-weight: 500;
     color: white;
 }
@@ -838,14 +838,14 @@ option {
 
 .text-advertencia h3 {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(10px, 2vw, 15px);
+    font-size: clamp(12px, 2vw, 15px);
     font-weight: 400;
     color: white;
 }
 
 .text-advertencia p {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(10px, 2vw, 14px);
+    font-size: clamp(12px, 2vw, 14px);
     font-weight: 300;
     color: white;
 }
@@ -862,7 +862,7 @@ option {
 
 .text-recordar p {
     font-family: "Poppins", sans-serif;
-    font-size: clamp(10px, 1vw, 15px);
+    font-size: clamp(12px, 1vw, 15px);
     font-weight: 300;
     color: white;
 }
@@ -1079,7 +1079,7 @@ option {
 
     .fecha-actividad {
         grid-column: 2;
-        font-size: 10px;
+        font-size: 12px;
     }
 }
 
@@ -1104,7 +1104,7 @@ option {
     }
 
     .configuracion-texto p {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .grid {
@@ -1173,7 +1173,7 @@ option {
 .quick-config summary small {
     display: block;
     color: #aaa;
-    font-size: 11px;
+    font-size: 12px;
     margin-top: 4px;
 }
 
@@ -1197,7 +1197,7 @@ option {
 }
 
 .quick-help {
-    font-size: 11px;
+    font-size: 12px;
     color: #aaa;
     line-height: 1.5;
 }

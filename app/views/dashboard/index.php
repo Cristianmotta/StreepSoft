@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estadistica | Streepsoft</title>
-    <link rel="stylesheet" href="/streepsoft/public/css/dashboard/dash.css?v=20261203-1">
+    <link rel="stylesheet" href="/streepsoft/public/css/dashboard/dash.css?v=20261203-4">
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
 </head>
 
@@ -260,7 +260,7 @@
         </script>
         <script src="/streepsoft/public/js/dashboard/estadistica.js?v=20261030-2"></script>
         <script src="/streepsoft/public/js/dashboard/grafica.js?v=20261123-1"></script>
-        <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+        <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
         <script src="/streepsoft/public/js/timer/time.js"></script>
         <script>
             // ✅ BLOQUEAR RETROCESO EN DASHBOARD

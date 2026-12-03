@@ -342,7 +342,7 @@
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
     <script src="/streepsoft/public/js/navbar/script.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
     <script src="/streepsoft/public/js/pagos/pagos.js"></script>
 
     <-- Chatbot--

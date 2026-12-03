@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/streepsoft/public/css/Instructor/instructor.css">
+    <link rel="stylesheet" href="/streepsoft/public/css/Instructor/instructor.css?v=20261203-2">
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
     <title>Instructor</title>
 </head>
@@ -76,12 +76,12 @@
                     <div class="card-one">
                         <div class="card-buscar">
                             <div class="buscar">
-                                <button>
+                                <button aria-label="Buscar">
                                     <div class="basil--search-solid"></div>
                                 </button>
                                 
                                 <input type="text" 
-                                id="buscarJugador"
+                                id="buscarJugador" aria-label="Buscar instructor"
                                 placeholder="Buscar alumno"
                                 autocomplete="off">
                             </div>    
@@ -90,7 +90,7 @@
                         <div class="card-select">
                             <div class="select-tipo">
                                 <span class="material-symbols--brightness-1"></span>
-                                <select class="custom-select" id="filtroEstado">
+                                <select class="custom-select" id="filtroEstado" aria-label="Filtrar por estado">
                                     <button>
                                         <selectedcontent></selectedcontent>
                                     </button>
@@ -103,7 +103,7 @@
                         </div>
 
                         <div class="card-filter">
-                            <button class="btn-filtro" id="btnFiltro">
+                            <button class="btn-filtro" id="btnFiltro" aria-label="Ordenar">
                                 <i class="tabler--filter-filled"></i>
                             </button>
 
@@ -280,7 +280,7 @@
                                         </td>
                                         <td>
                                             <div class="table-accion">
-                                                <button class="btn-menu-accion" type="button">
+                                                <button class="btn-menu-accion" type="button" aria-label="Acciones del instructor">
                                                     <span class="uil--ellipsis-v"></span>
                                                 </button>
                                                 
@@ -345,8 +345,8 @@
         <iframe src="#" class="iframe-registro" id="iframeRegistro"></iframe>
     </div>
 
-   <script src="/streepsoft/public/js/instructor/tablainstructores.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+   <script src="/streepsoft/public/js/instructor/tablainstructores.js?v=20261203-1"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
 </div>
 </body>

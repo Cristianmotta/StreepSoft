@@ -109,13 +109,13 @@ body {
     margin: 0;
     font-family: "Poppins", sans-serif;
     font-weight: 400;
-    font-size: clamp(10px, 3vw, 17px);
+    font-size: clamp(12px, 3vw, 17px); /* mínimo 12 px (antes 10) */
     color: #ffffff;
 }
  
 .navbar-user-info p {
     margin: 1px 0 0;
-    font-size: clamp(9px, 2vw, 13px);
+    font-size: clamp(12px, 2vw, 13px); /* mínimo 12 px (antes 9) */
 }
 
 

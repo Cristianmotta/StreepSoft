@@ -285,6 +285,38 @@ const GUIAS = [
         ],
         consejo: 'El nombre solo admite letras; el teléfono y el documento, solo números.',
     },
+    {
+        ruta: /^\/cierre-anio$/,
+        titulo: 'Cierre y Apertura de Año',
+        resumen: 'Cierra el año de pagos y abre el siguiente',
+        secciones: [
+            {
+                titulo: 'Cerrar el año',
+                ordenada: true,
+                items: [
+                    'Pulsa «Iniciar cierre de año».',
+                    'Revisa el resumen: jugadores a migrar, con deuda pendiente y lo recaudado. Pulsa «Continuar».',
+                    'Marca la confirmación y confirma el cierre.',
+                ],
+            },
+            {
+                titulo: 'Consultar un año cerrado',
+                ordenada: false,
+                items: [
+                    'Elige el año y pulsa «Ver pagos de ese año» o «Descargar reporte anual».',
+                    'Esa vista es solo de consulta: no se registran pagos ni se condonan deudas.',
+                ],
+            },
+            {
+                titulo: 'Generación automática',
+                ordenada: false,
+                items: [
+                    'Si está activada, el nuevo ciclo de pagos se genera solo el 1 de enero.',
+                ],
+            },
+        ],
+        consejo: 'Solo los jugadores activos reciben el nuevo ciclo. El historial del año cerrado queda en solo lectura y el cierre no se puede deshacer desde esta pantalla.',
+    },
 ];
 
 // Quita la carpeta del proyecto para comparar solo la ruta del módulo

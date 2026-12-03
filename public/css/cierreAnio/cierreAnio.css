@@ -58,7 +58,7 @@ body {
 }
 
 .badge-ciclo {
-    font-size: 0.7rem;
+    font-size: 12px; /* antes 0.7rem = 11,2 px */
     padding: 3px 10px;
     border-radius: 20px;
     font-weight: 600;

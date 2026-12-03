@@ -77,7 +77,7 @@ body {
 .text-instructor h2{
     font-family: "Poppins", sans-serif;
     font-weight: 400;
-    font-size: clamp(9px, 2vw, 18px);
+    font-size: clamp(12px, 2vw, 18px); /* mínimo 12 px (antes 9) */
 }
 
 .text-instructor h3{
@@ -89,7 +89,7 @@ body {
 .text-instructor p{
     font-family: "Poppins", sans-serif;
     font-weight: 200;
-    font-size: clamp(9px, 2vw, 12px);
+    font-size: 12px; /* antes clamp(9px, 2vw, 12px) */
 }
 
 /* Iconos (Se conservan intactos) */
@@ -788,7 +788,7 @@ tbody td{
     border-radius: 4px;
     background: transparent;
 
-    color: #555;
+    color: #aaa;
     cursor: pointer;
     font-size: 13px;
 }

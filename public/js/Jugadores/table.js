@@ -172,7 +172,7 @@ function actualizarTabla() {
         infoRegistros.style.marginTop = "12px";
         infoRegistros.style.marginLeft = "5px";
         infoRegistros.style.fontFamily = '"Poppins", sans-serif';
-        infoRegistros.style.fontSize = "clamp(10px, 2vw, 12px)";
+        infoRegistros.style.fontSize = "12px"; // antes clamp(10px, 2vw, 12px): en celular bajaba a 10 px
         infoRegistros.style.fontWeight = "400";
         infoRegistros.style.color = "#c1bdbd";
     }

@@ -90,7 +90,7 @@ body {
 .text-alumno p{
     font-family: "Poppins", sans-serif;
     font-weight: 200;
-    font-size: clamp(9px, 2vw, 12px);
+    font-size: 12px; /* antes clamp(9px, 2vw, 12px): en celular bajaba a 9 px */
 }
 
 /* Iconos (Se conservan intactos) */
@@ -612,7 +612,7 @@ tbody td{
 
 .table-text p{
     font-family: "Poppins", sans-serif;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 300;
 }
 
@@ -808,7 +808,7 @@ tbody td{
     border-radius: 4px;
     background: transparent;
 
-    color: #555;
+    color: #aaa;
     cursor: pointer;
     font-size: 13px;
 }

@@ -36,7 +36,7 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/tablejugadores.css">
+    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/tablejugadores.css?v=20261203-3">
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
     <title>Jugadores</title>
 </head>
@@ -166,12 +166,12 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
                     <div class="card-one">
                         <div class="card-buscar">
                             <div class="buscar">
-                                <button>
+                                <button aria-label="Buscar">
                                     <div class="basil--search-solid"></div>
                                 </button>
                                 
                                 <input type="text" 
-                                id="buscarJugador"
+                                id="buscarJugador" aria-label="Buscar alumno"
                                 placeholder="Buscar alumno"
                                 autocomplete="off">
                             </div>    
@@ -180,7 +180,7 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
                         <div class="card-select">
                             <div class="select-tipo">
                                 <label class="la--users"></label>
-                                <select class="custom-select" id="filtroBeca">
+                                <select class="custom-select" id="filtroBeca" aria-label="Filtrar por beca">
                                     <option value="todo">Todas las becas</option>
                                     <option value="Beca completa">Beca completa</option>
                                     <option value="Media beca">Media beca</option>
@@ -190,7 +190,7 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
 
                             <div class="select-tipo">
                                 <span class="material-symbols--brightness-1"></span>
-                                <select class="custom-select" id="filtroEstado">
+                                <select class="custom-select" id="filtroEstado" aria-label="Filtrar por estado">
                                     <option value="todo">Estado</option>
                                     <option value="Inactivo">Inactivo</option>
                                     <option value="Activo">Activo</option>
@@ -199,7 +199,7 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
 
                             <div class="select-tipo">
                                 <span class="tdesign--money-filled"></span>
-                                <select class="custom-select" id="filtroPago">
+                                <select class="custom-select" id="filtroPago" aria-label="Filtrar por estado de pago">
                                     <option value="todo">Estado de pago</option>
                                     <option value="vigente">Vigente</option>
                                     <option value="pendiente">Pendiente</option>
@@ -209,7 +209,7 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
                         </div>
 
                         <div class="card-filter">
-                            <button class="btn-filtro" id="btnFiltro">
+                            <button class="btn-filtro" id="btnFiltro" aria-label="Ordenar">
                                 <i class="tabler--filter-filled"></i>
                             </button>
 
@@ -434,7 +434,7 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
                                     </td>
                                     <td>
                                         <div class="table-accion">
-                                            <button class="btn-menu-accion" type="button">
+                                            <button class="btn-menu-accion" type="button" aria-label="Acciones del jugador">
                                                 <span class="uil--ellipsis-v"></span>
                                             </button>
 
@@ -501,7 +501,7 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
     </div>
 
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
-    <script src="/streepsoft/public/js/jugadores/table.js"></script>
+    <script src="/streepsoft/public/js/jugadores/table.js?v=20261203-1"></script>
 
     <?php if (!empty($avisoRegistro)): ?>
         <?php // guardar() rechazó el registro: se reabre el modal del formulario y se muestra el aviso ?>
@@ -514,6 +514,6 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
             abrirModalRegistro('/streepsoft/jugadores/crear');
         </script>
     <?php endif; ?>
-    <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
 </body>
 </html>

@@ -91,12 +91,12 @@ span{
 
 .info h3 {
     font-weight: 600;
-    font-size: clamp(11px, 5vw, 18px); 
+    font-size: clamp(12px, 5vw, 18px); /* mínimo 12 px (antes 11) */
     margin: 2px 0;
 }
 
 .info p {
-    font-size: clamp(11px, 2vw, 14px);
+    font-size: clamp(12px, 2vw, 14px); /* mínimo 12 px (antes 11) */
     color: #a0a0a0; /* Un gris tenue para contrastar con el blanco */
 }
 
@@ -562,7 +562,7 @@ select option::checkmark {
 
 .cantidad-categoria{
     color: #5b5a5a95;
-    font-size: clamp(11px, 2vw, 13px);
+    font-size: clamp(12px, 2vw, 13px); /* mínimo 12 px (antes 11) */
     word-break: break-word;  /* Se adapta al espacio */
     flex: 0 1 100%;
 }
@@ -656,7 +656,7 @@ select option::checkmark {
 .nombre {
     color: #ffffff;
 
-    font-size: clamp(10px, 2vw, 9px);
+    font-size: 12px; /* antes clamp(10px, 2vw, 9px): quedaba en 10 px */
 
     font-weight: 600;
 
@@ -668,7 +668,7 @@ select option::checkmark {
 
 .categoria {
     color: #ffffff;
-    font-size: clamp(11px, 2vw, 14px);
+    font-size: clamp(12px, 2vw, 14px); /* mínimo 12 px (antes 11) */
     font-weight: 400;
 }
 
@@ -880,7 +880,7 @@ select option::checkmark {
     flex: 1 1 auto;
     min-width: 0;
     color: #c9c9c9;
-    font-size: clamp(11px, 2vw, 13px);
+    font-size: clamp(12px, 2vw, 13px); /* mínimo 12 px (antes 11) */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -889,7 +889,7 @@ select option::checkmark {
 .item-categoria .cantidad-categoria{
     flex: none;
     color: #9a9a9a;
-    font-size: clamp(11px, 2vw, 13px);
+    font-size: clamp(12px, 2vw, 13px); /* mínimo 12 px (antes 11) */
     white-space: nowrap;
 }
 
@@ -937,5 +937,22 @@ select option::checkmark {
 
     .tabla-pagos td[colspan] {
         flex: 1 1 100%;
+    }
+}
+
+/* "Pagos recientes" (desde 481 px): con la letra en 12 px, un nombre largo se montaba
+   sobre el valor. El nombre sigue en un renglón si cabe y, si es largo, baja a dos.
+   (En celular, hasta 480 px, ya lo maneja el bloque de arriba.) */
+@media screen and (min-width: 481px) {
+    .nombre {
+        white-space: normal;
+        width: max-content;
+        max-width: 110px;
+    }
+}
+
+@media screen and (min-width: 481px) and (max-width: 540px) {
+    .nombre {
+        max-width: 70px;
     }
 }

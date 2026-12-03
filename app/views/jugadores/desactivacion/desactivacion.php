@@ -43,12 +43,12 @@ $esc = static fn($valor): string => htmlspecialchars((string) $valor, ENT_QUOTES
                     <div class="filtros-avanzados">
                         <div class="campo-filtro">
                             <div class="buscar">
-                                <button>
+                                <button aria-label="Buscar">
                                     <div class="basil--search-solid"></div>
                                 </button>
                                     
                                 <input type="text" 
-                                    id="buscarJugador"
+                                    id="buscarJugador" aria-label="Buscar alumno"
                                     placeholder="Buscar alumno"
                                     autocomplete="off">
                             </div>    
@@ -265,7 +265,7 @@ $esc = static fn($valor): string => htmlspecialchars((string) $valor, ENT_QUOTES
 
     <script src="/streepsoft/public/js/jugadores/desactivacion.js"></script> 
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
 </body>
 
 </html>

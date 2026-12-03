@@ -1,6 +1,6 @@
 import loadSection from "./loader.js";
 import "../notificaciones/notificaciones.js";
-import { initAyuda } from "../ayuda/ayuda.js";
+import { initAyuda } from "../ayuda/ayuda.js?v=20261203-1";
 
 document.addEventListener('DOMContentLoaded', async () => {
     try {

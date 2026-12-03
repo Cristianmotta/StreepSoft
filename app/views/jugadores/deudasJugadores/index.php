@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gestión de Alumnos</title>
-    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/tablePagos.css?v=20261203-4" />
+    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/tablePagos.css?v=20261203-7" />
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
 </head>
 <body>
@@ -93,12 +93,12 @@
                     <div class="card-one">
                         <div class="card-buscar">
                             <div class="buscar">
-                                <button>
+                                <button aria-label="Buscar">
                                     <div class="basil--search-solid"></div>
                                 </button>
                                 
                                 <input type="text" 
-                                id="buscarJugador"
+                                id="buscarJugador" aria-label="Buscar alumno"
                                 placeholder="Buscar alumno"
                                 autocomplete="off">
                             </div>    
@@ -107,7 +107,7 @@
                         <div class="card-select">
                             <div class="select-tipo">
                                 <label class="la--users"></label>
-                                <select class="custom-select" id="filtroBeca">
+                                <select class="custom-select" id="filtroBeca" aria-label="Filtrar por beca">
                                     <option value="todo">Todas las becas</option>
                                     <?php
                                     $becasFiltro = [];
@@ -126,7 +126,7 @@
 
                             <div class="select-tipo">
                                 <span class="material-symbols--brightness-1"></span>
-                                <select class="custom-select" id="filtroEstado">
+                                <select class="custom-select" id="filtroEstado" aria-label="Filtrar por estado">
                                     <option value="todo">Estado del jugador</option>
                                     <option value="activo">Activo</option>
                                     <option value="inactivo">Inactivo</option>
@@ -135,7 +135,7 @@
 
                             <div class="select-tipo">
                                 <span class="tdesign--money-filled"></span>
-                                <select class="custom-select" id="filtroPago">
+                                <select class="custom-select" id="filtroPago" aria-label="Filtrar por estado de pago">
                                     <option value="todo">Estado de deuda</option>
                                     <option value="vigente">Vigente</option>
                                     <option value="pendiente">Pendiente</option>
@@ -145,7 +145,7 @@
                         </div>
 
                         <div class="card-filter">
-                            <button class="btn-filtro" id="btnFiltro">
+                            <button class="btn-filtro" id="btnFiltro" aria-label="Ordenar">
                                 <i class="tabler--filter-filled"></i>
                             </button>
 
@@ -365,7 +365,7 @@
                                                 </div>
                                             <?php endif;  ?>
 
-                                            <button class="btn-menu-accion" type="button">
+                                            <button class="btn-menu-accion" type="button" aria-label="Acciones del pago">
                                                 <span class="uil--ellipsis-v"></span>
                                             </button>
 
@@ -425,8 +425,8 @@
 
 
 
-    <script src="/streepsoft/public/js/Jugadores/tapagos.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js"></script>
+    <script src="/streepsoft/public/js/Jugadores/tapagos.js?v=20261203-1"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
 </body>
 </html>
