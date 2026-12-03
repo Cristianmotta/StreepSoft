@@ -18,6 +18,7 @@
                     'csrf' => 'Token de seguridad inválido, intenta de nuevo.',
                     'campos_vacios' => 'Faltan campos obligatorios por completar.',
                     'formato_invalido' => 'Revisa los datos: los nombres solo admiten letras y las identificaciones solo números.',
+                    'edad_invalida' => 'La edad debe estar entre 0 y 100 años y coincidir con la fecha de nacimiento.',
                     'fecha_invalida' => 'La fecha ingresada no es válida.',
                     'actualizacion_fallida' => 'No se pudo actualizar el jugador.',
                 ][$_GET['error']] ?? 'Ocurrió un error.') ?>,
@@ -211,7 +212,7 @@
                     <div class="grupo">
                         <label>Edad</label>
                         <input type="text"
-                            name="edad">
+                            name="edad" inputmode="numeric" pattern="[0-9]+" required>
                     </div>
 
                     <div class="grupo">

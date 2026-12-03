@@ -384,6 +384,10 @@ class JugadorController extends Controller
             }
         }
 
+        if (!$this->edadJugadorValida($datos['fecha_nacimiento'])) {
+            $this->redirect('/streepsoft/jugadores/editar/' . $idJugador . '?error=edad_invalida');
+        }
+
         // Formato de nombres e identificaciones (mismo control que al crear)
         if (!empty($this->validarFormatoPersona())) {
             $this->redirect('/streepsoft/jugadores/editar/' . $idJugador . '?error=formato_invalido');
@@ -556,8 +560,8 @@ class JugadorController extends Controller
         } else {
             // La fecha debe tener formato correcto y no ser futura
             $fecha = DateTime::createFromFormat('Y-m-d', $datos['fecha_nacimiento']);
-            if (!$fecha || $fecha > new DateTime()) {
-                $mensajes[] = 'La fecha de nacimiento no es válida.';
+            if (!$this->edadJugadorValida($datos['fecha_nacimiento'])) {
+                $mensajes[] = 'La edad debe ser un entero entre 0 y 100 y coincidir con la fecha de nacimiento.';
             }
         }
 
@@ -737,6 +741,19 @@ class JugadorController extends Controller
      * Por qué en el servidor: el JavaScript solo ayuda al usuario, pero cualquiera puede
      * desactivarlo o enviar la petición a mano. Esta es la validación que de verdad protege los datos.
      */
+    private function edadJugadorValida(string $fecha): bool
+    {
+        $nacimiento = DateTimeImmutable::createFromFormat('!Y-m-d', $fecha);
+        $hoy = new DateTimeImmutable('today');
+        if (!$nacimiento || $nacimiento->format('Y-m-d') !== $fecha || $nacimiento > $hoy) {
+            return false;
+        }
+        $edad = $nacimiento->diff($hoy)->y;
+        $enviada = $_POST['edad'] ?? null;
+        return $edad <= 100 && is_string($enviada) && ctype_digit($enviada)
+            && (int) $enviada === $edad;
+    }
+
     private function validarFormatoPersona(): array
     {
         $errores = [];

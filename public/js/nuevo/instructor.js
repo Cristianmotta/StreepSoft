@@ -1,3 +1,43 @@
+// Validar todos los campos requeridos, no solo el primero que detecta el navegador.
+(function () {
+    const form = document.getElementById('formjugador');
+    if (!form) return;
+    const campos = Array.from(form.querySelectorAll('input[required], select[required], textarea[required]'));
+    const nombres = /^[\p{L}\p{M}]+(?:[ '’-][\p{L}\p{M}]+)*$/u;
+    let intento = false;
+    function validar(campo) {
+        const valor = campo.value.trim();
+        let mensaje = !valor ? 'Este campo es obligatorio.' : '';
+        if (!mensaje && ['nombres','apellidos'].includes(campo.name) && !nombres.test(valor)) mensaje = 'Solo se permiten letras, espacios, guiones y apóstrofos.';
+        campo.setCustomValidity(mensaje);
+        const invalido = !campo.validity.valid;
+        campo.classList.toggle('campo-invalido', invalido && (intento || valor !== ''));
+        if (invalido && (intento || valor !== '')) campo.setAttribute('aria-invalid','true');
+        else campo.removeAttribute('aria-invalid');
+        return !invalido;
+    }
+    form.noValidate = true;
+    campos.forEach(campo => {
+        if (['nombres','apellidos'].includes(campo.name)) {
+            campo.addEventListener('beforeinput', e => {
+                if (e.data && /\p{N}/u.test(e.data)) e.preventDefault();
+            });
+        }
+        campo.addEventListener('input', () => validar(campo));
+        campo.addEventListener('change', () => validar(campo));
+    });
+    form.addEventListener('submit', e => {
+        intento = true;
+        const invalidos = campos.filter(campo => !validar(campo));
+        if (invalidos.length) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            invalidos[0].focus();
+            invalidos[0].reportValidity();
+        }
+    });
+})();
+
 const inputFoto = document.getElementById('inputFoto');
 const zonaFoto = document.getElementById('zonaFoto');
 const fotoMiniatura = document.getElementById('fotoMiniatura');
@@ -186,7 +226,7 @@ const fechaNacimientoInput = document.querySelector('input[name="fecha_nacimient
 const edadInput = document.querySelector('input[name="edad"]');
 
 // Cuando cambia la fecha de nacimiento, calcular edad
-fechaNacimientoInput.addEventListener('change', function () {
+fechaNacimientoInput?.addEventListener('change', function () {
     const fecha = new Date(this.value);
     if (isNaN(fecha)) {
         edadInput.value = '';
@@ -202,7 +242,7 @@ fechaNacimientoInput.addEventListener('change', function () {
 });
 
 // Cuando cambia la edad, calcular fecha de nacimiento aproximada
-edadInput.addEventListener('input', function () {
+edadInput?.addEventListener('input', function () {
     const edad = parseInt(this.value);
     if (isNaN(edad) || edad < 0) {
         fechaNacimientoInput.value = '';

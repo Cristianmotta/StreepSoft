@@ -118,7 +118,7 @@
                                     name="apellido2"
                                     oninput="this.value = this.value.replace(/[^A-Za-z]/g, '')"
                                     onkeypress="return /[A-Za-z]/.test(event.key)"
-                                    placeholder="Obligatorio" required>
+                                    placeholder="Opcional">
                             </div>
 
                             <div class="grupo">
@@ -211,8 +211,7 @@
                         <input type="text"
                             inputmode="numeric"
                             name="edad"
-                            pattern="[0-9]*"
-                            maxlength="2"
+                            pattern="[0-9]+"
                             required>
                     </div>
 
@@ -326,20 +325,20 @@
                         <label for="">Nombres del Acudiente</label>
                         <input type="text"
                             name="responsable_nombres"
-                            placeholder="Nombres">
+                            placeholder="Nombres" required>
                     </div>
 
                     <div class="grupo">
                         <label for="">Apellidos del acudiente</label>
                         <input type="text"
                             name="responsable_apellidos"
-                            placeholder="Apellidos">
+                            placeholder="Apellidos" required>
                     </div>
 
                     <div class="grupo">
                         <label>Tipo de documento</label>
 
-                        <select name="responsable_id_tipo_documento">
+                        <select name="responsable_id_tipo_documento" required>
                             <option value="">Seleccione</option>
                             <?php foreach (($tiposDocumento ?? []) as $tipo): ?>
                                 <option value="<?= (int)$tipo['id_tipo_documento'] ?>">
@@ -358,7 +357,7 @@
                             pattern="[0-9]*"
                             maxlength="10"
                             oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                            onkeypress="return /[0-9]/.test(event.key)">
+                            onkeypress="return /[0-9]/.test(event.key)" required>
 
                     </div>
 
@@ -371,7 +370,7 @@
                             pattern="[0-9]*"
                             maxlength="10"
                             oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                            onkeypress="return /[0-9]/.test(event.key)">
+                            onkeypress="return /[0-9]/.test(event.key)" required>
                     </div>
                 </div>
             </section>
