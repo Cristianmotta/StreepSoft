@@ -272,40 +272,42 @@ if (btnCancelar) {
 
 const fechaNacimientoInput = document.querySelector('input[name="fecha_nacimiento"]');
 const edadInput = document.querySelector('input[name="edad"]');
-
-// Cuando cambia la fecha de nacimiento, calcular edad
-fechaNacimientoInput.addEventListener('change', function () {
-    const fecha = new Date(this.value);
-    if (isNaN(fecha)) {
-        edadInput.value = '';
-        return;
-    }
+const mensajeEdad = 'La edad debe estar entre 0 y 100 años y coincidir con la fecha de nacimiento.';
+function calcularEdadJugador(valor) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) return null;
+    const [y,m,d] = valor.split('-').map(Number);
     const hoy = new Date();
-    let edad = hoy.getFullYear() - fecha.getFullYear();
-    const mes = hoy.getMonth() - fecha.getMonth();
-    if (mes < 0 || (mes === 0 && hoy.getDate() < fecha.getDate())) {
-        edad--;
-    }
-    edadInput.value = edad >= 0 ? edad : '';
-});
-
-// Cuando cambia la edad, calcular fecha de nacimiento aproximada
+    return hoy.getFullYear() - y - ((hoy.getMonth()+1 < m || (hoy.getMonth()+1 === m && hoy.getDate() < d)) ? 1 : 0);
+}
+function validarEdadJugador() {
+    const edad = calcularEdadJugador(fechaNacimientoInput.value);
+    const valido = /^\d+$/.test(edadInput.value) && edad !== null && edad >= 0 && edad <= 100 && Number(edadInput.value) === edad;
+    edadInput.setCustomValidity(valido ? '' : mensajeEdad);
+    return valido;
+}
+function sincronizarEdadJugador() {
+    const edad = calcularEdadJugador(fechaNacimientoInput.value);
+    edadInput.value = edad === null ? '' : String(edad);
+    validarEdadJugador();
+}
+fechaNacimientoInput.addEventListener('change', sincronizarEdadJugador);
 edadInput.addEventListener('input', function () {
-    const edad = parseInt(this.value);
-    if (isNaN(edad) || edad < 0) {
+    const edad = Number(this.value);
+    if (!/^\d+$/.test(this.value) || edad < 0 || edad > 100) {
         fechaNacimientoInput.value = '';
+        validarEdadJugador();
         return;
     }
-    const hoy = new Date();
-    const fechaNac = new Date(hoy.getFullYear() - edad, hoy.getMonth(), hoy.getDate());
-    // Ajustar si la fecha calculada es futura (puede ocurrir si la edad es 0 y hoy no ha cumplido años)
-    // Pero no es necesario ajustar, porque la edad es exacta.
-    // Convertir a formato YYYY-MM-DD para input type="date"
-    const year = fechaNac.getFullYear();
-    const month = String(fechaNac.getMonth() + 1).padStart(2, '0');
-    const day = String(fechaNac.getDate()).padStart(2, '0');
-    fechaNacimientoInput.value = `${year}-${month}-${day}`;
+    if (calcularEdadJugador(fechaNacimientoInput.value) !== edad) {
+        const hoy = new Date();
+        const y = hoy.getFullYear() - edad;
+        const m = hoy.getMonth();
+        const d = Math.min(hoy.getDate(), new Date(y, m+1, 0).getDate());
+        fechaNacimientoInput.value = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    }
+    validarEdadJugador();
 });
+if (fechaNacimientoInput.value) sincronizarEdadJugador();
 
 
 const metodoPago = document.getElementById('metodoPago');
@@ -325,3 +327,7 @@ if (metodoPago && grupoComprobante) {
         }
     });
 }
+
+document.getElementById('formjugador').addEventListener('submit', function(e) {
+    if (!validarEdadJugador()) { e.preventDefault(); edadInput.reportValidity(); }
+});

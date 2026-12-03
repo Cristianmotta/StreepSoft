@@ -78,7 +78,7 @@ btnFiltro.addEventListener("click", () => {
 document.querySelectorAll(".menu-filtro button").forEach(boton => {
     boton.addEventListener("click", () => {
         const orden = boton.dataset.orden;
-        const filas = Array.from(tbody.querySelectorAll("tr"));
+        const filas = Array.from(tbody.querySelectorAll("tr[data-estado]"));
 
         filas.sort((a, b) => {
             // Columna 1 = Apellidos (columna 0 es la foto)
@@ -116,14 +116,14 @@ function filaCumpleFiltros(fila) {
 }
 
 function obtenerFilasFiltradas() {
-    return Array.from(tbody.querySelectorAll("tr")).filter(filaCumpleFiltros);
+    return Array.from(tbody.querySelectorAll("tr[data-estado]")).filter(filaCumpleFiltros);
 }
 
 // ======================================
 // PAGINACIÓN (sobre las filas ya filtradas)
 // ======================================
 function actualizarTabla() {
-    const todasLasFilas = Array.from(tbody.querySelectorAll("tr"));
+    const todasLasFilas = Array.from(tbody.querySelectorAll("tr[data-estado]"));
     const filasFiltradas = obtenerFilasFiltradas();
 
     // Oculta primero las que no cumplen ningún filtro
@@ -134,6 +134,8 @@ function actualizarTabla() {
     });
 
     const totalRegistros = filasFiltradas.length;
+    const filaVacia = tbody.querySelector('tr:not([data-estado])');
+    if (filaVacia) filaVacia.style.display = totalRegistros === 0 ? '' : 'none';
     const registrosPorPagina = parseInt(cantidadRegistros.value);
     const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina) || 1;
 

@@ -95,8 +95,8 @@
                                         <selectedcontent></selectedcontent>
                                     </button>
                                     <option value="todo">Estado</option>
-                                    <option value="">Inactivo</option>
-                                    <option value="">Activo</option>
+                                    <option value="inactivo">Inactivo</option>
+                                    <option value="activo">Activo</option>
                                 </select>
                             </div>
 
@@ -212,7 +212,7 @@
                                     <?php if (empty($instructores)): ?>
                                         <tr>
                                             <td colspan="8" style="text-align:center; padding: 24px;">
-                                                No hay deudas registradas todavia.
+                                                No hay instructores registrados todavía.
                                             </td>
                                         </tr>
                                     <?php endif; ?>
@@ -222,7 +222,7 @@
                                                 $claseContenedor = $estado === 'activo' ? 'estado' : 'estado-i';
                                                 $claseCirculo    = $estado === 'activo' ? 'ci' : 'ci-i';
                                             ?>
-                                    <tr>
+                                    <tr data-estado="<?= htmlspecialchars($estado, ENT_QUOTES, 'UTF-8') ?>">
                                         <td>
                                             <div class="foto">
                                                 <?php if(!empty($instructor['foto'])): ?>

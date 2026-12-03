@@ -69,6 +69,7 @@ class InstructorController extends Controller
             $this->redirect('/streepsoft/instructores/crear?error=csrf');
         }
 
+        $this->validarDatosInstructor('/streepsoft/instructores/crear');
         $estado = trim($_POST['estado'] ?? '');
 
         $estado = strtolower($estado);
@@ -159,6 +160,7 @@ class InstructorController extends Controller
             $this->redirect('/streepsoft/instructores/listar?error=instructor_invalido');
         }
 
+        $this->validarDatosInstructor('/streepsoft/instructores/editar/' . $id);
         $estado = strtolower(trim($_POST['estado'] ?? ''));
         if (!in_array($estado, ['activo', 'inactivo'], true)){
             $this->redirect('/streepsoft/instructores/editar/' . $id . '?error=estado_invalido');
@@ -288,6 +290,20 @@ class InstructorController extends Controller
      *
      * @return int[]
      */
+    private function validarDatosInstructor(string $ruta): void
+    {
+        foreach (['nombres', 'apellidos', 'edad', 'numero_celular', 'estado'] as $campo) {
+            if (!is_string($_POST[$campo] ?? null) || trim($_POST[$campo]) === '') {
+                $this->redirect($ruta . '?error=campos_vacios');
+            }
+        }
+        foreach (['nombres', 'apellidos'] as $campo) {
+            if (!preg_match("/^[\\p{L}\\p{M}]+(?:[ '’-][\\p{L}\\p{M}]+)*$/u", trim($_POST[$campo]))) {
+                $this->redirect($ruta . '?error=nombres_invalidos');
+            }
+        }
+    }
+
     private function categoriasDelFormulario(): array
     {
         $ids = $_POST['id_categorias'] ?? [];

@@ -7,6 +7,13 @@
     <title>Alumno</title>
 </head>
 <body>
+    <?php if (isset($_GET['error']) && is_string($_GET['error'])): ?>
+        <p role="alert" class="aviso-validacion-instructor"><?= htmlspecialchars([
+            'campos_vacios' => 'Completa todos los campos obligatorios.',
+            'nombres_invalidos' => 'Los nombres y apellidos solo admiten letras.',
+            'estado_invalido' => 'Selecciona un estado válido.',
+        ][$_GET['error']] ?? 'No se pudo guardar el instructor. Revisa los datos.') ?></p>
+    <?php endif; ?>
     <div class="contenedor">
         <div class="contenedor-pagina-1">
 
