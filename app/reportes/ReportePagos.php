@@ -35,7 +35,8 @@ class ReportePagos implements ReporteDatos
 
     public function getFilas(): array
     {
-        $pagos = $this->historialModel->obtenerTodos();
+        // Solo el año actual, como dice el título "Reporte de Pagos <año>".
+        $pagos = $this->historialModel->obtenerTodos((int) date('Y'));
         $filas = [];
 
         foreach ($pagos as $pago) {

@@ -38,7 +38,7 @@ class PdfExportador implements FormatoExportador
         }
         $html .= '<td><h1>COP COLOMBIA INTERNATIONAL</h1><p>Reportes administrativos</p></td></tr></table>';
         $html .= '<h2 class="titulo">' . $e($titulo) . '</h2>'
-            . '<p class="generado">Generado el ' . $e(date('d-m-Y H:i')) . ' · Registros: ' . count($filas) . '</p>';
+            . '<p class="generado">Generado el ' . $e(date('Y-m-d H:i')) . ' · Registros: ' . count($filas) . '</p>';
 
         $html .= '<table class="reporte"><thead><tr>';
         foreach ($columnas as $columna) {

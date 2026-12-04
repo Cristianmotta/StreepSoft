@@ -54,7 +54,7 @@ fechaInput.addEventListener('change', () => {
     const dia = partes[2];
 
     fechaDetalle.textContent =
-        `${dia}/${mes}/${año}`;
+        `${año}-${mes}-${dia}`;
 });
 
 

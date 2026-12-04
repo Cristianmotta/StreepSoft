@@ -164,3 +164,51 @@ $errores = [
     actualizarValor();
 })();
 </script>
+
+<!-- RQNF022: pedir confirmación antes de guardar la corrección de un pago. -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+(() => {
+    const formulario = document.getElementById('formEditarHistorial');
+    if (!formulario || typeof Swal === 'undefined') return;
+
+    const nombreJugador = <?= json_encode($nombreJugador, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+    const mes = <?= json_encode((string) ($pago['mes'] ?? ''), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+    const anio = <?= (int) ($pago['anio'] ?? 0) ?>;
+
+    const esc = (txt) => {
+        const d = document.createElement('div');
+        d.appendChild(document.createTextNode(String(txt)));
+        return d.innerHTML;
+    };
+
+    formulario.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        // Evitar confirmaciones duplicadas.
+        if (formulario.dataset.confirmando === 'true') return;
+
+        Swal.fire({
+            icon: 'question',
+            title: '¿Guardar los cambios del pago?',
+            html: `<p>¿Desea corregir el pago de <strong>${esc(mes)} de ${anio}</strong>
+                   del jugador <strong>${esc(nombreJugador)}</strong>?</p>`,
+            showCancelButton: true,
+            confirmButtonText: 'Sí, guardar cambios',
+            cancelButtonText: 'Cancelar',
+            reverseButtons: true,
+            background: '#242424',
+            color: '#ffffff',
+            confirmButtonColor: '#d6a000',
+            cancelButtonColor: '#555555',
+            focusCancel: true,
+            allowOutsideClick: false
+        }).then((resultado) => {
+            if (resultado.isConfirmed) {
+                formulario.dataset.confirmando = 'true';
+                formulario.submit();
+            }
+        });
+    });
+})();
+</script>

@@ -18,15 +18,8 @@ $textoSiguienteDeuda = 'Sin próxima deuda registrada';
 if (!empty($proximaDeuda['fecha_limite_pago'])) {
     $fechaSiguiente = date_create($proximaDeuda['fecha_limite_pago']);
     if ($fechaSiguiente) {
-        $mesesEspanol = [
-            1 => 'enero', 2 => 'febrero', 3 => 'marzo', 4 => 'abril',
-            5 => 'mayo', 6 => 'junio', 7 => 'julio', 8 => 'agosto',
-            9 => 'septiembre', 10 => 'octubre', 11 => 'noviembre', 12 => 'diciembre',
-        ];
-        $textoSiguienteDeuda = 'Siguiente deuda ' .
-            $fechaSiguiente->format('j') . ' de ' .
-            $mesesEspanol[(int) $fechaSiguiente->format('n')] . ' de ' .
-            $fechaSiguiente->format('Y');
+        // RQNF026: fecha en AAAA-MM-DD.
+        $textoSiguienteDeuda = 'Siguiente deuda ' . $fechaSiguiente->format('Y-m-d');
     }
 }
 ?>
@@ -155,8 +148,8 @@ if (!empty($proximaDeuda['fecha_limite_pago'])) {
                                             $fechaPagoObj = !empty($pago['fecha_pago'])
                                                 ? date_create($pago['fecha_pago'])
                                                 : false;
-                                            $fechaLimite = $fechaLimiteObj ? $fechaLimiteObj->format('d-m-Y') : '-';
-                                            $fechaPago = $fechaPagoObj ? $fechaPagoObj->format('d-m-Y') : '-';
+                                            $fechaLimite = $fechaLimiteObj ? $fechaLimiteObj->format('Y-m-d') : '-';
+                                            $fechaPago = $fechaPagoObj ? $fechaPagoObj->format('Y-m-d') : '-';
                                             $matricula = (float) ($pago['matricula'] ?? 0);
                                             $totalCiclo = (float) ($pago['totalidad'] ?? 0);
                                             // La mensualidad se almacena separada; fallback para datos antiguos.
@@ -290,7 +283,7 @@ if (!empty($proximaDeuda['fecha_limite_pago'])) {
     </div>
 
     <script src="/streepsoft/public/js/jugadores/historialJugador.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
 </body>
 </html>

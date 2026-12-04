@@ -213,7 +213,6 @@ $rutasProtegidas = [
             '/jugadores/desactivacion/confirmacion' => ['controller' => 'JugadorController', 'method' => 'vistaConfirmacion'],
             '/jugadores/desactivacion/historial' => ['controller' => 'JugadorController', 'method' => 'detalleHistorial'],
             '/perfil-jugador' => ['controller' => 'JugadorController', 'method' => 'perfil'],
-            '/pagos/historial' => ['controller' => 'PagosController', 'method' => 'matriz'],
             '/perfil/administrador' => ['controller' => 'PerfilAdminController', 'method' => 'perfil'],
             '/reportes/generar' => ['controller' => 'ReporteController', 'method' => 'generar'],
             '/cierre-anio' => ['controller' => 'CierreAnioController', 'method' => 'index'],
@@ -230,7 +229,6 @@ $rutasProtegidas = [
 
         'POST' => [
             '/jugadores/guardar' => ['controller' => 'JugadorController', 'method' => 'guardar'],
-            '/jugadores/eliminar/:id' => ['controller' => 'JugadorController', 'method' => 'eliminar'],
             '/jugadores/actualizar' => ['controller' => 'JugadorController', 'method' => 'actualizar'],
             '/jugadores/desactivacion/aplicar' => ['controller' => 'JugadorController', 'method' => 'aplicarCambioMasivo'],
             '/jugadores/desactivacion/reactivar' => ['controller' => 'JugadorController', 'method' => 'reactivarJugador'],

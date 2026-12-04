@@ -247,13 +247,13 @@
                                         if (!$fechaLimiteObj) {
                                             $fechaLimiteFmt = 'Fecha no definida';
                                         } else {
-                                            $fechaLimiteFmt = $fechaLimiteObj->format('d M \d\e Y');
+                                            $fechaLimiteFmt = $fechaLimiteObj->format('Y-m-d');
                                         }
                                         $fechaPagoFmt = ' - ';
                                             if ($deuda['fecha_pago']) {
                                                 $fechaPago = date_create($deuda['fecha_pago']);
                                                 if ($fechaPago) {
-                                                    $fechaPagoFmt = $fechaPago->format('d M \d\e Y');
+                                                    $fechaPagoFmt = $fechaPago->format('Y-m-d');
                                                 }
                                             }
                                         $advertenciaClase = $estado === 'mora' ? 'advertencia-m' : 'advertencia';
@@ -426,7 +426,7 @@
 
 
     <script src="/streepsoft/public/js/Jugadores/tapagos.js?v=20261203-1"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
 </body>
 </html>

@@ -45,12 +45,12 @@ window.initStreepNotifications = function initStreepNotifications() {
 
     const pad = (n) => String(n).padStart(2, '0');
 
-    // "2026-11-11 15:57:00" -> "11/11/2026 15:57" (sin hora si el evento solo tiene fecha)
+    // "2026-11-11 15:57:00" -> "2026-11-11 15:57" (sin hora si el evento solo tiene fecha)
     const formatDate = (value) => {
         if (!value) return '';
         const d = new Date(String(value).replace(' ', 'T'));
         if (Number.isNaN(d.getTime())) return '';
-        const day = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+        const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
         const hasTime = d.getHours() !== 0 || d.getMinutes() !== 0;
         return hasTime ? `${day} ${pad(d.getHours())}:${pad(d.getMinutes())}` : day;
     };

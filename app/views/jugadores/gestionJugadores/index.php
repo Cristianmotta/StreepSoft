@@ -56,7 +56,6 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
                         icon: 'success',
                         title: <?= json_encode([
                             'creado' => 'Jugador registrado exitosamente',
-                            'eliminado' => 'Jugador eliminado correctamente',
                         ][$_GET['success']] ?? 'Operación exitosa') ?>,
                         confirmButtonText: 'Aceptar',
                         confirmButtonColor: '#f5c400',
@@ -81,7 +80,6 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
                             'campos_vacios' => 'Faltan campos obligatorios por completar.',
                             'fecha_invalida' => 'La fecha ingresada no es válida.',
                             'creacion_fallida' => 'No se pudo registrar el jugador.',
-                            'eliminacion_fallida' => 'No se pudo eliminar el jugador.',
                         ][$_GET['error']] ?? 'Ocurrió un error.') ?>,
                         confirmButtonText: 'Aceptar',
                         confirmButtonColor: '#f5c400',
@@ -514,6 +512,6 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
             abrirModalRegistro('/streepsoft/jugadores/crear');
         </script>
     <?php endif; ?>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
 </body>
 </html>

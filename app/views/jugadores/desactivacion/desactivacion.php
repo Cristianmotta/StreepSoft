@@ -139,7 +139,7 @@ $esc = static fn($valor): string => htmlspecialchars((string) $valor, ENT_QUOTES
                                         <td><?= $meses ?> <?= $meses === 1 ? 'mes' : 'meses' ?></td>
                                         <td class="celda-deuda">$<?= number_format((float) ($jugador['deuda'] ?? 0), 0, ',', '.') ?></td>
                                         <td>
-                                            <?= $fechaObj ? $fechaObj->format('d/m/Y') : '—' ?>
+                                            <?= $fechaObj ? $fechaObj->format('Y-m-d') : '—' ?>
                                         </td>
                                     </tr>
                             <?php endforeach; ?>
@@ -265,7 +265,7 @@ $esc = static fn($valor): string => htmlspecialchars((string) $valor, ENT_QUOTES
 
     <script src="/streepsoft/public/js/jugadores/desactivacion.js"></script> 
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
 </body>
 
 </html>

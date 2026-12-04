@@ -16,7 +16,8 @@ class HistorialDeuda extends Model
      * Se llama justo antes de borrarla de `deudas`.
      */
 
-    public function obtenerTodos(): array
+    /** @param int|null $anio Si se indica, solo trae los pagos de ese año (RQNF027: reporte de pagos del año actual). */
+    public function obtenerTodos(?int $anio = null): array
     {
         $sql = "
             SELECT
@@ -42,10 +43,11 @@ class HistorialDeuda extends Model
                 ON c.id_categorias = j.id_categorias
             LEFT JOIN metodo_pago mp
                 ON mp.id_metodo_pago = h.id_metodo_pago
+            " . ($anio !== null ? 'WHERE h.anio = ?' : '') . "
             ORDER BY h.fecha_pago DESC, h.id_historial DESC
         ";
 
-        return $this->query($sql);
+        return $this->query($sql, $anio !== null ? [$anio] : []);
     }
     
     public function archivar(array $deuda): bool

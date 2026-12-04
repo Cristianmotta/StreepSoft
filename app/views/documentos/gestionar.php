@@ -287,7 +287,7 @@ $faltanVerificar = $faltanVerificar ?? [];
     </script>
 
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
     <script src="/streepsoft/public/js/documentos/gestionar.js"></script>
 </body>
 

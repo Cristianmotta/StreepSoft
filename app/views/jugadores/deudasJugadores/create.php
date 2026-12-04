@@ -5,7 +5,7 @@
 
 $valor = (float) $deuda['totalidad'];
 $fechaLimiteObj = date_create($deuda['fecha_limite_pago'] ?? '');
-$fechaLimiteTexto = $fechaLimiteObj ? $fechaLimiteObj->format('d/m/Y') : '-';
+$fechaLimiteTexto = $fechaLimiteObj ? $fechaLimiteObj->format('Y-m-d') : '-';
 ?>
 <link rel="stylesheet" href="/streepsoft/public/css/nuevo/nuevoPago.css?v=20261203-1">
 <body>
@@ -153,7 +153,7 @@ $fechaLimiteTexto = $fechaLimiteObj ? $fechaLimiteObj->format('d/m/Y') : '-';
 
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="/streepsoft/public/js/nuevo/pago.js"></script>
+<script src="/streepsoft/public/js/nuevo/pago.js?v=20261203-2"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const formulario = document.getElementById('formRegistrarPago');

@@ -137,7 +137,7 @@ class HistorialJugadorPdf
             . '<td><span class="etiqueta">Alumno</span><span class="valor">' . $e($nombre !== '' ? $nombre : '-') . '</span></td>'
             . '<td><span class="etiqueta">Categoría</span><span class="valor">' . $e($categoria !== '' ? $categoria : '-') . '</span></td>'
             . '<td><span class="etiqueta">Estado</span><span class="valor">' . $e($estado !== '' ? ucfirst($estado) : '-') . '</span></td>'
-            . '<td><span class="etiqueta">Generado el</span><span class="valor">' . $e(date('d-m-Y H:i')) . '</span></td>'
+            . '<td><span class="etiqueta">Generado el</span><span class="valor">' . $e(date('Y-m-d H:i')) . '</span></td>'
             . '</tr><tr>'
             . '<td><span class="etiqueta">Pagos registrados</span><span class="valor">' . count($filas) . '</span></td>'
             . '<td><span class="etiqueta">Total pagado</span><span class="valor">' . $e($this->dinero($totalPagado)) . '</span></td>'
@@ -183,7 +183,7 @@ class HistorialJugadorPdf
         return trim(((string) ($jugador['nombres'] ?? '')) . ' ' . ((string) ($jugador['apellidos'] ?? '')));
     }
 
-    /** Fecha como d-m-Y (igual que la pantalla); '-' si no hay fecha válida. */
+    /** Fecha como Y-m-d (igual que la pantalla, RQNF026); '-' si no hay fecha válida. */
     private function fecha($valor): string
     {
         if (empty($valor)) {
@@ -192,7 +192,7 @@ class HistorialJugadorPdf
 
         $fecha = date_create((string) $valor);
 
-        return $fecha ? $fecha->format('d-m-Y') : '-';
+        return $fecha ? $fecha->format('Y-m-d') : '-';
     }
 
     /** Dinero con el mismo formato de la pantalla: $1.250.000 cop */

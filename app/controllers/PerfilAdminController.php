@@ -16,6 +16,7 @@ class PerfilAdminController extends Controller
             $q = $this->pdo->prepare('DELETE FROM quick_login_tokens WHERE user_id=?'); $q->execute([Auth::id()]);
             $this->pdo->commit();
         } catch (Throwable $e) { if ($this->pdo->inTransaction()) $this->pdo->rollBack(); $this->redirect('/streepsoft/perfil/administrador?quick=error'); }
+        $this->registrarActividad('Cambió la configuración de inicio rápido');
         $this->redirect('/streepsoft/perfil/administrador?quick=ok');
     }
 
@@ -90,6 +91,7 @@ class PerfilAdminController extends Controller
             return;
         }
 
+        $this->registrarActividad('Cambió la configuración de pagos (día de cobro ' . $diaCobro . ', ' . $diasGracia . ' días de gracia)');
         $this->redirect(url('perfil/administrador?success=configuracion_guardada&dia_cobro=' . $diaCobro . '&dias_gracia=' . $diasGracia));
     }
 
@@ -173,6 +175,7 @@ class PerfilAdminController extends Controller
                 if (!empty($fotoAnterior) && $fotoAnterior !== $nombreFoto) {
                     $this->eliminarFotoAdmin($fotoAnterior);
                 }
+                $this->registrarActividad('Cambió su foto de perfil');
                 $this->redirect('/streepsoft/perfil/administrador?success=foto_actualizada');
             } else {
                 // La BD no se actualizó: se borra la nueva para no dejarla huérfana

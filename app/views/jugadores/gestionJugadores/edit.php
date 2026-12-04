@@ -21,6 +21,8 @@
                     'edad_invalida' => 'La edad debe estar entre 0 y 100 años y coincidir con la fecha de nacimiento.',
                     'fecha_invalida' => 'La fecha ingresada no es válida.',
                     'actualizacion_fallida' => 'No se pudo actualizar el jugador.',
+                    'documento_duplicado' => 'Ya existe un jugador con ese tipo y número de documento.',
+                    'camiseta_duplicada' => 'Ese número de camiseta ya lo usa otro jugador activo de la misma categoría.',
                 ][$_GET['error']] ?? 'Ocurrió un error.') ?>,
                 confirmButtonText: 'Aceptar',
                 confirmButtonColor: '#f5c400',

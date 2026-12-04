@@ -36,7 +36,7 @@
                     </div>
                     <div class="tarjeta-ciclo-dato">
                         <span>Cerrado el</span>
-                        <strong>03/01/2023</strong>
+                        <strong>2023-01-03</strong>
                     </div>
                     <a href="#" class="tarjeta-ciclo-link" data-anio="2022" data-estado="cerrado">
                         Ver historial completo <i class="fi fi-rr-angle-small-right"></i>
@@ -57,7 +57,7 @@
                     </div>
                     <div class="tarjeta-ciclo-dato">
                         <span>Cerrado el</span>
-                        <strong>03/01/2024</strong>
+                        <strong>2024-01-03</strong>
                     </div>
                     <a href="#" class="tarjeta-ciclo-link" data-anio="2023" data-estado="cerrado">
                         Ver historial completo <i class="fi fi-rr-angle-small-right"></i>
@@ -78,7 +78,7 @@
                     </div>
                     <div class="tarjeta-ciclo-dato">
                         <span>Cerrado el</span>
-                        <strong>03/01/2025</strong>
+                        <strong>2025-01-03</strong>
                     </div>
                     <a href="#" class="tarjeta-ciclo-link" data-anio="2024" data-estado="cerrado">
                         Ver historial completo <i class="fi fi-rr-angle-small-right"></i>
@@ -99,7 +99,7 @@
                     </div>
                     <div class="tarjeta-ciclo-dato">
                         <span>Cerrado el</span>
-                        <strong>03/01/2026</strong>
+                        <strong>2026-01-03</strong>
                     </div>
                     <a href="#" class="tarjeta-ciclo-link" data-anio="2025" data-estado="cerrado">
                         Ver historial completo <i class="fi fi-rr-angle-small-right"></i>
@@ -423,7 +423,7 @@
     </div>
 
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
     <script src="/streepsoft/public/js/cierreAnio/cierreAnio.js"></script>
 </body>
 

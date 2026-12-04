@@ -14,6 +14,7 @@ class QuickLoginController extends Controller
         Auth::login($user);
         
         $_SESSION['last_activity'] = time();
+        $this->registrarActividad('Inició sesión con inicio rápido');
         $this->redirect('/streepsoft/dashboard');
     }
 }

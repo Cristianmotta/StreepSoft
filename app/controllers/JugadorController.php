@@ -169,6 +169,7 @@ class JugadorController extends Controller
                 (string) ($_POST['motivo'] ?? ''),
                 isset($_POST['descripcion']) ? (string) $_POST['descripcion'] : null
             );
+            $this->registrarActividad('Cambió a ' . $resultado['estado'] . ' el estado de ' . $resultado['cantidad'] . ' jugador(es)');
             $this->json(['ok' => true] + $resultado);
         } catch (InvalidArgumentException $e) {
             $this->json(['ok' => false, 'mensaje' => $e->getMessage()], 422);
@@ -211,6 +212,8 @@ class JugadorController extends Controller
                 'Reactivación de jugador',
                 'Reactivación individual desde el detalle del historial.'
             );
+            $reactivado = $this->jugadorModel->obtenerParaEditar((int) $idJugador);
+            $this->registrarActividad('Reactivó al jugador ' . trim(($reactivado['nombres'] ?? '') . ' ' . ($reactivado['apellidos'] ?? '')));
 
             $this->json(['ok' => true] + $resultado);
         } catch (InvalidArgumentException $e) {
@@ -392,6 +395,14 @@ class JugadorController extends Controller
         if (!empty($this->validarFormatoPersona())) {
             $this->redirect('/streepsoft/jugadores/editar/' . $idJugador . '?error=formato_invalido');
         }
+
+        // RQNF013: documento (número + tipo) y camiseta (misma categoría) no repetidos.
+        if ($this->documentoRepetido($documentoNumero, $idTipoDocumento, $idJugador)) {
+            $this->redirect('/streepsoft/jugadores/editar/' . $idJugador . '?error=documento_duplicado');
+        }
+        if ($this->camisetaRepetida((int) ($_POST['id_categorias'] ?? 0), $idJugador)) {
+            $this->redirect('/streepsoft/jugadores/editar/' . $idJugador . '?error=camiseta_duplicada');
+        }
         // La categoría manda: si tiene un instructor activo asignado, ese es el instructor
         // del jugador (aunque el formulario haya mandado otro o ninguno).
         $idInstructorCategoria = $this->categoriaModel->obtenerInstructorActivo($datos['id_categorias']);
@@ -478,6 +489,7 @@ class JugadorController extends Controller
                 $this->eliminarFotoJugador($fotoAnterior);
             }
 
+            $this->registrarActividad('Editó los datos del jugador ' . $datos['nombres'] . ' ' . $datos['apellidos']);
             $this->redirect('/streepsoft/jugadores/gestion?success=actualizado');
         } catch (Exception $e) {
             $this->pdo->rollBack();
@@ -624,6 +636,14 @@ class JugadorController extends Controller
         // valida, porque lo que hace el JavaScript del navegador se puede saltar.
         $mensajes = array_merge($mensajes, $this->validarFormatoPersona());
 
+        // RQNF013: documento (número + tipo) y camiseta (misma categoría) no repetidos.
+        if ($this->documentoRepetido($documentoNumero, $idTipoDocumento)) {
+            $mensajes[] = 'Ya existe un jugador con ese tipo y número de documento.';
+        }
+        if ($this->camisetaRepetida($datos['id_categorias'])) {
+            $mensajes[] = 'Ese número de camiseta ya lo usa otro jugador activo de la misma categoría.';
+        }
+
         if (!empty($faltantes) || !empty($mensajes)) {
             $this->volverAGestionConAviso(
                 !empty($faltantes) ? 'Completa los campos obligatorios' : 'Revisa los datos ingresados',
@@ -702,6 +722,7 @@ class JugadorController extends Controller
             
             $this->pdo->commit();
 
+            $this->registrarActividad('Registró al jugador ' . $datos['nombres'] . ' ' . $datos['apellidos']);
             $this->redirect('/streepsoft/jugadores/gestion?success=creado');
         } catch (Exception $e) {
             $this->pdo->rollBack();
@@ -829,6 +850,42 @@ class JugadorController extends Controller
             'mensajes' => array_values($mensajes),
         ];
         $this->redirect('/streepsoft/jugadores/gestion');
+    }
+
+    /**
+     * RQNF013: ¿otro jugador ya tiene el mismo número y tipo de documento?
+     * $idJugadorActual excluye al propio jugador cuando se está editando.
+     */
+    private function documentoRepetido(string $numero, int $idTipo, int $idJugadorActual = 0): bool
+    {
+        if ($numero === '' || $idTipo <= 0) {
+            return false;
+        }
+        $consulta = $this->pdo->prepare(
+            'SELECT COUNT(*) FROM documentos
+             WHERE documento = ? AND id_tipo_documento = ? AND id_jugadores <> ?'
+        );
+        $consulta->execute([$numero, $idTipo, $idJugadorActual]);
+        return (int) $consulta->fetchColumn() > 0;
+    }
+
+    /**
+     * RQNF013: ¿otro jugador activo de la misma categoría ya usa ese número de camiseta?
+     */
+    private function camisetaRepetida(int $idCategoria, int $idJugadorActual = 0): bool
+    {
+        $numero = trim((string) ($_POST['numero_camisa'] ?? ''));
+        if ($numero === '' || $idCategoria <= 0) {
+            return false;
+        }
+        $consulta = $this->pdo->prepare(
+            "SELECT COUNT(*) FROM jugadores j
+             JOIN uniformes_tallas u ON u.id_uniforme = j.id_uniforme
+             WHERE u.numero_camisa = ? AND j.id_categorias = ?
+               AND j.estado = 'activo' AND j.id_jugadores <> ?"
+        );
+        $consulta->execute([$numero, $idCategoria, $idJugadorActual]);
+        return (int) $consulta->fetchColumn() > 0;
     }
 
     /**
@@ -996,34 +1053,6 @@ class JugadorController extends Controller
         } catch (Throwable $e) {
             // Limpiar una foto nunca debe romper la operación principal (crear, editar o eliminar)
             error_log('JugadorController::eliminarFotoJugador - ' . $e->getMessage());
-        }
-    }
-
-    /**
-     * Eliminar un jugador
-     */
-    public function eliminar(int $id): void
-    {
-        // Verificar que sea POST
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirect('/streepsoft/jugadores/gestion');
-        }
-
-        // Validar CSRF
-        if (!$this->validateCSRFToken($_POST['_token'] ?? '')) {
-            $this->redirect('/streepsoft/jugadores/gestion?error=csrf');
-        }
-
-        // Se lee la foto ANTES de borrar el registro, porque después ya no se podría consultar
-        $jugadorAEliminar = $this->jugadorModel->obtenerParaEditar($id);
-        $fotoJugador = $jugadorAEliminar['foto'] ?? null;
-
-        // Eliminar el jugador
-        if ($this->jugadorModel->eliminar($id)) {
-            $this->eliminarFotoJugador($fotoJugador);
-            $this->redirect('/streepsoft/jugadores/gestion?success=eliminado');
-        } else {
-            $this->redirect('/streepsoft/jugadores/gestion?error=eliminacion_fallida');
         }
     }
 

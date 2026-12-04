@@ -228,15 +228,6 @@ class Jugador extends Model
     }
 
     /**
-     * Eliminar un jugador
-     */
-    public function eliminar(int $id): bool
-    {
-        $sql = "DELETE FROM jugadores WHERE id_jugadores = ?";
-        return $this->execute($sql, [$id]);
-    }
-
-    /**
      * Contar jugadores
      */
     public function contar(): int

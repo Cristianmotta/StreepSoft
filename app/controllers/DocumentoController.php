@@ -105,6 +105,7 @@ class DocumentoController extends Controller
                 if ($anterior) {
                     $storage->limpiar((string)$anterior['ruta_archivo']);
                 }
+                $this->registrarActividad('Subió ' . $tipos[$clave]['nombre'] . ' de ' . trim($jugador['nombres'] . ' ' . $jugador['apellidos']));
                 $this->json(['ok'=>true,'mensaje'=>'Documento guardado. Queda pendiente de verificación.']);
             }
 
@@ -123,6 +124,8 @@ class DocumentoController extends Controller
                 $this->json(['ok'=>false,'mensaje'=>'Acción no reconocida.'],422);
             }
             if (!$ok) throw new RuntimeException('No se pudo aplicar el cambio.');
+            $verbos = ['verificar' => 'Aprobó', 'revertir' => 'Devolvió a revisión', 'rechazar' => 'Rechazó', 'eliminar' => 'Eliminó'];
+            $this->registrarActividad($verbos[$accion] . ' ' . $tipos[$clave]['nombre'] . ' de ' . trim($jugador['nombres'] . ' ' . $jugador['apellidos']));
             $this->json(['ok'=>true,'mensaje'=>'Operación realizada correctamente.']);
         } catch (Throwable $e) {
             error_log('DocumentoController::accion: '.$e->getMessage());

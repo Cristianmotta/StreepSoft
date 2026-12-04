@@ -80,7 +80,7 @@
                                 <i class="fi fi-rr-calendar"></i>
                                 <div>
                                     <span class="dato-label">Fecha de registro</span>
-                                    <strong><?php echo isset($admin['creado_en']) ? date('d/m/Y', strtotime($admin['creado_en'])) : 'No disponible'; ?></strong>
+                                    <strong><?php echo isset($admin['creado_en']) ? date('Y-m-d', strtotime($admin['creado_en'])) : 'No disponible'; ?></strong>
                                 </div> <!--empty-->
                             </div>
                         </div>
@@ -101,7 +101,7 @@
                                     <span class="punto-actividad"></span>
                                     <p><?php echo htmlspecialchars($item['descripcion']); ?></p>
                                     <span class="fecha-actividad">
-                                        <?php echo date('d M, h:i A', strtotime($item['creado_en'])) ?>
+                                        <?php echo date('Y-m-d h:i A', strtotime($item['creado_en'])) ?>
                                     </span>
                                 </div>
                             <?php endforeach ?>
@@ -482,7 +482,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
     <script src="/streepsoft/public/js/navbar/script.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
     <script src="/streepsoft/public/js/perfilAdmin/perfilAdmin.js"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
     

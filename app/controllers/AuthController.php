@@ -66,6 +66,7 @@ class AuthController extends Controller
 
         // Inicializar timestamp de última actividad
         $_SESSION['last_activity'] = time();
+        $this->registrarActividad('Inició sesión');
 
         // Log de éxito
         error_log("Login exitoso: {$usuarioData['usuario']}");
@@ -101,6 +102,7 @@ class AuthController extends Controller
 
         // Obtener nombre antes de cerrar
         $nombreUsuario = Auth::nombre();
+        $this->registrarActividad('Cerró sesión');
 
         // Cerrar sesión completamente
         QuickLogin::revoke($this->pdo);

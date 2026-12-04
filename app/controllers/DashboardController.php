@@ -91,7 +91,7 @@ class DashboardController extends Controller
             'titulo' => 'Estadísticas',
             'admin' => $admin,
             'saludo' => $saludo,
-            'fechaActual' => date('d-m-Y'),
+            'fechaActual' => date('Y-m-d'),
             'totalJugadores' => $totalJugadores,
             'jugadoresNuevosMes' => $jugadoresNuevosMes,
             'pagosMesActual' => $pagosMesActual,

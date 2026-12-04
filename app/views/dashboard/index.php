@@ -24,7 +24,7 @@
 
                 <div class="card-fetch">
                     <div class="mdi-light--calendar "></div>
-                    <p><?php echo date('d-m-Y');?></p>
+                    <p><?php echo date('Y-m-d');?></p>
                 </div>
             </div>
 
@@ -185,15 +185,9 @@
                                                 $fechaLimiteObj = !empty($deuda['fecha_limite_pago'])
                                                     ? date_create((string) $deuda['fecha_limite_pago'])
                                                     : false;
-                                                $mesesCortos = [
-                                                    1 => 'ene', 2 => 'feb', 3 => 'mar', 4 => 'abr',
-                                                    5 => 'may', 6 => 'jun', 7 => 'jul', 8 => 'ago',
-                                                    9 => 'sep', 10 => 'oct', 11 => 'nov', 12 => 'dic'
-                                                ];
+                                                // RQNF026: fecha en AAAA-MM-DD.
                                                 $fechaLimiteTexto = $fechaLimiteObj
-                                                    ? $fechaLimiteObj->format('d') . ' ' .
-                                                        $mesesCortos[(int) $fechaLimiteObj->format('n')] . ' ' .
-                                                        $fechaLimiteObj->format('Y')
+                                                    ? $fechaLimiteObj->format('Y-m-d')
                                                     : '-';
                                             ?>
                                             <tr>
@@ -260,7 +254,7 @@
         </script>
         <script src="/streepsoft/public/js/dashboard/estadistica.js?v=20261030-2"></script>
         <script src="/streepsoft/public/js/dashboard/grafica.js?v=20261123-1"></script>
-        <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-1"></script>
+        <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
         <script src="/streepsoft/public/js/timer/time.js"></script>
         <script>
             // ✅ BLOQUEAR RETROCESO EN DASHBOARD

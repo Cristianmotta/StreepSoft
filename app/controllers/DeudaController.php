@@ -261,6 +261,8 @@ class DeudaController extends Controller
                 $this->redirect('/streepsoft/jugadores/deudas/historial/editar/' . $id . '?error=guardar');
             }
 
+            $this->registrarActividad('Corrigió el pago de ' . $pagoActual['mes'] . ' ' . $pagoActual['anio'] . ' de ' . trim(($pagoActual['nombres'] ?? '') . ' ' . ($pagoActual['apellidos'] ?? '')));
+
             // Vuelve a cargar la vista editada dentro del mismo iframe.
             // Editar.php avisará al historial padre para cerrar el modal y refrescar la tabla.
             $this->redirect($rutaEdicion . '?actualizado=1');
@@ -327,6 +329,9 @@ class DeudaController extends Controller
             $this->redirect('/streepsoft/deudas/' . $idDeuda . '/pago?error=descuento');
         }
 
+        // RQNF014: datos de la deuda antes de pagarla, para el registro de actividad.
+        $deudaPagada = $this->deudaModel->obtenerPorId($idDeuda);
+
         try {
             $ok = $this->deudaModel->registrarPago($idDeuda, [
                 'fecha_pago' => $fechaPago,
@@ -345,6 +350,7 @@ class DeudaController extends Controller
             $this->redirect('/streepsoft/deudas/' . $idDeuda . '/pago?error=no_guardado');
         }
 
+        $this->registrarActividad('Registró el pago de ' . ($deudaPagada['mes'] ?? '') . ' ' . ($deudaPagada['anio'] ?? '') . ' de ' . trim(($deudaPagada['nombres'] ?? '') . ' ' . ($deudaPagada['apellidos'] ?? '')));
         $this->redirect('/streepsoft/jugadores/deudas?ok=pago_registrado');
     }
     private function leerDescuento($valor): ?float

@@ -756,7 +756,7 @@ class Notificacion extends Model
             $desde = $r['fecha_inactivacion'] ? strtotime((string) $r['fecha_inactivacion']) : 0;
             $mensaje = $this->nombre($r);
             if ($desde) {
-                $mensaje .= ' · Desactivado el ' . date('d/m/Y', $desde);
+                $mensaje .= ' · Desactivado el ' . date('Y-m-d', $desde);
             }
             if (trim((string) $r['motivo_inactivacion']) !== '') {
                 $mensaje .= ' · ' . $r['motivo_inactivacion'];
@@ -807,7 +807,7 @@ class Notificacion extends Model
 
     private function fecha(mixed $valor): string
     {
-        return date('d/m/Y', strtotime((string) $valor));
+        return date('Y-m-d', strtotime((string) $valor));
     }
 
     private function dias(int $n): string

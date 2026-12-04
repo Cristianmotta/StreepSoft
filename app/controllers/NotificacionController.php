@@ -66,6 +66,7 @@ class NotificacionController extends Controller
             $this->model->guardarConfiguracion($_POST);
             // Para que los cambios (días de anticipación, monto, avisos activados...) se vean ya.
             $this->model->generarAutomaticas();
+            $this->registrarActividad('Cambió la configuración de avisos');
             $this->json(['ok' => true, 'mensaje' => 'Configuración guardada.']);
         } catch (Throwable $e) {
             error_log('Notificaciones configuración: ' . $e->getMessage());

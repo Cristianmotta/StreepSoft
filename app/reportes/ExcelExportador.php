@@ -139,23 +139,41 @@ class ExcelExportador implements FormatoExportador
                 );
             }
 
-            $color = ($filaActual % 2 === 0)
-                ? 'FFFFFF'
-                : 'F1F3F5';
+            // Por fila solo el color alterno (gris en las impares); el resto del estilo
+            // se aplica una sola vez a toda la tabla, abajo (RQNF027: más rápido con muchos datos).
+            if ($filaActual % 2 !== 0) {
+                $hoja->getStyle("A{$filaActual}:{$ultimaColumna}{$filaActual}")
+                    ->getFill()->setFillType(Fill::FILL_SOLID)
+                    ->getStartColor()->setRGB('F1F3F5');
+            }
 
-            $hoja->getStyle(
-                "A{$filaActual}:{$ultimaColumna}{$filaActual}"
-            )->applyFromArray([
-                'fill' => [
-                    'fillType' => Fill::FILL_SOLID,
-                    'startColor' => ['rgb' => $color],
-                ],
+            $hoja->getRowDimension($filaActual)->setRowHeight(22);
+            $filaActual++;
+        }
+
+        if ($filaActual > $filaEncabezado + 1) {
+            $ultimaFila = $filaActual - 1;
+            $primeraFila = $filaEncabezado + 1;
+            // Mismo estilo que antes tenía cada fila: fondo blanco (las grises ya lo tienen),
+            // Arial 10, línea fina inferior en cada fila y centrado vertical.
+            for ($f = $primeraFila; $f <= $ultimaFila; $f += 2) {
+                if ($f % 2 === 0) {
+                    $hoja->getStyle("A{$f}:{$ultimaColumna}{$f}")
+                        ->getFill()->setFillType(Fill::FILL_SOLID)
+                        ->getStartColor()->setRGB('FFFFFF');
+                }
+            }
+            $hoja->getStyle("A{$primeraFila}:{$ultimaColumna}{$ultimaFila}")->applyFromArray([
                 'font' => [
                     'name' => 'Arial',
                     'size' => 10,
                     'color' => ['rgb' => '222222'],
                 ],
                 'borders' => [
+                    'horizontal' => [
+                        'borderStyle' => Border::BORDER_HAIR,
+                        'color' => ['rgb' => 'D9DEE3'],
+                    ],
                     'bottom' => [
                         'borderStyle' => Border::BORDER_HAIR,
                         'color' => ['rgb' => 'D9DEE3'],
@@ -165,9 +183,6 @@ class ExcelExportador implements FormatoExportador
                     'vertical' => 'center',
                 ],
             ]);
-
-            $hoja->getRowDimension($filaActual)->setRowHeight(22);
-            $filaActual++;
         }
 
         // 5. Ajustes de lectura
@@ -218,6 +233,8 @@ class ExcelExportador implements FormatoExportador
         header('Cache-Control: max-age=0');
 
         $writer = new Xlsx($spreadsheet);
+        // El reporte no tiene fórmulas: no hace falta recalcularlas al guardar (RQNF027).
+        $writer->setPreCalculateFormulas(false);
         $writer->save('php://output');
 
         $spreadsheet->disconnectWorksheets();

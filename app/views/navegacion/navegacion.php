@@ -296,7 +296,7 @@
 
     <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
 
-    <script src="/streepsoft/public/js/notificaciones/notificaciones.js"></script>
+    <script src="/streepsoft/public/js/notificaciones/notificaciones.js?v=20261203-2"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
 </body>
 

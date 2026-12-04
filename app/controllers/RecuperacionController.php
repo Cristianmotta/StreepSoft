@@ -137,6 +137,6 @@ class RecuperacionController extends Controller
         
         $this->update('UPDATE usuarios SET contrasena=?,pin_recuperacion=NULL,token_password=NULL,expired_session=NULL,request_password=1,recovery_attempts=0,recovery_send_failures=0,recovery_blocked_until=NULL WHERE id=?',[password_hash($p,PASSWORD_DEFAULT),$u['id']]);
         
-        $this->update('DELETE FROM quick_login_tokens WHERE user_id=?',[$u['id']]); $this->pdo->commit(); QuickLogin::revoke($this->pdo); unset($_SESSION['recovery_user'],$_SESSION['recovery_grant'],$_SESSION['recovery_until']); session_regenerate_id(true); $this->redirect('/streepsoft/login?password=success');
+        $this->update('DELETE FROM quick_login_tokens WHERE user_id=?',[$u['id']]); $this->pdo->commit(); QuickLogin::revoke($this->pdo); unset($_SESSION['recovery_user'],$_SESSION['recovery_grant'],$_SESSION['recovery_until']); session_regenerate_id(true); $this->registrarActividad('Cambió su contraseña (recuperación)', (int) $u['id']); $this->redirect('/streepsoft/login?password=success');
     }
 }

@@ -129,7 +129,7 @@ class CambioEstadoJugador extends Model
         $sql = "
             SELECT
                 c.id_cambio AS id,
-                DATE_FORMAT(c.creado_en, '%d/%m/%Y') AS fecha,
+                DATE_FORMAT(c.creado_en, '%Y-%m-%d') AS fecha,
                 COALESCE(NULLIF(u.nombre_completo, ''), u.usuario, 'Usuario') AS realizado_por,
                 c.jugadores_afectados,
                 c.estado_aplicado,
@@ -147,7 +147,7 @@ class CambioEstadoJugador extends Model
         $sql = "
             SELECT
                 c.id_cambio AS id,
-                DATE_FORMAT(c.creado_en, '%d/%m/%Y %H:%i') AS fecha,
+                DATE_FORMAT(c.creado_en, '%Y-%m-%d %H:%i') AS fecha,
                 COALESCE(NULLIF(u.nombre_completo, ''), u.usuario, 'Usuario') AS realizado_por,
                 c.jugadores_afectados,
                 c.estado_aplicado,

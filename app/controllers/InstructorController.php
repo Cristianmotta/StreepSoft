@@ -107,6 +107,7 @@ class InstructorController extends Controller
             }
 
             if ($this->instructorModel->crear($datos)) {
+                $this->registrarActividad('Registró al instructor ' . $datos['nombres'] . ' ' . $datos['apellidos']);
                 $this->redirect('/streepsoft/instructores/listar?success=creado');
             }
 
@@ -197,6 +198,7 @@ class InstructorController extends Controller
                 if ($nombreFoto !== null) {
                     $this->eliminarArchivoFotoInstructor($instructor['foto'] ?? null);
                 }
+                $this->registrarActividad('Editó los datos del instructor ' . $datos['nombres'] . ' ' . $datos['apellidos']);
                 $this->redirect('/streepsoft/instructores/listar?success=actualizado');
             }
 
@@ -223,7 +225,9 @@ class InstructorController extends Controller
             $this->redirect('/streepsoft/instructores/listar?error=csrf');
         }
 
+        $instructorRetirado = $this->instructorModel->obtenerPorId($id);
         if ($this->instructorModel->retirar($id)) {
+            $this->registrarActividad('Retiró al instructor ' . trim(($instructorRetirado['nombres'] ?? '') . ' ' . ($instructorRetirado['apellidos'] ?? '')));
             $this->redirect('/streepsoft/instructores/listar?success=retirado');
         } else {
             $this->redirect('/streepsoft/instructores/listar?error=retiro_fallido');
