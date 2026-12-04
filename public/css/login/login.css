@@ -462,3 +462,28 @@ input{
 }
 
 }
+
+/* Flecha para volver al inicio: esquina superior izquierda de la página,
+   a la misma altura del botón de ayuda "?" (solo la flecha, sin círculo) */
+.btn-volver-inicio {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: #f5c400;
+    font-size: 24px;
+    text-decoration: none;
+    transition: color .2s, transform .2s;
+}
+
+.btn-volver-inicio:hover,
+.btn-volver-inicio:focus-visible {
+    color: #d09e10;
+    transform: translateX(-3px);
+    outline: none;
+}

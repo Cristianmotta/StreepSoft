@@ -52,7 +52,7 @@ if (isset($_GET['success'])) {
     <title>Login</title>
     <!-- Font Awesome - librería de íconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/streepsoft/public/css/login/login.css">
+    <link rel="stylesheet" href="/streepsoft/public/css/login/login.css?v=20261204-4">
     <link rel="stylesheet" href="/streepsoft/public/css/login/login-alert.css">
     <link rel="stylesheet" href="/streepsoft/public/css/ayuda/ayuda.css">
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
@@ -69,7 +69,6 @@ if (isset($_GET['success'])) {
         </div>
 
         <div class="login-card">
-
             <h1 class="h1-login">Iniciar Sesión</h1>
             <p class="p1-login">Porfavor Ingresa tus credenciales para ingresar</p>
 
@@ -144,6 +143,11 @@ if (isset($_GET['success'])) {
             </form>
         </div>
     </div>
+
+    <!-- Volver a la página de inicio (index): esquina superior izquierda -->
+    <a href="/streepsoft/" class="btn-volver-inicio" title="Volver al inicio" aria-label="Volver a la página de inicio">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    </a>
 
     <!-- Ayuda de la pantalla de inicio de sesión -->
     <button type="button" class="ayuda-btn ayuda-flotante" id="ayuda-btn" title="Ayuda" aria-label="Abrir ayuda de este módulo" hidden>?</button>
