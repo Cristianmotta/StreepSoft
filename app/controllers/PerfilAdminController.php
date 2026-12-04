@@ -26,7 +26,8 @@ class PerfilAdminController extends Controller
         $admin = $usuarioModel->obtenerPorId(Auth::id());
 
         $actividadModel = new Actividad($this->pdo);
-        $actividad = $actividadModel->obtenerRecientes(Auth::id());
+        // Se traen las últimas 50: la tarjeta muestra 5 y el resto aparece con "Ver toda la actividad".
+        $actividad = $actividadModel->obtenerRecientes(Auth::id(), 50);
 
         $estadisticaModel = new Estadistica($this->pdo);
         $stats = [

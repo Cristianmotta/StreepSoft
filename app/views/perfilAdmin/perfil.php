@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil de Administrador | Streepsoft</title>
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
-    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/perfilAdmin.css?v=20261203-3">
+    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/perfilAdmin.css?v=20261204-3">
         <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
     <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/password-toggle.css">
 </head>
@@ -92,12 +92,15 @@
                 <div class="tarjeta-actividad">
                     <h3><i class="fi fi-rr-pending"></i> Actividad Reciente</h3>
 
+                    <!-- Contenedor con scroll: solo se activa al abrir "Ver toda la actividad" -->
+                    <div class="lista-actividad-scroll" id="listaActividadScroll">
                     <div class="lista-actividad">
                         <?php if (empty($actividad)): ?>
                             <p style="color:#888; font-size:13px;"> Todavia no hay actividad registrada.</p>
                         <?php else: ?>
-                            <?php foreach ($actividad as $item): ?>
-                                <div class="item-actividad">
+                            <?php foreach ($actividad as $indice => $item): ?>
+                                <!-- Desde la acción 6 quedan ocultas hasta abrir la lista completa -->
+                                <div class="item-actividad<?php echo $indice >= 5 ? ' item-actividad-extra' : ''; ?>">
                                     <span class="punto-actividad"></span>
                                     <p><?php echo htmlspecialchars($item['descripcion']); ?></p>
                                     <span class="fecha-actividad">
@@ -107,10 +110,14 @@
                             <?php endforeach ?>
                         <?php endif ?>
                     </div>
+                    </div>
 
                     <!-- El botón y la línea quedan encapsulados al final -->
                     <div class="actividad-footer">
-                        <button class="boton-ver-actividad">Ver toda la actividad</button>
+                        <?php if (count($actividad) > 5): ?>
+                            <button type="button" class="boton-ver-actividad" id="botonVerActividad"
+                                aria-expanded="false" aria-controls="listaActividadScroll">Ver toda la actividad</button>
+                        <?php endif; ?>
                         <div class="linea-divisora"></div>
                     </div>
                 </div>
@@ -483,7 +490,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
     <script src="/streepsoft/public/js/navbar/script.js"></script>
     <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
-    <script src="/streepsoft/public/js/perfilAdmin/perfilAdmin.js"></script>
+    <script src="/streepsoft/public/js/perfilAdmin/perfilAdmin.js?v=20261204-3"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
     
 

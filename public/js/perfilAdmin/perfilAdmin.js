@@ -1,6 +1,28 @@
 document.addEventListener('DOMContentLoaded', () => {
     const parametrosURL = new URLSearchParams(window.location.search);
 
+    // --- Actividad reciente: "Ver toda la actividad" / "Ver menos" ---
+    const botonVerActividad = document.getElementById('botonVerActividad');
+    const listaActividadScroll = document.getElementById('listaActividadScroll');
+
+    botonVerActividad?.addEventListener('click', () => {
+        // Antes de abrir se mide el alto que ocupan las 5 acciones y se deja fijo,
+        // así la tarjeta no crece: las demás se ven bajando con el scroll.
+        if (!listaActividadScroll.classList.contains('expandida')) {
+            // Se resta el margen inferior de la lista, que al abrir pasa al contenedor del scroll
+            const lista = listaActividadScroll.querySelector('.lista-actividad');
+            const margen = parseFloat(getComputedStyle(lista).marginBottom) || 0;
+            listaActividadScroll.style.height = (listaActividadScroll.clientHeight - margen) + 'px';
+        } else {
+            listaActividadScroll.style.height = '';
+        }
+        const abierta = listaActividadScroll.classList.toggle('expandida');
+        botonVerActividad.textContent = abierta ? 'Ver menos' : 'Ver toda la actividad';
+        botonVerActividad.setAttribute('aria-expanded', String(abierta));
+        // Al cerrar, la lista vuelve arriba para mostrar las 5 más recientes
+        if (!abierta) listaActividadScroll.scrollTop = 0;
+    });
+
 
     // --- Confirmación de configuración de pagos ---
    const formConfiguracionPagos = document.getElementById('formConfiguracionPagos');
