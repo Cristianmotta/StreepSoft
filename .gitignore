@@ -20,3 +20,6 @@ public/Image/admins/*
 *.sql.gz
 *.sql.bak
 !/storage/security/.htaccess
+
+# Notas de documentación (solo locales)
+/memoria-documentacion/
