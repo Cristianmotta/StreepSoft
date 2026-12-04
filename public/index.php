@@ -216,6 +216,8 @@ $rutasProtegidas = [
             '/perfil/administrador' => ['controller' => 'PerfilAdminController', 'method' => 'perfil'],
             '/reportes/generar' => ['controller' => 'ReporteController', 'method' => 'generar'],
             '/cierre-anio' => ['controller' => 'CierreAnioController', 'method' => 'index'],
+            '/cierre-anio/historial' => ['controller' => 'CierreAnioController', 'method' => 'historial'],
+            '/cierre-anio/reporte' => ['controller' => 'CierreAnioController', 'method' => 'reporte'],
             '/jugadores/editar/:id' => ['controller' => 'JugadorController', 'method' => 'editar'],
             '/perfil-jugador/:id' => ['controller' => 'JugadorController', 'method' => 'perfil'],
             '/instructores/listar' => ['controller' => 'InstructorController', 'method' => 'listar'],
@@ -248,6 +250,8 @@ $rutasProtegidas = [
             '/documentos/accion' => ['controller' => 'DocumentoController', 'method' => 'accion'],
             '/notificaciones/estado' => ['controller' => 'NotificacionController', 'method' => 'estado'],
             '/notificaciones/configuracion' => ['controller' => 'NotificacionController', 'method' => 'guardarConfiguracion'],
+            '/cierre-anio/cerrar' => ['controller' => 'CierreAnioController', 'method' => 'cerrar'],
+            '/cierre-anio/generacion-automatica' => ['controller' => 'CierreAnioController', 'method' => 'generacionAutomatica'],
         ]
     ];
 

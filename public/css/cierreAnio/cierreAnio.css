@@ -46,6 +46,13 @@ body {
     border: 1px solid #2b2b2b;
     border-radius: 10px;
     padding: 16px;
+    /* Columna: el enlace "Ver ..." queda siempre al fondo de la tarjeta */
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-ciclo .badge-ciclo {
+    align-self: flex-start;
 }
 
 .tarjeta-ciclo-activa {
@@ -93,7 +100,8 @@ body {
 
 .tarjeta-ciclo-link {
     display: block;
-    margin-top: 10px;
+    margin-top: auto;
+    padding-top: 10px;
     font-size: 0.8rem;
     color: var(--card-bg);
     text-decoration: none;
@@ -729,5 +737,133 @@ body {
     .historial-filtros select {
         flex: 1 1 calc(50% - 6px);
         min-width: 0;
+    }
+}
+/* Mensaje de error del cierre y fila vacía del historial */
+.mensaje-cierre {
+    margin-top: 12px;
+    color: #e74c3c;
+    font-size: 14px;
+}
+
+.historial-vacio {
+    text-align: center;
+    color: #999;
+    padding: 18px 0;
+}
+
+/* Subtítulo del módulo, aviso de éxito y botón de cierre bloqueado */
+.modulo-descripcion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 0;
+    color: #bbb;
+    font-size: 14px;
+}
+
+.aviso-exito {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(46, 204, 113, 0.15);
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    color: #2ecc71;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.accion-cierre {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.btn-dorado:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.aviso-cierre-fecha {
+    color: #aaa;
+    font-size: 12px;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .accion-cierre { align-items: stretch; width: 100%; }
+    .aviso-cierre-fecha { text-align: left; }
+}
+
+/* Paginación del historial (mismo diseño de la tabla de Jugadores) */
+#paginacionHistorial.card-paginacion {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 12px;
+    background: #222222;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 0 15px;
+}
+
+#paginacionHistorial.oculto {
+    display: none;
+}
+
+#paginacionHistorial .info-registros p,
+#paginacionHistorial .registros label,
+#paginacionHistorial .registros span {
+    margin: 0;
+    font-size: 13px;
+    color: #c1bdbd;
+}
+
+#paginacionHistorial .Pagina,
+#paginacionHistorial .registros,
+#numerosPaginasHistorial {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#paginacionHistorial .pagina-btn,
+#paginacionHistorial .pagina-numero {
+    height: 30px;
+    min-width: 30px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #c1bdbd;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#paginacionHistorial .pagina-numero.activo {
+    color: #D09E10;
+}
+
+#paginacionHistorial .pagina-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#paginacionHistorial .registros select {
+    color: #c1bdbd;
+    border: 1px solid #444;
+    background: #111;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    #paginacionHistorial.card-paginacion {
+        flex-direction: column;
+        padding: 12px;
+        text-align: center;
     }
 }

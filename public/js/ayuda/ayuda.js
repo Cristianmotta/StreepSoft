@@ -288,34 +288,34 @@ const GUIAS = [
     {
         ruta: /^\/cierre-anio$/,
         titulo: 'Cierre y Apertura de Año',
-        resumen: 'Cierra el año de pagos y abre el siguiente',
+        resumen: 'Cierra el año y pasa los jugadores activos al siguiente',
         secciones: [
             {
                 titulo: 'Cerrar el año',
                 ordenada: true,
                 items: [
                     'Pulsa «Iniciar cierre de año».',
-                    'Revisa el resumen: jugadores a migrar, con deuda pendiente y lo recaudado. Pulsa «Continuar».',
+                    'Revisa el resumen: jugadores a migrar y lo recaudado. Pulsa «Continuar».',
                     'Marca la confirmación y confirma el cierre.',
                 ],
             },
             {
-                titulo: 'Consultar un año cerrado',
+                titulo: 'Consultar un ciclo',
                 ordenada: false,
                 items: [
-                    'Elige el año y pulsa «Ver pagos de ese año» o «Descargar reporte anual».',
-                    'Esa vista es solo de consulta: no se registran pagos ni se condonan deudas.',
+                    'Elige el año y pulsa «Ver alumnos de ese año» o «Descargar reporte anual».',
+                    'Esa vista es solo de consulta: no se registran pagos ni se condonan deudas. Desde las tarjetas se ven solo los primeros 4 alumnos.',
                 ],
             },
             {
                 titulo: 'Generación automática',
                 ordenada: false,
                 items: [
-                    'Si está activada, el nuevo ciclo de pagos se genera solo el 1 de enero.',
+                    'Si está activada, después del 1 de enero el año anterior se cierra solo la primera vez que se entra a esta pantalla.',
                 ],
             },
         ],
-        consejo: 'Solo los jugadores activos reciben el nuevo ciclo. El historial del año cerrado queda en solo lectura y el cierre no se puede deshacer desde esta pantalla.',
+        consejo: 'Solo los jugadores activos pasan al nuevo ciclo; el cierre no crea ni modifica deudas ni pagos. El historial del año cerrado queda en solo lectura y el cierre no se puede deshacer desde esta pantalla.',
     },
 ];
 
