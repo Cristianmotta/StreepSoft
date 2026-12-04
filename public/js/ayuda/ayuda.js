@@ -41,17 +41,18 @@ const GUIAS = [
                 items: [
                     'Total de jugadores registrados y cuántos son nuevos este mes.',
                     'Pagos del mes: el dinero recibido y su comparación con el mes anterior.',
-                    'Jugadores en mora.',
+                    'Jugadores en mora y nuestras sedes.',
                     'Ingresos mensuales: gráfica de lo recaudado en cada mes del año.',
                     'Documentos pendientes: certificado de EPS, consentimiento informado y ficha del IDRD que faltan.',
-                    'Jugadores por categoría y la lista de pagos recientes.',
+                    'Instructores: jugadores activos por instructor y categoría, y la lista de pagos recientes.',
                 ],
             },
             {
                 titulo: 'Cómo moverte por el sistema',
                 ordenada: false,
                 items: [
-                    'El botón de menú abre: Inicio, Jugadores, Pagos, Documentos y Cierre y Apertura de Año.',
+                    'El botón de menú (las tres líneas) abre: Inicio, Jugadores, Pagos, Documentos, Cierre y Apertura de Año y Cerrar sesión.',
+                    'En el celular la barra de íconos de la izquierda no aparece: toca el botón de menú para ver los módulos y toca afuera para cerrarlo.',
                     'La campana muestra las notificaciones.',
                     'Al hacer clic en tu nombre entras a tu perfil, donde se descargan los reportes.',
                     '«Ver todos los documentos» y «Ver todos los pagos» te llevan al detalle.',
@@ -83,6 +84,7 @@ const GUIAS = [
                     'Ordena la lista de la A a la Z o de la Z a la A.',
                     'En «Acciones» elige «Editar» para cambiar los datos o «ver perfil» para consultarlos.',
                     'Los jugadores inactivos se gestionan en el módulo Desactivar.',
+                    'En el celular desliza la tabla hacia los lados para ver todas las columnas.',
                 ],
             },
         ],
@@ -98,6 +100,7 @@ const GUIAS = [
                 ordenada: false,
                 items: [
                     'Datos personales: nombres, documento, fecha de nacimiento, edad, categoría, EPS e instructor.',
+                    'Talla y uniformes: número de camisa, talla de uniforme y talla de medias.',
                     'Datos del acudiente: nombre, tipo y número de documento y celular.',
                     'El estado de la deuda del jugador.',
                 ],
@@ -166,7 +169,7 @@ const GUIAS = [
                 ordenada: true,
                 items: [
                     'Busca al jugador por su nombre o usa los filtros.',
-                    'Pulsa «Registrar pago». Se activa cuando el estado es Pendiente o Mora.',
+                    'Pulsa «Registrar pago». Está activo (dorado) cuando el estado es Pendiente o Mora; si la deuda está Vigente se ve en gris y todavía no se puede pulsar.',
                     'Revisa el valor y la fecha, elige el método de pago, el concepto y el descuento si aplica.',
                     'Pulsa «Guardar» y confirma. El sistema genera la mensualidad del mes siguiente.',
                 ],
@@ -176,6 +179,7 @@ const GUIAS = [
                 ordenada: false,
                 items: [
                     'Arriba ves el total de pagos, lo pendiente, la mora y el recaudo del año.',
+                    'El ojo junto al ícono de «Recaudo del año» oculta o muestra ese valor.',
                     'Vigente: aún no está por cobrar. Pendiente: ya se puede pagar. Mora: pasó el periodo de gracia.',
                     'En «Acciones», «Historial» muestra los pagos anteriores del jugador.',
                 ],
@@ -194,6 +198,7 @@ const GUIAS = [
                 items: [
                     'Cada fila muestra fecha límite, fecha de pago, matrícula, mensualidad, método, concepto y total pagado.',
                     'Usa el buscador para encontrar un pago.',
+                    '«Descargar PDF» descarga el historial de pagos del jugador.',
                 ],
             },
             {
@@ -261,8 +266,17 @@ const GUIAS = [
                 ordenada: true,
                 items: [
                     'Ve a «Documentos y reportes».',
-                    'Elige el reporte de Jugadores, Pagos o Deudas.',
+                    'Elige el reporte de Jugadores, Pagos, Deudas o Uniformes.',
                     'Selecciona PDF, Word o Excel y pulsa «Descargar».',
+                    'El de Uniformes muestra los jugadores activos separados por categoría, con número de camisa, talla de uniforme y talla de medias.',
+                ],
+            },
+            {
+                titulo: 'Actividad reciente',
+                ordenada: false,
+                items: [
+                    'Muestra tus últimas 5 acciones con fecha y hora.',
+                    '«Ver toda la actividad» deja ver hasta las últimas 50 bajando con la barra de scroll; «Ver menos» vuelve a las 5.',
                 ],
             },
             {
@@ -280,10 +294,11 @@ const GUIAS = [
                 items: [
                     '«Editar información» cambia tu nombre, teléfono y documento.',
                     '«Cambiar foto» acepta imágenes JPG o PNG.',
+                    'Dentro de «Editar información», «Configuración de inicio rápido» permite volver a entrar con el botón «Inicio rápido» cuando la sesión se cierra por inactividad, durante 1 a 60 minutos. Pide tu contraseña actual.',
                 ],
             },
         ],
-        consejo: 'El nombre solo admite letras; el teléfono y el documento, solo números.',
+        consejo: 'El nombre solo admite letras; el teléfono y el documento, solo números. Activa el inicio rápido solo en equipos de confianza.',
     },
     {
         ruta: /^\/cierre-anio$/,
@@ -294,7 +309,7 @@ const GUIAS = [
                 titulo: 'Cerrar el año',
                 ordenada: true,
                 items: [
-                    'Pulsa «Iniciar cierre de año».',
+                    'Pulsa «Iniciar cierre de año». Se activa a partir del 1 de diciembre del año en curso.',
                     'Revisa el resumen: jugadores a migrar y lo recaudado. Pulsa «Continuar».',
                     'Marca la confirmación y confirma el cierre.',
                 ],
@@ -304,6 +319,7 @@ const GUIAS = [
                 ordenada: false,
                 items: [
                     'Elige el año y pulsa «Ver alumnos de ese año» o «Descargar reporte anual».',
+                    '«Ver alumnos de ese año» muestra todos los alumnos por páginas: usa «Anterior», los números, «Siguiente» y «Mostrar 5, 10, 15 o 20 registros».',
                     'Esa vista es solo de consulta: no se registran pagos ni se condonan deudas. Desde las tarjetas se ven solo los primeros 4 alumnos.',
                 ],
             },

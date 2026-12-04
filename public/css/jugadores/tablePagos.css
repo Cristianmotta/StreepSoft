@@ -1234,7 +1234,57 @@ tbody td{
 }
 
 .btn-pago,
-.btn-pago-pagado {
+.btn-pago-pagado,
+.btn-pago-vigente {
     white-space: nowrap;
     padding: 0 10px;
+}
+
+/* Deuda vigente: el mismo botón "Registrar pago" en gris y sin poder pulsarse
+   (se activa cuando el estado pasa a Pendiente o Mora) */
+.btn-pago-vigente {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: #9a9a9a;
+    background: none;
+    border: none;
+    cursor: not-allowed;
+}
+
+/* Tarjetas superiores: ícono y texto centrados en el alto de la tarjeta
+   (antes quedaban pegados arriba con top/margin-top fijos) */
+.card-alumno {
+    align-items: center;
+    padding: 10px 0;
+}
+
+.card-alumno .circle,
+.card-alumno .circle-1,
+.card-alumno .circle-2 {
+    top: 0;
+}
+
+.card-alumno .text-alumno {
+    margin-top: 0;
+}
+
+/* Recaudo del año: el ojo va como un círculo pequeño abajo a la derecha del
+   ícono, para que el monto quepa en una sola línea como en las otras tarjetas */
+.card-recaudo-anual {
+    position: relative;
+}
+
+.card-recaudo-anual .btn-ojo-recaudo {
+    position: absolute;
+    left: 63px;
+    top: calc(50% + 12px);
+    width: 28px;
+    height: 28px;
+    background: #000000;
+}
+
+.card-recaudo-anual .btn-ojo-recaudo:hover,
+.card-recaudo-anual .btn-ojo-recaudo:focus-visible {
+    background: #D09E10;
 }

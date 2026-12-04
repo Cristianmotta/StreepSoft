@@ -512,6 +512,6 @@ $pct = fn($n) => $totalAlumnos > 0 ? round($n / $totalAlumnos * 100, 1) : 0;
             abrirModalRegistro('/streepsoft/jugadores/crear');
         </script>
     <?php endif; ?>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261204-1"></script>
 </body>
 </html>

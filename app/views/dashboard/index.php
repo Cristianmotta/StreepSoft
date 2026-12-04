@@ -254,7 +254,7 @@
         </script>
         <script src="/streepsoft/public/js/dashboard/estadistica.js?v=20261030-2"></script>
         <script src="/streepsoft/public/js/dashboard/grafica.js?v=20261123-1"></script>
-        <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
+        <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261204-1"></script>
         <script src="/streepsoft/public/js/timer/time.js"></script>
         <script>
             // ✅ BLOQUEAR RETROCESO EN DASHBOARD

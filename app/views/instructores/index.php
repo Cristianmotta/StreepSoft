@@ -346,7 +346,7 @@
     </div>
 
    <script src="/streepsoft/public/js/instructor/tablainstructores.js?v=20261203-1"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261204-1"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
 </div>
 </body>

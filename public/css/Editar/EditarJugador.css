@@ -862,4 +862,20 @@ body {
     padding: 12px 18px;
     font-size: 14px;
 }
+
+/* Último paso: "Editar Jugador" baja a su propia fila con todo el ancho;
+   cancelar y Anterior quedan arriba, uno al lado del otro */
+.acciones {
+    flex-wrap: wrap;
+}
+
+/* Texto centrado en todos los botones (el JS los muestra con inline-flex) */
+.btn {
+    justify-content: center;
+    align-items: center;
+}
+
+#btnGuardar {
+    flex-basis: 100%;
+}
 }

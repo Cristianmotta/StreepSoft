@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/streepsoft/public/css/Editar/EditarJugador.css">
+    <link rel="stylesheet" href="/streepsoft/public/css/Editar/EditarJugador.css?v=20261204-2">
     <title>Jugador | Editar</title>
     <?php if (isset($_GET['error'])): ?>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

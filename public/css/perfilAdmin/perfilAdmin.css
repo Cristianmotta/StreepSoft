@@ -129,6 +129,8 @@ body {
 
 .dato-linea strong {
     font-size: 13px;
+    /* Un correo largo pasa a la siguiente línea si no cabe (celulares de 320 px) */
+    overflow-wrap: anywhere;
 }
 
 .linea-divisora {
@@ -1047,7 +1049,8 @@ option {
         border-top: 1px solid #2b2b2b;
     }
 
-    .boton-ver-actividad,
+    /* Solo la tabla necesita 500 px (tiene su propio scroll de lado);
+       el botón de Actividad no, porque estiraba toda la página en celular. */
     .tabla-documentos {
         min-width: 500px;
     }
@@ -1079,6 +1082,16 @@ option {
         flex-direction: column;
         align-items: center;
         text-align: center;
+    }
+
+    /* Nombre y rol siguen centrados; correo, documento, teléfono y fecha
+       empiezan a la izquierda, alineados con el botón "Editar información" */
+    .info-admin {
+        align-self: stretch;
+    }
+
+    .info-admin .dato-linea {
+        text-align: left;
     }
 
     .item-actividad {

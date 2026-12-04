@@ -633,4 +633,29 @@ body.sidebar-open .main-content {
         overflow: hidden;
         text-overflow: ellipsis;
     }
+
+
+    /* Hamburguesa más adentro: antes quedaba pegada al borde redondeado de la barra */
+    .btn-menu {
+        margin-left: 10px;
+    }
+
+    .navbar-icon-1 {
+        margin-left: 0;
+    }
+
+    /* En celular se esconde la barra de íconos: el módulo usa todo el ancho.
+       Para navegar se toca la hamburguesa y sale el panel con los nombres
+       encima del módulo (se cierra tocando afuera o eligiendo un módulo). */
+    body:not(.sidebar-open) .sidebar {
+        width: 0;
+        border-right: none;
+        overflow: hidden;
+    }
+
+    .main-content,
+    body.sidebar-open .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
 }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gestión de Alumnos</title>
-    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/tablePagos.css?v=20261203-7" />
+    <link rel="stylesheet" href="/streepsoft/public/css/jugadores/tablePagos.css?v=20261204-2" />
     <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
 </head>
 <body>
@@ -340,8 +340,8 @@
                                                         type="button"
                                                         disabled
                                                         title="Este pago está vigente. El botón se activará cuando el estado cambie a Pendiente o Mora."
-                                                        aria-label="Pago vigente — no disponible aún">
-                                                        Vigente
+                                                        aria-label="Registrar pago: disponible cuando el estado sea Pendiente o Mora">
+                                                        Registrar pago
                                                     </button>
                                                 </div>
                                             <?php else: ?>
@@ -426,7 +426,7 @@
 
 
     <script src="/streepsoft/public/js/Jugadores/tapagos.js?v=20261203-1"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261204-1"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
 </body>
 </html>

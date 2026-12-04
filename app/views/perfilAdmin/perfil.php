@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil de Administrador | Streepsoft</title>
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
-    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/perfilAdmin.css?v=20261204-4">
+    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/perfilAdmin.css?v=20261204-7">
         <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
     <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/password-toggle.css">
 </head>
@@ -486,7 +486,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
     <script src="/streepsoft/public/js/navbar/script.js"></script>
-    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261203-2"></script>
+    <script type="module" src="/streepsoft/public/js/nav/export.js?v=20261204-1"></script>
     <script src="/streepsoft/public/js/perfilAdmin/perfilAdmin.js?v=20261204-3"></script>
     <script src="/streepsoft/public/js/dashboard/dashboard.js"></script>
     
