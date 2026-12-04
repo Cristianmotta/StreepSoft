@@ -14,6 +14,9 @@ require_once __DIR__ . '/../reportes/FormatoExportador.php';
 require_once __DIR__ . '/../reportes/ReportePagos.php';
 require_once __DIR__ . '/../reportes/ReporteJugadores.php';
 require_once __DIR__ . '/../reportes/ReporteDeudas.php';
+require_once __DIR__ . '/../reportes/ReporteAgrupado.php';
+require_once __DIR__ . '/../reportes/ExportadorAgrupado.php';
+require_once __DIR__ . '/../reportes/ReporteUniformes.php';
 require_once __DIR__ . '/../reportes/ExcelExportador.php';
 require_once __DIR__ . '/../reportes/PdfExportador.php';
 require_once __DIR__ . '/../reportes/WordExportador.php';
@@ -45,6 +48,17 @@ class ReporteController extends Controller
             return;
         }
 
+        // Reportes por secciones (ej. Uniformes por categoría): cada formato
+        // dibuja un título por grupo y su tabla debajo.
+        if ($reporte instanceof ReporteAgrupado && $exportador instanceof ExportadorAgrupado) {
+            $exportador->exportarAgrupado(
+                $reporte->getTitulo(),
+                $reporte->getColumnas(),
+                $reporte->getGrupos()
+            );
+            return;
+        }
+
         // El controlador NO sabe si esto termina en un .xlsx, un .pdf o un
         // .docx — solo le pasa los datos genéricos (título, columnas, filas)
         // y confía en que el exportador sabe qué hacer con ellos.
@@ -63,6 +77,7 @@ class ReporteController extends Controller
             'pagos' => new ReportePagos(new HistorialDeuda($this->pdo)),
             'jugadores' => new ReporteJugadores(new Jugador($this->pdo)),
             'deudas' => new ReporteDeudas(new Deuda($this->pdo)),
+            'uniformes' => new ReporteUniformes(new Jugador($this->pdo)),
             default => null, // tipo desconocido -> no hay reporte que devolver
         };
     }

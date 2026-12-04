@@ -101,6 +101,28 @@ class Jugador extends Model
         return $this->query($sql, [$categoriaId]);
     }
 
+    /** Reporte de Uniformes: jugadores activos con su número y tallas,
+     *  ordenados por categoría (Sub-6, Sub-10, ...) y luego por apellidos. */
+    public function obtenerUniformesActivos(): array
+    {
+        $sql = "
+            SELECT
+                c.nombre AS categoria,
+                j.nombres,
+                j.apellidos,
+                u.numero_camisa,
+                u.talla_camisa,
+                u.talla_media
+            FROM jugadores j
+            LEFT JOIN categorias c ON c.id_categorias = j.id_categorias
+            LEFT JOIN uniformes_tallas u ON u.id_uniforme = j.id_uniforme
+            WHERE j.estado = 'activo'
+            ORDER BY c.id_categorias IS NULL, c.id_categorias, j.apellidos, j.nombres
+        ";
+
+        return $this->query($sql);
+    }
+
     /**
      * Obtener jugadores con deuda
      * 

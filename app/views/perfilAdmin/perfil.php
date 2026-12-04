@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil de Administrador | Streepsoft</title>
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
-    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/perfilAdmin.css?v=20261204-3">
+    <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/perfilAdmin.css?v=20261204-4">
         <link rel="shortcut icon" href="/streepsoft/public/assets/img/logofavi.ico" type="image/x-icon">
     <link rel="stylesheet" href="/streepsoft/public/css/perfilAdmin/password-toggle.css">
 </head>
@@ -249,19 +249,19 @@
 
                             <tr>
                                 <td class="col-documento">
-                                    <i class="fi fi-rr-trophy"></i>
-                                    Reporte de Torneos
+                                    <i class="fi fi-rr-shirt"></i>
+                                    Reporte de Uniformes
                                 </td>
-                                <td>Historial y resultados de torneos</td>
+                                <td>Jugadores activos por categoría con número de camisa y tallas</td>
                                 <td>
-                                    <select class="select-formato" aria-label="Formato del Reporte de Torneos">
+                                    <select class="select-formato" aria-label="Formato del Reporte de Uniformes">
                                         <option value="pdf" selected>PDF</option>
                                         <option value="word">WORD</option>
                                         <option value="excel">EXCEL</option>
                                     </select>
                                 </td>
                                 <td>
-                                    <button class="boton-descargar" data-tipo="torneos">
+                                    <button class="boton-descargar" data-tipo="uniformes">
                                         <i class="fi fi-rr-download"></i> Descargar
                                     </button>
                                 </td>
@@ -271,9 +271,6 @@
                     </table>
                 </div>
 
-                <button class="boton-ver-reportes">
-                    <i class="fi fi-rr-folder"></i> Ver todos los reportes
-                </button>
                 <div class="linea-divisora"></div>
             </div>
 
