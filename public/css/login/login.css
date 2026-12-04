@@ -463,8 +463,7 @@ input{
 
 }
 
-/* Flecha para volver al inicio: esquina superior izquierda de la página,
-   a la misma altura del botón de ayuda "?" (solo la flecha, sin círculo) */
+/* Flecha para volver al inicio: esquina superior izquierda de la página */
 .btn-volver-inicio {
     position: fixed;
     top: 20px;
